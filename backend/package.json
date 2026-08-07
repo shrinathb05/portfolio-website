@@ -10,9 +10,14 @@
     "type-check": "tsc --noEmit",
     "lint": "eslint . --ext .ts",
     "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prisma:generate": "prisma generate",
+    "prisma:validate": "prisma validate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@prisma/client": "^5.10.2",
     "compression": "^1.7.4",
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",
@@ -22,7 +27,7 @@
     "morgan": "^1.10.0",
     "pino": "^9.0.0",
     "pino-http": "^9.0.0",
-    "zod": "^4.4.3"
+    "zod": "^3.22.4"
   },
   "devDependencies": {
     "@types/compression": "^1.7.5",
@@ -35,6 +40,7 @@
     "nodemon": "^3.1.0",
     "pino-pretty": "^11.0.0",
     "prettier": "^3.2.5",
+    "prisma": "^5.10.2",
     "tsx": "^4.7.1",
     "typescript": "^5.3.3"
   },

@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-backend",
+  "version": "1.0.0",
+  "description": "Production-Grade Portfolio Platform Backend for Release/DevOps Engineer",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "nodemon",
+    "build": "npm run clean && tsc",
+    "start": "node dist/index.js",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "clean": "rm -rf dist"
+  },
+  "private": true
+}

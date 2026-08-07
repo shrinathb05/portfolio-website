@@ -1,48 +1,50 @@
-# 🚀 Portfolio Website
+# 🚀 Production-Grade Portfolio Platform
 
-A production-grade portfolio website showcasing:
+A flagship production-grade portfolio platform designed for a Release Engineer / DevOps / Backend Engineer, demonstrating Clean Architecture, Domain Isolation, robust DevOps pipelines, observability, and enterprise software engineering practices.
 
-- Professional Experience
-- DevOps Projects
-- CI/CD Automation
-- Engineering Case Studies
-- Blogs
-- Certifications
-- GitHub Activity
+---
+
+## 📚 AI Knowledge Base & Documentation
+
+The codebase includes an enterprise-grade AI Knowledge Base in [`docs/ai/`](docs/ai/README.md) governing architecture, coding standards, security guidelines, database schemas, and AI workflow rules:
+
+- 📘 [Project Context](docs/ai/PROJECT_CONTEXT.md)
+- 🏗️ [Architecture Specification](docs/ai/ARCHITECTURE.md)
+- 🛠️ [Tech Stack & Justifications](docs/ai/TECH_STACK.md)
+- 💻 [Coding Standards](docs/ai/CODING_STANDARDS.md)
+- 📄 [Documentation Standards](docs/ai/DOCUMENTATION_STANDARDS.md)
+- 🔒 [Security Guidelines](docs/ai/SECURITY_GUIDELINES.md)
+- 🌿 [Git Workflow & SemVer](docs/ai/GIT_WORKFLOW.md)
+- 🌐 [API Standards](docs/ai/API_STANDARDS.md)
+- 🗄️ [Database Standards](docs/ai/DATABASE_STANDARDS.md)
+- 🧪 [Testing Standards](docs/ai/TESTING_STANDARDS.md)
+- 📦 [Dependency Management](docs/ai/DEPENDENCY_MANAGEMENT.md)
+- 🚀 [DevOps & Infrastructure](docs/ai/DEVOPS_STANDARDS.md)
+- 📋 [Master Prompt Template](docs/ai/PROMPT_TEMPLATE.md)
+- 🤖 [AI Rules & Guardrails](docs/ai/AI_RULES.md)
 
 ---
 
 ## Tech Stack
 
-### Frontend
-- Next.js
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-
 ### Backend
-- Node.js
-- Express.js
-- Prisma ORM
+- **Runtime & Framework**: Node.js, Express.js, TypeScript (Strict Mode)
+- **Database & ORM**: PostgreSQL, Prisma ORM
+- **Logging & Validation**: Pino, Pino-HTTP, Zod
+- **Architecture**: Hybrid Modular Architecture (Vertical Feature Slices)
 
-### Database
-- PostgreSQL
+### Frontend
+- **Framework & Language**: HTML5, TypeScript / JavaScript, Vanilla CSS
 
-### DevOps
-- Docker
-- Jenkins
-- GitHub Actions
-- Nginx
-- Prometheus
-- Grafana
+### DevOps & Infrastructure
+- **Containerization**: Docker, Docker Compose (Multi-stage builds)
+- **CI/CD & Monitoring**: GitHub Actions, Prometheus, Grafana, Grafana Loki
 
 ---
 
 ## Project Status
 
-🚧 Currently Under Development
-
-Following a phase-by-phase roadmap.
+🚧 Currently Under Development (Phase 1 Backend Foundation Complete)
 
 ---
 

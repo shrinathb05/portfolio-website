@@ -13,7 +13,8 @@ export const errorMiddleware = (
   const isAppError = err instanceof AppError;
   const statusCode = isAppError ? err.statusCode : 500;
   const isOperational = isAppError ? err.isOperational : false;
-  const message = isOperational || env.nodeEnv === 'development' ? err.message : 'Internal Server Error';
+  const message =
+    isOperational || env.nodeEnv === 'development' ? err.message : 'Internal Server Error';
   const errors = isAppError ? err.errors || null : null;
 
   // Log error using Pino logger

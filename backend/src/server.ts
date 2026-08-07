@@ -2,18 +2,26 @@ import http from 'http';
 import app from './app';
 import { env } from './config/env';
 import { logger } from './logger/logger';
+import { connectDatabase, disconnectDatabase } from './config/database';
 
 const server = http.createServer(app);
 
-const startServer = (): void => {
-  server.listen(env.port, () => {
-    logger.info(`Server running on port ${env.port} in [${env.nodeEnv}] mode`);
-    logger.info(`Health check available at http://localhost:${env.port}${env.apiPrefix}/health`);
-  });
+const startServer = async (): Promise<void> => {
+  try {
+    await connectDatabase();
+    server.listen(env.port, () => {
+      logger.info(`Server running on port ${env.port} in [${env.nodeEnv}] mode`);
+      logger.info(`Health check available at http://localhost:${env.port}${env.apiPrefix}/health`);
+    });
+  } catch (error) {
+    logger.error({ err: error }, 'Failed to start server due to database connection error');
+  }
 };
 
-const handleShutdown = (signal: string): void => {
+const handleShutdown = async (signal: string): Promise<void> => {
   logger.info(`Received ${signal}. Initiating graceful shutdown...`);
+
+  await disconnectDatabase();
 
   server.close((err) => {
     if (err) {
@@ -31,9 +39,9 @@ const handleShutdown = (signal: string): void => {
   }, 10000);
 };
 
-process.on('SIGINT', () => handleShutdown('SIGINT'));
-process.on('SIGTERM', () => handleShutdown('SIGTERM'));
+process.on('SIGINT', () => void handleShutdown('SIGINT'));
+process.on('SIGTERM', () => void handleShutdown('SIGTERM'));
 
-startServer();
+void startServer();
 
 export { server };

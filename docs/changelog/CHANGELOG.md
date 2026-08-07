@@ -5,15 +5,84 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.3.0] - 2026-08-07
+
+### Added
+- **Projects Backend Module**: Complete business domain feature implemented under `src/modules/projects/`:
+  - **Prisma Schema & Migration**: Created `Project`, `Technology`, `ProjectImage`, and `ProjectTechnology` models with `20260807183242_add_projects_schema` migration.
+  - **Entity & DTOs**: `ProjectEntity` (`project.entity.ts`), `CreateProjectDto`, `UpdateProjectDto`, `ProjectResponseDto`, `ProjectListResponseDto` (`project.dto.ts`).
+  - **Repository & Service**: `ProjectRepository` (`project.repository.ts`) subclassing `BaseRepository`, `ProjectService` (`project.service.ts`) with slug generation, search filtering, tag syncing, and soft deletes.
+  - **Controllers & Routes**: `ProjectController` (`project.controller.ts`) and Express router (`projects.routes.ts`) mounted at `/api/v1/projects`.
+  - **Validation & Mappers**: Zod schemas (`project.validation.ts`) for create, update, params, and list queries; data mappers (`project.mapper.ts`).
+- **Comprehensive API Testing Suite**:
+  - Integrated Vitest and Supertest testing framework (`vitest.config.mts`).
+  - Implemented 15 integration tests in `tests/integration/projects.api.test.ts` covering empty DB checks, RBAC guards, creation, validation, search, slug lookup, update, and soft deletion.
+
 ## [v0.2.0] - 2026-08-07
 
 ### Added
-- **Database Foundation**: Integrated Prisma ORM (`prisma` & `@prisma/client` v5.10.2).
+- **Authentication Service Module**: Implemented core authentication business logic service in `src/modules/identity/auth/`:
+  - **Service**: `AuthenticationService` (`auth.service.ts`) providing `validateUser()`, `registerUser()`, `loginUser()`, `logoutUser()`, `refreshSession()`, and `verifySession()`.
+  - **Validation & DTOs**: `registerSchema`, `loginSchema`, `refreshTokenSchema` (`auth.validation.ts`), `RegisterDto`, `LoginDto`, `ClientInfoDto`, `AuthResponseDto` (`auth.dto.ts`).
+  - **Constants & Types**: `auth.constants.ts`, `auth.types.ts`, `index.ts`, `README.md`.
+- **Authorization Infrastructure Module**: Created reusable RBAC & permission module under `src/modules/identity/authorization/`:
+  - **Service**: `AuthorizationService` (`authorization.service.ts`) providing `getPermissionsForRole()`, `hasRoleRank()`, `hasPermission()`, `hasPermissions()`, and `authorize()`.
+  - **Role Hierarchy**: `ROLE_HIERARCHY` (`authorization.constants.ts`) rank ordering (`ADMIN` > `USER` > `GUEST`).
+  - **Permission Model**: Fine-grained domain permissions (`permission.constants.ts`, `PERMISSIONS`, `ROLE_PERMISSIONS`).
+  - **Types & Specification**: `permission.types.ts`, `authorization.types.ts`, `index.ts`, `README.md`.
+
+- **Session Infrastructure Module**: Created reusable session persistence layer under `src/modules/identity/session/`:
+  - **Prisma Migration**: Generated and applied `20260807181747_add_user_sessions` migration creating `user_sessions` table.
+  - **Entity**: `SessionEntity` (`session.entity.ts`) with computed `isActive`, `isRevoked`, and `isExpired` getters.
+  - **Repository**: `SessionRepository` (`session.repository.ts` & `session.repository.interface.ts`) subclassing `BaseRepository` with `findByTokenHash()`, `findActiveByUserId()`, `revokeSession()`, and `revokeAllUserSessions()`.
+  - **Service**: `SessionService` (`session.service.ts`) encapsulating session creation, validation, single revocation, and bulk user session revocation.
+  - **DTOs & Mapper**: `CreateSessionDto`, `SessionResponseDto` (`session.dto.ts`), `session.types.ts`, and transformation mapper `toSessionResponseDto` (`session.mapper.ts`).
+
+- **JWT Infrastructure Module**: Created reusable stateless JWT module under `src/modules/identity/jwt/`:
+  - Installed `jsonwebtoken` (`^9.0.2`) and `@types/jsonwebtoken` (`^9.0.5`).
+  - **Service**: `JWTService` (`jwt.service.ts`) providing `generateAccessToken()`, `generateRefreshToken()`, `verifyAccessToken()`, `verifyRefreshToken()`, `decodeToken()`, and `generateTokenPair()`.
+  - **Validation & Types**: Zod schemas (`jwt.validation.ts`) for token string format and payload claims (`jwtAccessPayloadSchema`, `jwtRefreshPayloadSchema`); type definitions (`jwt.types.ts`).
+  - **Environment Configuration**: Extended `env.ts` with `jwt.secret`, `jwt.refreshSecret`, `jwt.expiresIn`, and `jwt.refreshExpiresIn`.
+
+- **Password Security Module**: Created reusable password security module under `src/modules/identity/password/`:
+  - Installed `bcrypt` (`^5.1.1`) and `@types/bcrypt` (`^5.0.2`).
+  - **Service**: `PasswordService` (`password.service.ts`) providing `hash()`, `compare()`, `validateStrength()`, and CSPRNG `generateTemporaryPassword()`.
+  - **Validation**: Zod schema (`password.validation.ts`) enforcing minimum length, uppercase, lowercase, number, and special character rules.
+  - **Constants & Types**: `password.constants.ts` (salt rounds, min/max length, regexes), `password.types.ts` (`IPasswordStrengthResult`), `index.ts`, `README.md`.
+
+- **Role Domain Layer**: Created complete domain layer under `src/modules/identity/role/`:
+  - **Entity**: `RoleEntity` (`role.entity.ts`) with computed `isSystemRole` and `isDeleted` getters.
+  - **Repository**: `RoleRepository` (`role.repository.ts` & `role.repository.interface.ts`) subclassing `BaseRepository` with `findById`, `findByName`, `create`, `update`, `softDelete`, and `findMany`.
+  - **Service**: `RoleService` (`role.service.ts`) encapsulating role business rules and enforcing system role protection (prevents deletion or renaming of `ADMIN`, `USER`, `GUEST`).
+  - **Validation**: Zod schemas (`role.validation.ts`) for `createRoleSchema`, `updateRoleSchema`, `roleQuerySchema`, `roleIdParamSchema`.
+  - **DTOs & Mapper**: DTOs (`role.dto.ts`) and transformation mapper `toRoleResponseDto` (`role.mapper.ts`) with computed `isSystemRole` and `userCount`.
+  - **Progress Tracker**: Created milestone progress tracking document `docs/progress/M2-identity.md`.
+
+- **User Domain Layer**: Created complete domain layer under `src/modules/identity/user/`:
+  - **Entity**: `UserEntity` (`user.entity.ts`) with computed `fullName` and `isDeleted` getters.
+  - **Repository**: `UserRepository` (`user.repository.ts` & `user.repository.interface.ts`) subclassing `BaseRepository` with `findById`, `findByEmail`, `create`, `update`, `softDelete`, and `findMany`.
+  - **Service**: `UserService` (`user.service.ts`) encapsulating domain business rules without authentication framing.
+  - **Validation**: Zod schemas (`user.validation.ts`) for `createUserSchema`, `updateUserSchema`, `userQuerySchema`, `userIdParamSchema`.
+  - **DTOs & Mapper**: DTOs (`user.dto.ts`) and security transformation mapper `toUserResponseDto` (`user.mapper.ts`) stripping hashed passwords.
+- **Identity Module Foundation**: Created feature-based modular structure under `src/modules/identity/` with dedicated sub-modules (`auth/`, `user/`, `role/`, `session/`, `shared/`), barrel exports (`index.ts`), and architectural READMEs.
+- **Identity Types & Constants**: Defined strongly-typed DTO contracts, JWT payloads, and constants:
+  - Auth: `auth.types.ts`, `auth.constants.ts`
+  - User: `user.types.ts`, `user.constants.ts`, `user.mapper.ts` (`toUserResponseDto`)
+  - Role: `role.types.ts`, `role.constants.ts` (RBAC `PermissionScope` & `SYSTEM_ROLES`)
+- **Identity Module Documentation**: Authored system specification guide in `docs/modules/identity.md` covering API contracts, database schemas (`User`, `Role`, `UserSession`), authentication sequence flow, and security hardening rules.
+- **Generic Repository Pattern Foundation**: Created abstract generic `BaseRepository` (`src/shared/database/BaseRepository.ts`), `IBaseRepository` interface contract (`src/shared/database/Repository.interface.ts`), and options types (`src/shared/database/Repository.types.ts`) encapsulating `findById`, `findMany`, `create`, `update`, `delete` (soft delete support), and `count`.
+- **Reusable Prisma Database Layer**: Created singleton Prisma Client instance (`src/lib/prisma.ts`) with development HMR protection and environment-specific query logging.
+- **Centralized Database Configuration**: Implemented `connectDatabase()`, connection ping verification `checkDatabaseConnection()`, and graceful shutdown `disconnectDatabase()` in `src/config/database.ts`.
+- **Health Check Integration**: Updated health module (`src/modules/health/`) to query real-time database status via `checkDatabaseConnection()`, returning application status (`UP`/`DEGRADED`), database status (`HEALTHY`/`UNHEALTHY`), ISO timestamp, and environment details.
 - **PostgreSQL Schemas**: Created `User` and `Role` models implementing UUID v4 primary keys, audit timestamps (`createdAt`, `updatedAt`), soft delete fields (`deletedAt`), and relational index constraints.
-- **Prisma Infrastructure**: Configured singleton Prisma Client instance (`src/lib/prisma.ts`), database connection helpers (`src/config/database.ts`), and seeding template (`prisma/seed.ts`).
 - **Migrations**: Generated initial database SQL migration (`20260807065000_init_users_and_roles`).
 - **Validation & Logging**: Added Zod validation system (`validate` middleware) and Pino centralized HTTP request/error logging.
 - **AI Knowledge Base**: Authored enterprise AI Knowledge Base documentation in `docs/ai/`.
+
+
+
+
+
 
 ## [v0.1.0] - 2026-08-07
 

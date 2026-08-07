@@ -6,13 +6,15 @@ declare global {
   var prismaGlobal: PrismaClient | undefined;
 }
 
+/**
+ * Reusable Singleton Prisma Client Instance.
+ * Prevents multiple instances of PrismaClient in development mode
+ * due to Hot Module Replacement (HMR) / process reloads.
+ */
 export const prisma =
   globalThis.prismaGlobal ??
   new PrismaClient({
-    log:
-      env.nodeEnv === 'development'
-        ? ['query', 'error', 'warn']
-        : ['error'],
+    log: env.nodeEnv === 'development' ? ['query', 'error', 'warn'] : ['error'],
   });
 
 if (env.nodeEnv !== 'production') {

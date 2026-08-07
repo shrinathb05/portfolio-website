@@ -55,17 +55,11 @@ export class ApiResponse {
     return this.send(res, 400, false, message, null, errors);
   }
 
-  public static unauthorized(
-    res: Response,
-    message: string = 'Unauthorized access',
-  ): Response {
+  public static unauthorized(res: Response, message: string = 'Unauthorized access'): Response {
     return this.send(res, 401, false, message, null, null);
   }
 
-  public static forbidden(
-    res: Response,
-    message: string = 'Forbidden resource',
-  ): Response {
+  public static forbidden(res: Response, message: string = 'Forbidden resource'): Response {
     return this.send(res, 403, false, message, null, null);
   }
 

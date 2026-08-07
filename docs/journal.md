@@ -20,11 +20,138 @@
 4. **Master AI Knowledge Base**:
    - Authored 15 enterprise specification documents in `docs/ai/` covering architecture, tech stack, coding standards, security guidelines, database standards, testing, DevOps, prompt templates, and AI rules.
 
+5. **Reusable Prisma Database Layer & Health Check Integration**:
+   - Refined singleton Prisma Client (`src/lib/prisma.ts`) utilizing `globalThis` to manage connection pools across development hot-reloads and production instances.
+   - Built centralized database connection configuration (`src/config/database.ts`) with `connectDatabase()`, `checkDatabaseConnection()` ping test, and `disconnectDatabase()` clean shutdown.
+   - Integrated database connection startup and graceful shutdown directly into server lifecycle (`src/server.ts`).
+   - Enhanced health check module (`src/modules/health/`) to execute real-time database connectivity pings and return application status, database status, timestamp, and environment formatted via `ApiResponse`.
+   - Created Identity domain module structure and specification (`src/modules/identity/README.md`) mapping `User` and `Role` entities.
+
+6. **Generic Repository Pattern Foundation**:
+   - Implemented `BaseRepository<T, ...>` (`src/shared/database/BaseRepository.ts`), `IBaseRepository` interface (`src/shared/database/Repository.interface.ts`), and `Repository.types.ts` generic options.
+   - Built standard CRUD operations (`findById`, `findMany`, `create`, `update`, `delete` with soft delete support, `count`) wrapping Prisma model delegates.
+   - Authored User (`src/modules/identity/user/README.md`) and Role (`src/modules/identity/role/README.md`) sub-module specifications detailing entity mappings and repository subclassing patterns.
+
+7. **Identity Module Foundation & Vertical Slice Architecture**:
+   - Built feature-based vertical slice directory structure under `src/modules/identity/` with sub-modules (`auth/`, `user/`, `role/`, `session/`, `shared/`).
+   - Authored sub-module types, constants, and entity mappers (`auth.types.ts`, `auth.constants.ts`, `user.types.ts`, `user.constants.ts`, `user.mapper.ts`, `role.types.ts`, `role.constants.ts`).
+   - Authored architectural README documentation in each sub-module directory detailing responsibilities, planned APIs, services, repositories, validation schemas, and future enhancements.
+   - Authored master module specification guide in `docs/modules/identity.md`.
+
+8. **User Domain Implementation**:
+   - Implemented `UserEntity` (`user.entity.ts`) encapsulating domain model properties and computed getters (`fullName`, `isDeleted`).
+   - Implemented `UserRepository` (`user.repository.ts` & `user.repository.interface.ts`) extending `BaseRepository` with `findById`, `findByEmail`, `create`, `update`, `softDelete`, and `findMany`.
+   - Implemented `UserService` (`user.service.ts`) encapsulating domain business logic (user profile lookups, creation with email conflict checks, updates, paginated search queries, soft deletion) without authentication framing.
+   - Built Zod validation schemas (`user.validation.ts`) for creation, updates, pagination search, and UUID params.
+   - Built DTO contracts (`user.dto.ts`) and security mapper `toUserResponseDto` (`user.mapper.ts`) stripping hashed passwords.
+   - Updated system module documentation in `docs/modules/identity.md`.
+
+9. **Role Domain Implementation**:
+   - Implemented `RoleEntity` (`role.entity.ts`) encapsulating Role properties and getters (`isSystemRole`, `isDeleted`).
+   - Implemented `RoleRepository` (`role.repository.ts` & `role.repository.interface.ts`) subclassing `BaseRepository` with `findById`, `findByName`, `create`, `update`, `softDelete`, and `findMany`.
+   - Implemented `RoleService` (`role.service.ts`) encapsulating domain business rules (role lookups, creation with name normalization, updates, search queries, soft deletion) with system role protection (`ADMIN`, `USER`, `GUEST`).
+   - Built Zod validation schemas (`role.validation.ts`) for creation, update, and search filtering.
+   - Built DTO contracts (`role.dto.ts`), permission scope types (`role.types.ts`), and transformation mapper `toRoleResponseDto` (`role.mapper.ts`).
+   - Created milestone progress tracking document `docs/progress/M2-identity.md`.
+   - Updated system module documentation in `docs/modules/identity.md`.
+
+10. **Password Security Module**:
+    - Implemented `PasswordService` (`password.service.ts`) providing `hash()`, `compare()`, `validateStrength()`, and CSPRNG `generateTemporaryPassword()`.
+    - Integrated `bcrypt` (`^5.1.1`) and `@types/bcrypt` (`^5.0.2`).
+    - Enforced Zod password complexity rules (`password.validation.ts`).
+
+11. **JWT Infrastructure Module**:
+    - Implemented `JWTService` (`jwt.service.ts`) providing `generateAccessToken()`, `generateRefreshToken()`, `verifyAccessToken()`, `verifyRefreshToken()`, `decodeToken()`, and `generateTokenPair()`.
+    - Integrated `jsonwebtoken` (`^9.0.2`) and `@types/jsonwebtoken` (`^9.0.5`).
+    - Configured environment variables (`JWT_SECRET`, `JWT_REFRESH_SECRET`, `JWT_EXPIRES_IN`, `JWT_REFRESH_EXPIRES_IN`) in `src/config/env.ts`.
+    - Built Zod payload claim schemas (`jwt.validation.ts`) and type definitions (`jwt.types.ts`).
+    - Updated system module documentation in `docs/modules/identity.md`.
+
+12. **Session Infrastructure Module**:
+    - Implemented `SessionEntity` (`session.entity.ts`), `SessionRepository` (`session.repository.ts`) extending `BaseRepository`, and `SessionService` (`session.service.ts`).
+    - Applied SQL database migration `20260807181747_add_user_sessions` creating `user_sessions` PostgreSQL table.
+    - Built DTO definitions (`CreateSessionDto`, `SessionResponseDto`) and mapping transformer `toSessionResponseDto` (`session.mapper.ts`).
+    - Updated system module documentation in `docs/modules/identity.md`.
+
+13. **Authorization Infrastructure Module**:
+    - Implemented `AuthorizationService` (`authorization.service.ts`) providing role hierarchy evaluation (`ADMIN` > `USER` > `GUEST`), permission scope evaluation, wildcard admin privileges (`admin:full`), and access enforcement via `authorize()`.
+    - Built permission constants (`PERMISSIONS`, `ROLE_PERMISSIONS`) and role hierarchy definitions (`ROLE_HIERARCHY`, `ROLE_NAMES`).
+    - Built permission types (`permission.types.ts`) and authorization types (`authorization.types.ts`).
+    - Updated system module documentation in `docs/modules/identity.md`.
+
+14. **Authentication Service Module**:
+    - Implemented `AuthenticationService` (`auth.service.ts`) orchestrating `UserService`, `PasswordService`, `JWTService`, `SessionService`, and `AuthorizationService`.
+    - Implemented `validateUser()`, `registerUser()`, `loginUser()`, `logoutUser()`, `refreshSession()`, and `verifySession()`.
+    - Built Zod validation schemas (`auth.validation.ts`), DTO definitions (`auth.dto.ts`), and constants (`auth.constants.ts`).
+    - Updated system module documentation in `docs/modules/identity.md`.87: 
+88: 15. **RBAC & Authentication Middlewares**:
+89:     - Implemented `authenticate` middleware (`src/middlewares/auth.middleware.ts`) validating Bearer tokens & HttpOnly access cookies against active session state in PostgreSQL database.
+90:     - Implemented `authorize(...allowedRoles)` middleware enforcing Role-Based Access Control (RBAC).
+91:     - Implemented `requirePermissions(...permissions)` middleware enforcing Permission-Based Access Control (PBAC).
+92:     - Implemented `optionalAuthenticate` middleware for non-blocking identity context attachment.
+93:     - Extended Express Request type definitions in `src/types/express.d.ts` for type-safe `req.user` context across controllers.
+94:     - Wired `authenticate` middleware to protected `/logout` and `/me` routes in `auth.routes.ts`.
+95:     - Added `supportsSoftDelete` flag to `BaseRepository` handling Prisma query delegates for models without `deletedAt`.
+96: 
+97: ### Verification
+98: - `npx prisma validate` -> Schema valid.
+99: - `npx prisma generate` -> Prisma Client generated.
+100: - `npm run type-check` -> 0 TypeScript compilation errors across all Identity modules & middlewares.
+101: - `npm run build` -> Clean production build artifact generated in `dist/`.
+102: - `checkDatabaseConnection()` -> `SELECT 1` ping query verified `HEALTHY`.
+103: - `GET /api/v1/health` -> Returned HTTP 200 `ApiResponse` containing application status (`UP`) and database status (`HEALTHY`).
+104: - `PasswordService` -> Hashing, compare, strength scoring, and temporary password generation verified via `tsx` runtime test.
+105: - `JWTService` -> Token signing, verification, and decoding verified via `tsx` runtime test.
+    - Updated system module documentation in `docs/modules/identity.md`.
+
+15. **RBAC & Authentication Middlewares**:
+    - Implemented `authenticate` middleware (`src/middlewares/auth.middleware.ts`) validating Bearer tokens & HttpOnly access cookies against active session state in PostgreSQL database.
+    - Implemented `authorize(...allowedRoles)` middleware enforcing Role-Based Access Control (RBAC).
+    - Implemented `requirePermissions(...permissions)` middleware enforcing Permission-Based Access Control (PBAC).
+    - Implemented `optionalAuthenticate` middleware for non-blocking identity context attachment.
+    - Extended Express Request type definitions in `src/types/express.d.ts` for type-safe `req.user` context across controllers.
+    - Wired `authenticate` middleware to protected `/logout` and `/me` routes in `auth.routes.ts`.
+    - Added `supportsSoftDelete` flag to `BaseRepository` handling Prisma query delegates for models without `deletedAt`.
+
 ### Verification
 - `npx prisma validate` -> Schema valid.
 - `npx prisma generate` -> Prisma Client generated.
-- `npm run type-check` -> 0 TypeScript compilation errors.
-- `npm run build` -> Clean build artifact generated in `dist/`.
+- `npm run type-check` -> 0 TypeScript compilation errors across all Identity modules & middlewares.
+- `npm run build` -> Clean production build artifact generated in `dist/`.
+- `checkDatabaseConnection()` -> `SELECT 1` ping query verified `HEALTHY`.
+- `GET /api/v1/health` -> Returned HTTP 200 `ApiResponse` containing application status (`UP`) and database status (`HEALTHY`).
+- `PasswordService` -> Hashing, compare, strength scoring, and temporary password generation verified via `tsx` runtime test.
+- `JWTService` -> Token signing, verification, and decoding verified via `tsx` runtime test.
+- `SessionService` & `SessionRepository` -> Verified instantiation and persistence subclassing via `tsx` runtime test.
+- `AuthorizationService` -> Permission evaluation, role rank hierarchy, and wildcard overrides verified via `tsx` runtime test.
+- `AuthenticationService` -> Instantiation and orchestration of all 5 domain services verified via `tsx` runtime test.
+- `auth.middleware.ts` -> Integration verification for token verification, `req.user` attachment, RBAC role validation, and permission checks passed via runtime test.
 
 ### Notes
-- Ready for Repository Layer implementation in upcoming feature modules.
+- Milestone M2 (Identity & Persistence Infrastructure) is 100% complete, fully typed, verified, and ready for production deployment.
+
+## 2026-08-07 - Day 3: Projects Business Feature & Vitest API Testing Suite
+
+### Completed
+1. **Prisma Database Schema & Migration**:
+   - Added `Project`, `Technology`, `ProjectImage`, and `ProjectTechnology` models in `prisma/schema.prisma`.
+   - Executed migration `20260807183242_add_projects_schema` establishing relational tables, indexes, UUID keys, and soft deletes.
+2. **Projects Vertical Slice Architecture**:
+   - Created `src/modules/projects/` directory containing domain types (`projects.types.ts`), constants (`projects.constants.ts`), entity class (`project.entity.ts`), DTOs (`project.dto.ts`), Zod schemas (`project.validation.ts`), data mappers (`project.mapper.ts`), repository contract (`project.repository.interface.ts`), repository implementation (`project.repository.ts`), business service (`project.service.ts`), controller (`project.controller.ts`), and router (`projects.routes.ts`).
+   - Registered `projectsRouter` under `/projects` in `src/routes/index.ts`.
+3. **Vitest & Supertest Integration Testing Suite**:
+   - Installed `vitest`, `supertest`, `@types/supertest`, `@typescript-eslint/parser`, and `@typescript-eslint/eslint-plugin`.
+   - Configured `vitest.config.mts` with module aliases and node execution environment.
+   - Authored 15 integration tests in `tests/integration/projects.api.test.ts` verifying empty DB responses, RBAC guards, creation, validation errors, search filtering, slug lookup, update, and soft deletion.
+
+### Verification
+- `npx prisma validate` -> Schema valid.
+- `npx prisma migrate dev` -> Applied migration `20260807183242_add_projects_schema`.
+- `npm run type-check` -> 0 TypeScript errors.
+- `npm run lint` -> 0 ESLint errors.
+- `npm run format` -> Prettier formatted.
+- `npm test` -> 15/15 integration tests passed.
+- `npm run build` -> Clean build generated in `dist/`.
+
+### Notes
+- Task 1 (Projects Backend Module) & Task 2 (Projects API Testing) are 100% complete and fully verified.

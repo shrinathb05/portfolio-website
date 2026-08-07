@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.4.0] - 2026-08-07
+
+### Added
+- **Frontend Architecture & Design System Foundation**: Implemented full design system in `frontend/`:
+  - **Design Tokens & Theme Engine**: `styles/tokens.ts`, `styles/theme.css` (Dark `#09090B` & Light `#FAFAFA`), `styles/animations.css`, `styles/globals.css`, and `providers/theme-provider.tsx`.
+  - **UI Component Suite**: Implemented 14 core components in `components/ui/` (`Button`, `Card`, `Badge`, `Input`, `Textarea`, `Section`, `Heading`, `Container`, `Avatar`, `Spinner`, `Skeleton`, `Modal`, `Toast`, `Tooltip`).
+  - **Custom Hooks**: `useTheme`, `useMediaQuery`, `useToast`, `useModal`.
+  - **Responsive Layout System**: `ResponsiveHeader`, `ResponsiveFooter`, `DesktopNavigation`, `MobileNavigation` drawer, `ThemeToggle`.
+  - **Framer Motion Architecture**: `components/animations/motion.tsx` (`FadeUp`, `FadeIn`, `SlideLeft`, `SlideRight`, `ScaleIn`, `StaggerContainer`, `ScrollReveal`, `MagneticButton`, `FloatingCard`).
+  - **Interactive Showcase Page**: Design system explorer app page (`app/page.tsx`).
+
 ## [v0.3.0] - 2026-08-07
 
 ### Added

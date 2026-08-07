@@ -1,7 +1,7 @@
-# Frontend Design System & Architecture Specification
+# Frontend Architecture & Component Specification
 
 ## Overview
-The **Frontend Design System** is built on top of **Next.js 16 App Router**, **TypeScript**, **TailwindCSS v4**, **Framer Motion**, and **Next-Themes**, establishing a production-grade foundation comparable to Vercel, Linear, and Stripe.
+The **Frontend Application** is built on top of **Next.js 16 App Router**, **TypeScript**, **TailwindCSS v4**, **Framer Motion**, and **Next-Themes**, delivering a production-grade DevOps & Software Engineering portfolio platform comparable in design and performance to Vercel, Linear, and Stripe.
 
 ---
 
@@ -29,11 +29,40 @@ The **Frontend Design System** is built on top of **Next.js 16 App Router**, **T
 
 ---
 
-## Component Suite (`components/ui/`)
+## Page Architecture
+
+### 1. Home Page (`app/page.tsx`)
+- **Hero Section**: Large gradient headline, status indicator badge, introduction, CTA buttons (Resume PDF download, View Projects, Contact Me), floating background elements, scroll prompt.
+- **About Preview (`#about`)**: Engineering summary & 4 statistics cards (Years Experience, Projects Delivered, Core Technologies, Certifications).
+- **Skills Preview (`#skills`)**: Grid layout featuring 7 domain cards (Cloud, CI/CD, Containers, IaC, Monitoring, Databases, OS & Security).
+- **Experience Timeline (`#experience`)**: Animated vertical timeline highlighting Staff DevOps & Systems Engineering roles.
+- **Featured Projects Preview**: Responsive project card grid with technology badges, GitHub source link, and live demo triggers.
+- **Latest Publications (`#blog`)**: Technical articles preview with reading time and category badges.
+- **Call to Action (`#contact`)**: Interactive CTA section for consulting and staff role inquiries.
+- **Footer**: Social links, quick links, theme toggle, and system operational badge.
+
+### 2. Projects Showcase Page (`app/projects/page.tsx`)
+- **Header**: Title, subtitle, system metrics (total systems, stars count, CI/CD coverage).
+- **Search Bar**: Animated search input with real-time text matching against titles, summaries, and tech tags.
+- **Technology Filters**: Interactive filter badges (All, Cloud, AWS, GCP, Docker, Kubernetes, Terraform, Ansible, Jenkins, GitHub Actions, Linux).
+- **View Toggle**: Dynamic layout switch between Grid and List card arrangements.
+- **Paginated Grid / List**: Responsive project cards with star/fork counts, architecture tags, GitHub links, and live demo links.
+- **Pagination**: Reusable pagination control (`components/ui/pagination.tsx`).
+- **Loading & Empty States**: Skeleton loading animation grid and 0-result empty search placeholder with reset trigger.
+
+---
+
+## API Integration Architecture (`services/`)
+- `services/home.ts`: Mock data service for statistics, skill categories, experience timeline items, and publications (`getHomePageData()`).
+- `services/projects.ts`: Mock data service providing filtered paginated project queries (`getProjects()`) structured to match the `/api/v1/projects` REST endpoint format.
+
+---
+
+## UI Component Suite (`components/ui/`)
 
 | Component | Features | Variants |
 | :--- | :--- | :--- |
-| **`Button`** | Magnetic motion, loading state, icon slots | `primary`, `secondary`, `outline`, `ghost`, `danger`, `link` |
+| **`Button`** | Magnetic motion, loading spinner, icon slots | `primary`, `secondary`, `outline`, `ghost`, `danger`, `link` |
 | **`Card`** | Compound subcomponents, hover elevation | `default`, `outline`, `glass`, `floating` |
 | **`Badge`** | Status indicators, icon support | `default`, `primary`, `secondary`, `success`, `warning`, `danger`, `outline` |
 | **`Input`** | Form label, helper text, error state, icon slots | Text, Email, Password, Search |
@@ -47,6 +76,7 @@ The **Frontend Design System** is built on top of **Next.js 16 App Router**, **T
 | **`Modal`** | Backdrop blur, ESC key listener, focus trap | `sm`, `md`, `lg`, `xl` |
 | **`Toast`** | Context provider & auto-dismiss notifications | `default`, `success`, `warning`, `danger`, `info` |
 | **`Tooltip`** | Motion animated tooltip | `top`, `bottom`, `left`, `right` |
+| **`Pagination`** | Previous/Next controls, page numbers | Standard pagination |
 
 ---
 

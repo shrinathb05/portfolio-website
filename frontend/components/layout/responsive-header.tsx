@@ -10,12 +10,13 @@ import { DesktopNavigation, NavItem } from './desktop-navigation';
 import { MobileNavigation } from './mobile-navigation';
 
 const DEFAULT_NAV_ITEMS: NavItem[] = [
-  { label: 'Overview', href: '#' },
-  { label: 'Tokens', href: '#tokens' },
-  { label: 'Components', href: '#components' },
-  { label: 'Form Controls', href: '#forms' },
-  { label: 'Animations', href: '#animations' },
-  { label: 'Layout', href: '#layout' },
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'About', href: '/#about' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Blog', href: '/#blog' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export interface ResponsiveHeaderProps {
@@ -32,7 +33,7 @@ export function ResponsiveHeader({
       <Container size="xl" className="h-16 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link
-          href="#"
+          href="/"
           className="flex items-center gap-2.5 group focus-ring rounded-lg p-1"
         >
           <div className="h-9 w-9 rounded-xl bg-[var(--primary)] text-white flex items-center justify-center font-bold shadow-md shadow-[var(--primary)]/20 transition-transform group-hover:scale-105">

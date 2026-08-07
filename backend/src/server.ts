@@ -17,7 +17,7 @@ const handleShutdown = (signal: string): void => {
 
   server.close((err) => {
     if (err) {
-      logger.error('Error during server shutdown:', err);
+      logger.error({ err }, 'Error during server shutdown');
       process.exit(1);
     }
     logger.info('HTTP server closed successfully. Process exiting.');

@@ -3,9 +3,9 @@ import helmet from 'helmet';
 import cors from 'cors';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
-import morgan from 'morgan';
 import { env } from './config/env';
 import routes from './routes';
+import { requestLogger, errorLogger } from './logger';
 import { notFoundMiddleware } from './middlewares/not-found.middleware';
 import { errorMiddleware } from './middlewares/error.middleware';
 
@@ -21,16 +21,17 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// HTTP Request Logger
-if (env.nodeEnv !== 'test') {
-  app.use(morgan('dev'));
-}
+// HTTP Request Logger (Pino)
+app.use(requestLogger);
 
 // API Routes
 app.use(env.apiPrefix, routes);
 
-// 404 & Global Error Handling Middlewares
+// 404 Not Found Middleware
 app.use(notFoundMiddleware);
+
+// Error Logging & Global Error Handling Middlewares
+app.use(errorLogger);
 app.use(errorMiddleware);
 
 export default app;

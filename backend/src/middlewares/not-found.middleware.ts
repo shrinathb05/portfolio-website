@@ -1,8 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
+import { ApiResponse } from '../utils/ApiResponse';
 
 export const notFoundMiddleware = (req: Request, res: Response, _next: NextFunction): void => {
-  res.status(404).json({
-    status: 'error',
-    message: `Cannot ${req.method} ${req.originalUrl}`,
-  });
+  ApiResponse.notFound(res, `Cannot ${req.method} ${req.originalUrl}`);
 };

@@ -1,24 +1,53 @@
 import { Request, Response, NextFunction } from 'express';
+import { AppError } from '../exceptions/AppError';
+import { ApiResponse } from '../utils/ApiResponse';
 import { logger } from '../logger/logger';
-
-export interface CustomError extends Error {
-  statusCode?: number;
-}
+import { env } from '../config/env';
 
 export const errorMiddleware = (
-  err: CustomError,
-  _req: Request,
+  err: Error | AppError,
+  req: Request,
   res: Response,
   _next: NextFunction,
 ): void => {
-  const statusCode = err.statusCode || 500;
-  const message = err.message || 'Internal Server Error';
+  const isAppError = err instanceof AppError;
+  const statusCode = isAppError ? err.statusCode : 500;
+  const isOperational = isAppError ? err.isOperational : false;
+  const message = isOperational || env.nodeEnv === 'development' ? err.message : 'Internal Server Error';
+  const errors = isAppError ? err.errors || null : null;
 
-  logger.error({ stack: err.stack }, `Error: ${message}`);
+  // Log error using Pino logger
+  logger.error(
+    {
+      err: {
+        message: err.message,
+        name: err.name,
+        stack: err.stack,
+        statusCode,
+        isOperational,
+      },
+      req: {
+        method: req.method,
+        url: req.originalUrl,
+        ip: req.ip,
+      },
+    },
+    `[${statusCode}] ${err.message} on ${req.method} ${req.originalUrl}`,
+  );
 
-  res.status(statusCode).json({
-    status: 'error',
-    message,
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
-  });
+  // Return detailed response in development mode
+  if (env.nodeEnv === 'development') {
+    res.status(statusCode).json({
+      success: false,
+      statusCode,
+      message: err.message,
+      errors,
+      stack: err.stack,
+      timestamp: new Date().toISOString(),
+    });
+    return;
+  }
+
+  // Return sanitized response in production mode
+  ApiResponse.send(res, statusCode, false, message, null, errors);
 };

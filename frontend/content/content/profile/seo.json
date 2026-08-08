@@ -1,0 +1,47 @@
+{
+  "title": "Shrinath Bhosale — Release Engineer & DevOps Specialist",
+  "description": "Portfolio of Shrinath Bhosale, Release Engineer with 5 years of IT experience in Release Engineering DevOps, CI/CD automation, UAT/Prod/DR deployments, and production support.",
+  "keywords": [
+    "Shrinath Bhosale",
+    "Release Engineer",
+    "DevOps Engineer",
+    "Production Support Specialist",
+    "Jenkins CI/CD",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "Bash Scripting",
+    "PostgreSQL",
+    "Oracle",
+    "MSSQL",
+    "ITIL CAB Releases"
+  ],
+  "openGraph": {
+    "title": "Shrinath Bhosale — Release Engineer & DevOps Specialist",
+    "description": "Enterprise Release Engineering, CI/CD Automation, and Production Systems Support.",
+    "type": "website",
+    "locale": "en_US",
+    "siteName": "Shrinath Bhosale Portfolio"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "Shrinath Bhosale — Release Engineer & DevOps Specialist",
+    "description": "5 Years of IT Experience in Release Engineering DevOps & Production Support."
+  },
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shrinath Bhosale",
+    "jobTitle": "Release Engineer | DevOps Specialist",
+    "email": "bhosaleshri05@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dombivli, Thane",
+      "addressCountry": "India"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/shrinathbhosale05",
+      "https://github.com/shrinathb05"
+    ]
+  }
+}

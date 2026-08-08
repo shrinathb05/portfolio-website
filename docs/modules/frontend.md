@@ -71,6 +71,14 @@ The **Frontend Application** is built on top of **Next.js 16 App Router**, **Typ
 - **Complete Technical Matrix**: 10-domain breakdown (CI/CD, Cloud, Databases, Scripting, Containers, Version Control, Release Management, OS, Security & Quality, Tools & Access).
 - **Navigation CTA**: Direct triggers to View Projects, View Experience, and Download Resume.
 
+### 6. Problems Solved Showcase (`app/problems/page.tsx` & `app/problems/[slug]/page.tsx`)
+- **Problems Listing**: Category filter chips, instant text search, statistics header, pagination, and responsive engineering case study cards.
+- **Case Study Detail**: Comprehensive breakdown including Problem Statement, Operational Context, Investigation & Root Cause Analysis (RCA), Solution & Execution Steps, Verifiable Operational Results, Lessons Learned, and JSON-LD structured data.
+
+### 7. Technical Engineering Blog (`app/blog/page.tsx` & `app/blog/[slug]/page.tsx`)
+- **Blog Listing**: Featured Article spotlight banner, category filter chips, search engine, reading time indicators, and responsive article cards grid.
+- **Article Detail Page**: Optimized typography, author metadata, publication dates, structured technical breakdown, category tags, author bio card, and JSON-LD `BlogPosting` metadata.
+
 ---
 
 ## Content Layer Architecture (`content/profile/`)

@@ -15,6 +15,8 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
   { label: 'Experience', href: '/experience' },
   { label: 'Skills', href: '/skills' },
   { label: 'Projects', href: '/projects' },
+  { label: 'Problems', href: '/problems' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
 

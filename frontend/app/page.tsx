@@ -409,9 +409,11 @@ export default function HomePage() {
               </div>
               <div className="mt-6 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted)]">
                 <span>{post.date}</span>
-                <span className="text-[var(--primary)] font-semibold flex items-center gap-1 hover:underline cursor-pointer">
-                  Read Post <ExternalLink className="h-3 w-3" />
-                </span>
+                <Link href={`/blog/${post.slug}`}>
+                  <span className="text-[var(--primary)] font-semibold flex items-center gap-1 hover:underline cursor-pointer">
+                    Read Post <ExternalLink className="h-3 w-3" />
+                  </span>
+                </Link>
               </div>
             </Card>
           ))}

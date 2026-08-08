@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.6.0] - 2026-08-08
+
+### Added
+- **Problems Solved Showcase (`app/problems/page.tsx`)**: Built engineering case studies listing page featuring instant text search, dynamic category filter pills, statistics bar, responsive case study cards, and pagination.
+- **Problem Detail Page (`app/problems/[slug]/page.tsx`)**: Built detailed case study architecture supporting Problem Statement, Operational Context, Root Cause Analysis (RCA), Solution & Execution Steps, Verifiable Operational Results, Lessons Learned, and JSON-LD `TechArticle` structured data.
+- **Technical Blog Listing (`app/blog/page.tsx`)**: Built engineering blog listing featuring Featured Article spotlight banner, category filter chips, search engine, reading time indicators, and responsive article cards grid.
+- **Blog Detail Page (`app/blog/[slug]/page.tsx`)**: Built technical article layout with optimized typography, author metadata, category tags, author bio card, and JSON-LD `BlogPosting` structured data.
+- **Structured Content Layer**: Created `content/profile/problems.json` and `content/profile/blog.json` datasets along with service abstractions `services/problems.ts` and `services/blog.ts`.
+- **Navigation Integration**: Updated header and footer navigation to include `/problems` and `/blog`.
+
 ## [v0.5.0] - 2026-08-08
 
 ### Added

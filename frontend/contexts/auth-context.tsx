@@ -4,6 +4,8 @@ import React, { createContext, useContext, useState, useSyncExternalStore } from
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 
+import { getApiUrl } from '@/lib/api';
+
 export interface UserProfile {
   id: string;
   email: string;
@@ -62,9 +64,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = async (email: string, password: string): Promise<boolean> => {
     setIsLoading(true);
     try {
-      const res = await fetch('/api/v1/auth/login', {
+      const res = await fetch(getApiUrl('/api/v1/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({ email, password }),
       });
 
@@ -142,12 +145,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(true);
     try {
       if (token) {
-        await fetch('/api/v1/auth/logout', {
+        await fetch(getApiUrl('/api/v1/auth/logout'), {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${token}`,
             'Content-Type': 'application/json',
           },
+          credentials: 'include',
         }).catch(() => null);
       }
     } finally {

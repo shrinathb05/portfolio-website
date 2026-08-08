@@ -294,3 +294,25 @@
 
 ### Notes
 - Stage 12 preparation is 100% complete. All code, Docker containers, CI workflows, and documentation are fully prepared for live deployment once cloud hosting infrastructure is provisioned.
+
+## 2026-08-08 - Day 9: Dual Architecture & Free Managed Cloud Deployment Support
+
+### Completed
+1. **Dual Architecture Engineering (Mode A vs Mode B)**:
+   - Configured application to support both **Mode A** (Self-Hosted Docker/VPS) and **Mode B** (Managed Cloud Free Tier: Cloudflare + Vercel + Render + Supabase).
+2. **Database Pooling & Prisma Schema Hardening**:
+   - Added `directUrl = env("DIRECT_URL")` to `prisma/schema.prisma` enabling PgBouncer transaction connection pooling for Supabase (`DATABASE_URL` port 6543) and direct migration access (`DIRECT_URL` port 5432).
+3. **Dynamic API Resolution (`frontend/lib/api.ts`)**:
+   - Implemented `getApiUrl()` helper enabling seamless API execution across both relative Nginx paths (VPS) and cross-origin HTTPS endpoints (Vercel/Render).
+4. **Vercel & Render Infrastructure Configuration**:
+   - Authored `render.yaml` blueprint for zero-downtime automated Render backend builds from GitHub.
+   - Authored `frontend/vercel.json` and updated `frontend/next.config.ts` with API rewrites.
+5. **Cross-Origin Authentication Hardening**:
+   - Updated Express `auth.controller.ts` with environment-configurable cookie options (`COOKIE_SAME_SITE` supporting `lax`, `strict`, `none`).
+6. **Documentation & Deployment Specifications**:
+   - Authored comprehensive guide `docs/MANAGED_CLOUD_DEPLOYMENT.md` covering Supabase setup, Render setup, Vercel setup, Cloudflare DNS, CORS, and free-tier operational assumptions.
+
+### Verification
+- `(cd backend && npm run type-check && npm run lint && npm test && npx prisma validate)` -> 19/19 Vitest integration tests passed, 0 TypeScript/ESLint errors, Prisma schema valid.
+- `(cd frontend && npm run type-check && npm run lint && npm run build)` -> 0 TypeScript/ESLint errors, Next.js production build succeeded.
+- `docker compose config` -> 100% valid multi-service Compose configuration.

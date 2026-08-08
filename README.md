@@ -19,7 +19,8 @@ The codebase includes an enterprise-grade AI Knowledge Base in [`docs/ai/`](docs
 - 🗄️ [Database Standards](docs/ai/DATABASE_STANDARDS.md)
 - 🧪 [Testing Standards](docs/ai/TESTING_STANDARDS.md)
 - 📦 [Dependency Management](docs/ai/DEPENDENCY_MANAGEMENT.md)
-- 🚀 [DevOps & Infrastructure Specification](docs/modules/devops.md)
+- 🚀 [DevOps & VPS Infrastructure Specification](docs/modules/devops.md)
+- ☁️ [Managed Cloud Deployment Specification (Vercel + Render + Supabase)](docs/MANAGED_CLOUD_DEPLOYMENT.md)
 - 🔒 [Platform Security Guide](docs/modules/security.md)
 
 ---

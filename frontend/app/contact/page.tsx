@@ -32,6 +32,7 @@ import {
   ScrollReveal,
   MagneticButton,
 } from '@/components/animations/motion';
+import { getApiUrl } from '@/lib/api';
 import { getContactData, ContactData } from '@/services/contact';
 
 export default function ContactPage() {
@@ -83,7 +84,7 @@ export default function ContactPage() {
 
     try {
       // Call backend API endpoint
-      const response = await fetch('/api/v1/contact', {
+      const response = await fetch(getApiUrl('/api/v1/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),

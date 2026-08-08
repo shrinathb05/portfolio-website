@@ -9,9 +9,9 @@ const server = http.createServer(app);
 const startServer = async (): Promise<void> => {
   try {
     await connectDatabase();
-    server.listen(env.port, () => {
-      logger.info(`Server running on port ${env.port} in [${env.nodeEnv}] mode`);
-      logger.info(`Health check available at http://localhost:${env.port}${env.apiPrefix}/health`);
+    server.listen(env.port, '0.0.0.0', () => {
+      logger.info(`Server running on port ${env.port} on 0.0.0.0 in [${env.nodeEnv}] mode`);
+      logger.info(`Health check available at ${env.apiPrefix}/health`);
     });
   } catch (error) {
     logger.error({ err: error }, 'Failed to start server due to database connection error');

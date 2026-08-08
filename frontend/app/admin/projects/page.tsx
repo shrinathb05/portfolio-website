@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { getApiUrl } from '@/lib/api';
 import rawProjects from '@content/profile/projects.json';
 
 interface ProjectItem {
@@ -56,7 +57,7 @@ export default function AdminProjectsPage() {
       localStorage.setItem('admin_projects_data', JSON.stringify(updated));
     }
     try {
-      await fetch('/api/v1/content/save', {
+      await fetch(getApiUrl('/api/v1/content/save'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'projects', data: updated }),

@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.3.0] - 2026-08-08
+
+### Added
+- **Managed Cloud Deployment Support (Vercel + Render + Supabase + Cloudflare)**:
+  - **Dual-Architecture Strategy**: Prepared application for Mode A (Self-Hosted Docker/VPS) and Mode B (Managed Cloud Free Tier).
+  - **Prisma Supabase Pooling**: Added `directUrl = env("DIRECT_URL")` to `schema.prisma` for PgBouncer connection pooling compatibility.
+  - **Dynamic API Client (`frontend/lib/api.ts`)**: Built helper for dynamic API URL resolution supporting both relative VPS paths and cross-origin Vercel/Render URLs.
+  - **Render Infrastructure-as-Code (`render.yaml`)**: Created Render blueprint specification for zero-downtime backend deployment from GitHub.
+  - **Vercel Configuration (`frontend/vercel.json` & `frontend/next.config.ts`)**: Added Vercel build settings and API rewrites support.
+  - **Configurable Cookie & Security Headers**: Made cookie `SameSite` and `Secure` attributes environment-configurable (`COOKIE_SAME_SITE`) for cross-domain auth support.
+  - **Managed Cloud Guide (`docs/MANAGED_CLOUD_DEPLOYMENT.md`)**: Authored step-by-step setup documentation for Vercel, Render, Supabase, Cloudflare, and DNS routing.
+
 ## [v1.2.0] - 2026-08-08
 
 ### Added

@@ -30,11 +30,16 @@ export class AuthController {
 
     const result = await this.authService.registerUser(req.body, clientInfo);
 
+    const sameSiteMode =
+      (process.env.COOKIE_SAME_SITE as 'strict' | 'lax' | 'none') ||
+      (process.env.NODE_ENV === 'production' ? 'none' : 'lax');
+    const isSecure = process.env.NODE_ENV === 'production' || sameSiteMode === 'none';
+
     // Set refresh token in HttpOnly cookie
     res.cookie(AUTH_CONSTANTS.COOKIE_NAME_REFRESH_TOKEN, result.tokens.refreshToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      secure: isSecure,
+      sameSite: sameSiteMode,
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
@@ -53,11 +58,16 @@ export class AuthController {
 
     const result = await this.authService.loginUser(req.body, clientInfo);
 
+    const sameSiteMode =
+      (process.env.COOKIE_SAME_SITE as 'strict' | 'lax' | 'none') ||
+      (process.env.NODE_ENV === 'production' ? 'none' : 'lax');
+    const isSecure = process.env.NODE_ENV === 'production' || sameSiteMode === 'none';
+
     // Set refresh token in HttpOnly cookie
     res.cookie(AUTH_CONSTANTS.COOKIE_NAME_REFRESH_TOKEN, result.tokens.refreshToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      secure: isSecure,
+      sameSite: sameSiteMode,
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
@@ -100,11 +110,16 @@ export class AuthController {
 
     const result = await this.authService.refreshSession(refreshToken, clientInfo);
 
+    const sameSiteMode =
+      (process.env.COOKIE_SAME_SITE as 'strict' | 'lax' | 'none') ||
+      (process.env.NODE_ENV === 'production' ? 'none' : 'lax');
+    const isSecure = process.env.NODE_ENV === 'production' || sameSiteMode === 'none';
+
     // Set updated refresh token in HttpOnly cookie
     res.cookie(AUTH_CONSTANTS.COOKIE_NAME_REFRESH_TOKEN, result.tokens.refreshToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      secure: isSecure,
+      sameSite: sameSiteMode,
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 

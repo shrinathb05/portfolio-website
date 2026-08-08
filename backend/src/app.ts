@@ -15,6 +15,12 @@ const app: Application = express();
 // Trust proxy for reverse proxies (Nginx / Docker / Cloudflare / Load Balancers)
 app.set('trust proxy', 1);
 
+// CORS Hardening & Dynamic Origin Validation
+const allowedOrigins = env.corsOrigin
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 // Security Headers (Helmet)
 app.use(
   helmet({
@@ -25,7 +31,7 @@ app.use(
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
-        connectSrc: ["'self'", 'http://localhost:3000', 'http://localhost:5000'],
+        connectSrc: ["'self'", ...allowedOrigins],
       },
     },
     crossOriginEmbedderPolicy: false,
@@ -33,17 +39,15 @@ app.use(
   })
 );
 
-// CORS Hardening
-const allowedOrigins = env.corsOrigin.split(',').map((origin) => origin.trim());
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (e.g. mobile apps, curl, server-to-server)
+      // Allow requests with no origin (e.g. mobile apps, curl, server-to-server, health probes)
       if (!origin) return callback(null, true);
       if (allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-      return callback(new Error(`CORS error: Origin ${origin} not allowed by policy`));
+      return callback(null, false);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],

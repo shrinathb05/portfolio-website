@@ -1,13 +1,13 @@
-import React from 'react';
+'use client';
+
+import React, { use, useState, useEffect } from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import type { Metadata } from 'next';
 import {
   ArrowLeft,
   Calendar,
   Clock,
   Tag,
-  FileText,
+  AlertTriangle,
 } from 'lucide-react';
 import { ResponsiveHeader } from '@/components/layout/responsive-header';
 import { ResponsiveFooter } from '@/components/layout/responsive-footer';
@@ -17,48 +17,71 @@ import { Heading } from '@/components/ui/heading';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { getBlogPostBySlug, getBlogPosts, BlogPost } from '@/services/blog';
+import { Skeleton } from '@/components/ui/skeleton';
+import { getBlogPostBySlug, BlogPost } from '@/services/blog';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  const posts = await getBlogPosts({ limit: 100 });
-  return posts.data.map((p) => ({
-    slug: p.slug,
-  }));
-}
+export default function BlogPostDetailPage({ params }: BlogPostPageProps) {
+  const resolvedParams = use(params);
+  const slug = resolvedParams.slug;
+  const [post, setPost] = useState<BlogPost | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const post = await getBlogPostBySlug(slug);
+  useEffect(() => {
+    getBlogPostBySlug(slug).then((res) => {
+      setPost(res);
+      setIsLoading(false);
+    });
+  }, [slug]);
 
-  if (!post) {
-    return {
-      title: 'Article Not Found - Shrinath Bhosale',
-    };
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)]">
+        <ResponsiveHeader />
+        <main className="flex-1 py-16">
+          <Container size="xl">
+            <div className="space-y-6 max-w-4xl">
+              <Skeleton shape="text" className="w-48 h-6" />
+              <Skeleton shape="rectangular" className="w-3/4 h-10 rounded-xl" />
+              <Skeleton shape="rectangular" className="w-full h-64 rounded-2xl" />
+            </div>
+          </Container>
+        </main>
+        <ResponsiveFooter />
+      </div>
+    );
   }
 
-  return {
-    title: `${post.title} - Shrinath Bhosale Blog`,
-    description: post.excerpt,
-    authors: [{ name: post.author.name }],
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      publishedTime: post.publishedAt,
-    },
-  };
-}
-
-export default async function BlogPostDetailPage({ params }: BlogPostPageProps) {
-  const { slug } = await params;
-  const post: BlogPost | null = await getBlogPostBySlug(slug);
-
   if (!post) {
-    notFound();
+    return (
+      <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)]">
+        <ResponsiveHeader />
+        <main className="flex-1 flex items-center justify-center py-20">
+          <Container size="sm">
+            <Card variant="outline" className="p-10 text-center space-y-4">
+              <div className="h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto">
+                <AlertTriangle className="h-6 w-6" />
+              </div>
+              <Heading level={2} size="h3">Article Not Found</Heading>
+              <p className="text-xs md:text-sm text-[var(--muted)]">
+                The technical blog article (&quot;{slug}&quot;) could not be located in our index.
+              </p>
+              <div className="pt-2">
+                <Link href="/blog">
+                  <Button variant="outline" size="sm" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+                    Return to Blog Articles Overview
+                  </Button>
+                </Link>
+              </div>
+            </Card>
+          </Container>
+        </main>
+        <ResponsiveFooter />
+      </div>
+    );
   }
 
   const jsonLd = {
@@ -67,11 +90,11 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
+    dateModified: post.updatedAt || post.publishedAt,
     author: {
       '@type': 'Person',
-      name: post.author.name,
-      jobTitle: post.author.role,
+      name: post.author?.name || 'Shrinath Bhosale',
+      jobTitle: post.author?.role || 'Release Engineer',
     },
   };
 
@@ -95,19 +118,17 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
               <ArrowLeft className="h-4 w-4" /> Back to All Articles
             </Link>
 
-            <div className="flex items-center gap-3 flex-wrap mt-2">
-              <Badge variant="primary" icon={<FileText className="h-3.5 w-3.5" />}>
-                {post.category}
-              </Badge>
+            <div className="flex items-center gap-2 flex-wrap mt-2">
+              <Badge variant="primary">{post.category}</Badge>
               <span className="text-xs text-[var(--muted)] flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" /> {post.readingTime}
               </span>
               <span className="text-xs text-[var(--muted)] flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5" /> {post.publishedAt}
+                <Calendar className="h-3.5 w-3.5" /> Published {post.publishedAt}
               </span>
             </div>
 
-            <Heading level={1} size="h1" gradient className="leading-snug">
+            <Heading level={1} size="h1" gradient className="leading-tight">
               {post.title}
             </Heading>
 
@@ -115,76 +136,72 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
               {post.excerpt}
             </p>
 
-            {/* Author Byline */}
-            <div className="flex items-center gap-3 pt-3 border-t border-[var(--border)]">
-              <div className="h-10 w-10 rounded-full bg-[var(--primary)] text-white flex items-center justify-center font-bold text-sm">
+            <div className="flex items-center gap-3 pt-4 border-t border-[var(--border)] mt-2">
+              <div className="h-10 w-10 rounded-full bg-[var(--primary)]/20 text-[var(--primary)] font-bold text-xs flex items-center justify-center shrink-0">
                 SB
               </div>
-              <div>
-                <p className="font-bold text-sm text-[var(--text)]">{post.author.name}</p>
-                <p className="text-xs text-[var(--muted)]">{post.author.role}</p>
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-[var(--text)]">{post.author?.name || 'Shrinath Bhosale'}</span>
+                <span className="text-[10px] text-[var(--muted)]">{post.author?.role || 'Release Engineer & DevOps Specialist'}</span>
               </div>
             </div>
           </div>
         </Container>
       </Section>
 
-      {/* Main Article Body */}
+      {/* Main Content Body */}
       <main className="flex-1">
         <Section spacing="lg">
           <Container size="xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              {/* Main Column (8 Cols): Typography Content */}
-              <div className="lg:col-span-8 flex flex-col gap-8 text-base text-[var(--text)] leading-relaxed">
+              {/* Main Article Body (8 Cols) */}
+              <div className="lg:col-span-8 space-y-6">
                 <Card variant="default" className="p-6 md:p-10 space-y-6">
-                  <div className="whitespace-pre-line text-sm md:text-base text-[var(--text)] space-y-4">
+                  <div className="prose dark:prose-invert max-w-none text-xs md:text-sm leading-relaxed text-[var(--text)] whitespace-pre-line">
                     {post.content}
                   </div>
                 </Card>
 
-                {/* Article Tags */}
-                <div className="flex items-center gap-2 flex-wrap pt-4 border-t border-[var(--border)]">
-                  <span className="text-xs font-semibold text-[var(--muted)] flex items-center gap-1">
-                    <Tag className="h-3.5 w-3.5" /> Tags:
-                  </span>
-                  {post.tags.map((tag, idx) => (
-                    <Badge key={idx} variant="secondary" size="sm">
-                      #{tag}
-                    </Badge>
-                  ))}
-                </div>
+                {post.tags && post.tags.length > 0 && (
+                  <div className="flex items-center gap-2 flex-wrap pt-4">
+                    <Tag className="h-4 w-4 text-[var(--muted)]" />
+                    <span className="text-xs font-semibold text-[var(--muted)]">Tags:</span>
+                    {post.tags.map((t, idx) => (
+                      <Badge key={idx} variant="outline" size="sm">
+                        {t}
+                      </Badge>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              {/* Sidebar Column (4 Cols) */}
+              {/* Sidebar (4 Cols) */}
               <div className="lg:col-span-4 flex flex-col gap-6">
                 <Card variant="default" className="p-6 flex flex-col gap-4 sticky top-24">
                   <h3 className="font-bold text-base text-[var(--text)] border-b border-[var(--border)] pb-3">
-                    About the Author
+                    Article Overview
                   </h3>
-                  <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 rounded-xl bg-[var(--primary)] text-white flex items-center justify-center font-bold">
-                      SB
+                  <div className="space-y-3 text-xs">
+                    <div>
+                      <span className="text-[var(--muted)] block">Category</span>
+                      <span className="font-semibold text-[var(--text)]">{post.category}</span>
                     </div>
                     <div>
-                      <h4 className="font-bold text-sm text-[var(--text)]">{post.author.name}</h4>
-                      <p className="text-xs text-[var(--muted)]">{post.author.role}</p>
+                      <span className="text-[var(--muted)] block">Published Date</span>
+                      <span className="font-semibold text-[var(--text)]">{post.publishedAt}</span>
+                    </div>
+                    <div>
+                      <span className="text-[var(--muted)] block">Reading Time</span>
+                      <span className="font-semibold text-[var(--text)]">{post.readingTime}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-[var(--muted)] leading-relaxed pt-1">
-                    Release Engineer with 5 years of IT experience specializing in enterprise BFSI releases, CI/CD automation, and multi-database operations.
-                  </p>
 
-                  <div className="pt-4 border-t border-[var(--border)] flex flex-col gap-2">
+                  <div className="pt-4 border-t border-[var(--border)]">
                     <Link href="/blog">
                       <Button variant="outline" size="sm" className="w-full" leftIcon={<ArrowLeft className="h-4 w-4" />}>
-                        Explore More Articles
+                        All Articles
                       </Button>
                     </Link>
-                    <a href="mailto:bhosaleshri05@gmail.com">
-                      <Button variant="primary" size="sm" className="w-full">
-                        Contact Author
-                      </Button>
-                    </a>
                   </div>
                 </Card>
               </div>

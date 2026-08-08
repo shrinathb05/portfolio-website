@@ -1,7 +1,7 @@
-import React from 'react';
+'use client';
+
+import React, { use, useState, useEffect } from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import type { Metadata } from 'next';
 import {
   ArrowLeft,
   Wrench,
@@ -17,46 +17,71 @@ import { Heading } from '@/components/ui/heading';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { getProblemBySlug, getProblems, ProblemCaseStudy } from '@/services/problems';
+import { Skeleton } from '@/components/ui/skeleton';
+import { getProblemBySlug, ProblemCaseStudy } from '@/services/problems';
 
 interface ProblemPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  const problems = await getProblems({ limit: 100 });
-  return problems.data.map((p) => ({
-    slug: p.slug,
-  }));
-}
+export default function ProblemDetailPage({ params }: ProblemPageProps) {
+  const resolvedParams = use(params);
+  const slug = resolvedParams.slug;
+  const [problem, setProblem] = useState<ProblemCaseStudy | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-export async function generateMetadata({ params }: ProblemPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const problem = await getProblemBySlug(slug);
+  useEffect(() => {
+    getProblemBySlug(slug).then((res) => {
+      setProblem(res);
+      setIsLoading(false);
+    });
+  }, [slug]);
 
-  if (!problem) {
-    return {
-      title: 'Case Study Not Found - Shrinath Bhosale',
-    };
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)]">
+        <ResponsiveHeader />
+        <main className="flex-1 py-16">
+          <Container size="xl">
+            <div className="space-y-6">
+              <Skeleton shape="text" className="w-48 h-6" />
+              <Skeleton shape="rectangular" className="w-3/4 h-10 rounded-xl" />
+              <Skeleton shape="rectangular" className="w-full h-64 rounded-2xl" />
+            </div>
+          </Container>
+        </main>
+        <ResponsiveFooter />
+      </div>
+    );
   }
 
-  return {
-    title: `${problem.title} - Engineering Case Study`,
-    description: problem.shortDescription,
-    openGraph: {
-      title: problem.title,
-      description: problem.shortDescription,
-      type: 'article',
-    },
-  };
-}
-
-export default async function ProblemDetailPage({ params }: ProblemPageProps) {
-  const { slug } = await params;
-  const problem: ProblemCaseStudy | null = await getProblemBySlug(slug);
-
   if (!problem) {
-    notFound();
+    return (
+      <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)]">
+        <ResponsiveHeader />
+        <main className="flex-1 flex items-center justify-center py-20">
+          <Container size="sm">
+            <Card variant="outline" className="p-10 text-center space-y-4">
+              <div className="h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto">
+                <AlertTriangle className="h-6 w-6" />
+              </div>
+              <Heading level={2} size="h3">Case Study Not Found</Heading>
+              <p className="text-xs md:text-sm text-[var(--muted)]">
+                The engineering case study you requested (&quot;{slug}&quot;) could not be located in our records.
+              </p>
+              <div className="pt-2">
+                <Link href="/problems">
+                  <Button variant="outline" size="sm" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+                    Return to Case Studies Overview
+                  </Button>
+                </Link>
+              </div>
+            </Card>
+          </Container>
+        </main>
+        <ResponsiveFooter />
+      </div>
+    );
   }
 
   const jsonLd = {
@@ -65,7 +90,7 @@ export default async function ProblemDetailPage({ params }: ProblemPageProps) {
     headline: problem.title,
     description: problem.shortDescription,
     datePublished: problem.createdAt,
-    dateModified: problem.updatedAt,
+    dateModified: problem.updatedAt || problem.createdAt,
     author: {
       '@type': 'Person',
       name: 'Shrinath Bhosale',
@@ -111,7 +136,7 @@ export default async function ProblemDetailPage({ params }: ProblemPageProps) {
             </p>
 
             <div className="flex flex-wrap gap-2 pt-2">
-              {problem.technologies.map((tech, idx) => (
+              {problem.technologies && problem.technologies.map((tech, idx) => (
                 <Badge key={idx} variant="outline">
                   {tech}
                 </Badge>
@@ -129,96 +154,118 @@ export default async function ProblemDetailPage({ params }: ProblemPageProps) {
               {/* Left Column (8 Cols): Main Case Study Breakdown */}
               <div className="lg:col-span-8 flex flex-col gap-10">
                 {/* 1. Problem Statement */}
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <div className="p-2 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)]">
-                      <AlertTriangle className="h-5 w-5" />
+                {problem.problem && (
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2">
+                      <div className="p-2 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)]">
+                        <AlertTriangle className="h-5 w-5" />
+                      </div>
+                      <Heading level={2} size="h3">
+                        Problem Statement
+                      </Heading>
                     </div>
-                    <Heading level={2} size="h3">
-                      Problem Statement
-                    </Heading>
+                    <Card variant="default" className="p-6 border-l-4 border-l-[var(--primary)]">
+                      <p className="text-sm md:text-base text-[var(--text)] leading-relaxed">
+                        {problem.problem}
+                      </p>
+                    </Card>
                   </div>
-                  <Card variant="default" className="p-6 border-l-4 border-l-[var(--primary)]">
-                    <p className="text-sm md:text-base text-[var(--text)] leading-relaxed">
-                      {problem.problem}
-                    </p>
-                  </Card>
-                </div>
+                )}
 
                 {/* 2. System Context */}
-                <div className="space-y-3">
-                  <Heading level={2} size="h3">
-                    Operational Context
-                  </Heading>
-                  <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed">
-                    {problem.context}
-                  </p>
-                </div>
+                {problem.context && (
+                  <div className="space-y-3">
+                    <Heading level={2} size="h3">
+                      Operational Context
+                    </Heading>
+                    <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed">
+                      {problem.context}
+                    </p>
+                  </div>
+                )}
 
                 {/* 3. Investigation & Root Cause */}
-                <div className="space-y-4">
-                  <Heading level={2} size="h3">
-                    Investigation & Root Cause Analysis (RCA)
-                  </Heading>
-                  <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed">
-                    {problem.investigation}
-                  </p>
-                  <Card variant="default" className="p-5 bg-[var(--surface)] border-[var(--border)]">
-                    <h4 className="font-bold text-sm text-[var(--text)] mb-1">Identified Root Cause:</h4>
-                    <p className="text-xs md:text-sm text-[var(--muted)] leading-relaxed">
-                      {problem.rootCause}
-                    </p>
-                  </Card>
-                </div>
-
-                {/* 4. Solution & Implementation */}
-                <div className="space-y-4">
-                  <Heading level={2} size="h3">
-                    Solution & Execution Steps
-                  </Heading>
-                  <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed">
-                    {problem.solution}
-                  </p>
-                  <div className="space-y-3 pt-2">
-                    {problem.implementation.map((step, idx) => (
-                      <Card key={idx} variant="default" className="p-4 flex items-start gap-3">
-                        <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
-                          {idx + 1}
-                        </div>
-                        <p className="text-xs md:text-sm text-[var(--text)] font-medium leading-normal">
-                          {step}
+                {(problem.investigation || problem.rootCause) && (
+                  <div className="space-y-4">
+                    <Heading level={2} size="h3">
+                      Investigation & Root Cause Analysis (RCA)
+                    </Heading>
+                    {problem.investigation && (
+                      <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed">
+                        {problem.investigation}
+                      </p>
+                    )}
+                    {problem.rootCause && (
+                      <Card variant="default" className="p-5 bg-[var(--surface)] border-[var(--border)]">
+                        <h4 className="font-bold text-sm text-[var(--text)] mb-1">Identified Root Cause:</h4>
+                        <p className="text-xs md:text-sm text-[var(--muted)] leading-relaxed">
+                          {problem.rootCause}
                         </p>
                       </Card>
-                    ))}
+                    )}
                   </div>
-                </div>
+                )}
+
+                {/* 4. Solution & Implementation */}
+                {(problem.solution || (problem.implementation && problem.implementation.length > 0)) && (
+                  <div className="space-y-4">
+                    <Heading level={2} size="h3">
+                      Solution & Execution Steps
+                    </Heading>
+                    {problem.solution && (
+                      <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed">
+                        {problem.solution}
+                      </p>
+                    )}
+                    {problem.implementation && problem.implementation.length > 0 && (
+                      <div className="space-y-3 pt-2">
+                        {problem.implementation.map((step, idx) => (
+                          <Card key={idx} variant="default" className="p-4 flex items-start gap-3">
+                            <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                              {idx + 1}
+                            </div>
+                            <p className="text-xs md:text-sm text-[var(--text)] font-medium leading-normal">
+                              {step}
+                            </p>
+                          </Card>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* 5. Result & Lessons Learned */}
-                <div className="space-y-4 pt-4 border-t border-[var(--border)]">
-                  <Heading level={2} size="h3">
-                    Outcome & Operational Lessons Learned
-                  </Heading>
-                  <Card variant="glass" className="p-6 border-emerald-500/30">
-                    <div className="flex items-center gap-2 mb-2 text-emerald-500 font-bold text-sm">
-                      <CheckCircle2 className="h-5 w-5" /> Verifiable Operational Result
-                    </div>
-                    <p className="text-sm text-[var(--text)] font-medium leading-relaxed">
-                      {problem.result}
-                    </p>
-                  </Card>
-
-                  <div className="space-y-2 pt-2">
-                    <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--muted)]">Key Takeaways:</h4>
-                    <div className="space-y-2">
-                      {problem.lessonsLearned.map((lesson, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-xs md:text-sm text-[var(--muted)]">
-                          <span className="text-[var(--primary)] font-bold">•</span>
-                          <span>{lesson}</span>
+                {(problem.result || (problem.lessonsLearned && problem.lessonsLearned.length > 0)) && (
+                  <div className="space-y-4 pt-4 border-t border-[var(--border)]">
+                    <Heading level={2} size="h3">
+                      Outcome & Operational Lessons Learned
+                    </Heading>
+                    {problem.result && (
+                      <Card variant="glass" className="p-6 border-emerald-500/30">
+                        <div className="flex items-center gap-2 mb-2 text-emerald-500 font-bold text-sm">
+                          <CheckCircle2 className="h-5 w-5" /> Verifiable Operational Result
                         </div>
-                      ))}
-                    </div>
+                        <p className="text-sm text-[var(--text)] font-medium leading-relaxed">
+                          {problem.result}
+                        </p>
+                      </Card>
+                    )}
+
+                    {problem.lessonsLearned && problem.lessonsLearned.length > 0 && (
+                      <div className="space-y-2 pt-2">
+                        <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--muted)]">Key Takeaways:</h4>
+                        <div className="space-y-2">
+                          {problem.lessonsLearned.map((lesson, idx) => (
+                            <div key={idx} className="flex items-start gap-2 text-xs md:text-sm text-[var(--muted)]">
+                              <span className="text-[var(--primary)] font-bold">•</span>
+                              <span>{lesson}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Right Column (4 Cols): Sidebar Specs */}
@@ -242,16 +289,18 @@ export default async function ProblemDetailPage({ params }: ProblemPageProps) {
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[var(--border)]">
-                    <span className="text-xs text-[var(--muted)] font-semibold block mb-2">Technologies Used</span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {problem.technologies.map((t, idx) => (
-                        <Badge key={idx} variant="outline" size="sm">
-                          {t}
-                        </Badge>
-                      ))}
+                  {problem.technologies && problem.technologies.length > 0 && (
+                    <div className="pt-3 border-t border-[var(--border)]">
+                      <span className="text-xs text-[var(--muted)] font-semibold block mb-2">Technologies Used</span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {problem.technologies.map((t, idx) => (
+                          <Badge key={idx} variant="outline" size="sm">
+                            {t}
+                          </Badge>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   <div className="pt-4 border-t border-[var(--border)]">
                     <Link href="/problems">

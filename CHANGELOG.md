@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.2.0] - 2026-08-08
+
+### Added
+- **Stage 12 — Production Deployment Preparation & Audit**:
+  - **Deployment Specification (`docs/DEPLOYMENT.md`)**: Authored enterprise deployment guide detailing container topology, environment variables, safe Prisma migrations, disaster recovery backups, and host prerequisites.
+  - **Production Docker Image Builds**: Verified multi-stage Docker builds (`portfolio-website-frontend:latest` and `portfolio-website-backend:latest`) running as unprivileged non-root users (`USER nextjs` & `USER expressjs`).
+  - **Prerequisites Audit**: Documented missing external cloud deployment prerequisites (Cloud VM / ECS cluster, domain DNS records, SSL/TLS termination certificates, live database secrets).
+
 ## [v1.1.0] - 2026-08-08
 
 ### Added

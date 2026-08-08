@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.0.0] - 2026-08-08
+
+### Added
+- **Stage 9 — SEO Architecture & Search Engine Optimization**:
+  - **Comprehensive Metadata Matrix**: Added route-level metadata layouts across all public routes (`/about`, `/projects`, `/experience`, `/skills`, `/problems`, `/blog`, `/certifications`, `/resume`, `/contact`) with unique title tags, meta descriptions, and canonical URLs.
+  - **Dynamic Sitemap & Robots (`app/sitemap.ts` & `app/robots.ts`)**: Built dynamic sitemap generator mapping all static pages and dynamic case study/blog article slugs. Built robots.txt restricting `/admin/`, `/login`, `/api/`.
+  - **Open Graph & Twitter Social Sharing Cards**: Created high-resolution Open Graph banner image (`public/og-image.jpg`) and configured `og:title`, `og:description`, `og:image`, and `twitter:card`.
+  - **Structured Data (JSON-LD Schemas)**: Injected `Person` and `WebSite` schemas into root layout, `TechArticle` schema into case study views, and `BlogPosting` schema into blog article views.
+  - **Indexing Controls**: Configured explicit `noindex, nofollow` metadata on administrative routes (`/admin` and `/login`).
+
+- **Stage 10 — Performance Optimization**:
+  - **Font Display Strategy**: Configured `next/font/google` (`Geist` and `Geist_Mono`) with `display: 'swap'` and zero render-blocking HTTP requests.
+  - **GPU-Accelerated Animations**: Optimized Framer Motion animations to use composite-only properties (`transform` & `opacity`) with fast `0.18s`–`0.25s` durations.
+  - **Reduced Motion Accessibility**: Added `@media (prefers-reduced-motion: reduce)` global CSS rule.
+  - **Database Indexing**: Verified Prisma schema indexes on heavily queried columns (`slug`, `email`, `roleId`, `isPublished`, `isFeatured`).
+
 ## [v0.9.0] - 2026-08-08
 
 ### Added

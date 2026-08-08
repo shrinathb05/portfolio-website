@@ -15,7 +15,7 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
   { label: 'Experience', href: '/experience' },
   { label: 'Skills', href: '/skills' },
   { label: 'Projects', href: '/projects' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export interface ResponsiveHeaderProps {

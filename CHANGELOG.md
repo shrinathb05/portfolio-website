@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.7.0] - 2026-08-08
+
+### Added
+- **Certifications Showcase Page (`app/certifications/page.tsx`)**: Built professional certifications page featuring badge headers, metrics bar, grid layout for verified credentials, and fallback empty state card highlighting Shrinath's 5 years of production IT experience.
+- **Interactive & Printable Resume Page (`app/resume/page.tsx`)**: Built structured resume showcase with PDF download trigger (`/DevOpsEngineer.pdf`), print support via `@media print` CSS engine, professional summary, experience summary, skills summary, and education summary.
+- **Contact Page & Backend API Integration (`app/contact/page.tsx` & `backend/src/modules/contact/`)**: Built contact form with Zod schema validation, honeypot spam protection, direct email/LinkedIn/GitHub cards, and backend API integration (`POST /api/v1/contact`).
+- **Contact API & Vitest Test Suite (`backend/tests/integration/contact.api.test.ts`)**: Built backend Express contact router with Zod validation, honeypot spam check, and automated integration test suite (4/4 tests passed).
+
 ## [v0.6.0] - 2026-08-08
 
 ### Added

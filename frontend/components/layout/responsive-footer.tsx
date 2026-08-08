@@ -39,6 +39,8 @@ export function ResponsiveFooter() {
               <li><Link href="/projects" className="hover:text-[var(--primary)] transition-colors">Projects</Link></li>
               <li><Link href="/problems" className="hover:text-[var(--primary)] transition-colors">Problems</Link></li>
               <li><Link href="/blog" className="hover:text-[var(--primary)] transition-colors">Blog</Link></li>
+              <li><Link href="/certifications" className="hover:text-[var(--primary)] transition-colors">Certifications</Link></li>
+              <li><Link href="/resume" className="hover:text-[var(--primary)] transition-colors">Resume</Link></li>
               <li><Link href="/contact" className="hover:text-[var(--primary)] transition-colors">Contact</Link></li>
             </ul>
           </div>

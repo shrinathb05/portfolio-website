@@ -79,6 +79,18 @@ The **Frontend Application** is built on top of **Next.js 16 App Router**, **Typ
 - **Blog Listing**: Featured Article spotlight banner, category filter chips, search engine, reading time indicators, and responsive article cards grid.
 - **Article Detail Page**: Optimized typography, author metadata, publication dates, structured technical breakdown, category tags, author bio card, and JSON-LD `BlogPosting` metadata.
 
+### 8. Professional Certifications (`app/certifications/page.tsx`)
+- **Page Hero**: Badge indicator, page title, and statistics metrics (certifications count, 5 years IT experience, 100% ITIL/CAB compliance).
+- **Graceful Card Grid & Empty State**: Renders verified certifications or professional empty state card detailing Shrinath's 5-year production release history.
+
+### 9. Resume Page (`app/resume/page.tsx`)
+- **Interactive & Printable CV**: Professional summary, role breakdown, technical matrix, and academic credentials.
+- **Action Triggers**: Download Resume PDF (`/DevOpsEngineer.pdf`), Contact Me link, and `@media print` CSS engine for crisp, unstyled print exports.
+
+### 10. Contact Page (`app/contact/page.tsx`)
+- **Direct Channels**: Direct email (`bhosaleshri05@gmail.com`), location (`Dombivli, Thane, India`), LinkedIn, GitHub, and 24-hour response SLA indicator.
+- **Interactive Form**: Inputs for Full Name, Email, Subject, Message, Zod validation, honeypot spam protection, and backend API integration (`POST /api/v1/contact`).
+
 ---
 
 ## Content Layer Architecture (`content/profile/`)

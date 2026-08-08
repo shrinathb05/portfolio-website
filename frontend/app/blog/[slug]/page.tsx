@@ -79,8 +79,10 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
     <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200">
       {/* JSON-LD Structured Data */}
       <script
+        id="json-ld-blog-post"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        suppressHydrationWarning
       />
 
       <ResponsiveHeader />

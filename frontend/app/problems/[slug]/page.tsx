@@ -77,8 +77,10 @@ export default async function ProblemDetailPage({ params }: ProblemPageProps) {
     <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200">
       {/* JSON-LD Structured Data */}
       <script
+        id="json-ld-problem-case-study"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        suppressHydrationWarning
       />
 
       <ResponsiveHeader />

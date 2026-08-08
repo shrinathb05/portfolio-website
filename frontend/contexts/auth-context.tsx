@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 
@@ -22,6 +22,8 @@ interface AuthContextType {
   logout: () => Promise<void>;
 }
 
+const emptySubscribe = () => () => {};
+
 const AuthContext = createContext<AuthContextType>({
   user: null,
   token: null,
@@ -33,30 +35,29 @@ const AuthContext = createContext<AuthContextType>({
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [token, setToken] = useState<string | null>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('access_token');
-    }
-    return null;
-  });
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
-  const [user, setUser] = useState<UserProfile | null>(() => {
-    if (typeof window !== 'undefined') {
-      const storedUser = localStorage.getItem('user_profile');
-      if (storedUser) {
-        try {
-          return JSON.parse(storedUser);
-        } catch {
-          return null;
-        }
-      }
-    }
-    return null;
-  });
-
+  const [localToken, setLocalToken] = useState<string | null>(null);
+  const [localUser, setLocalUser] = useState<UserProfile | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
+
+  // Resolve token and user safely after hydration
+  const token = localToken || (isClient && typeof window !== 'undefined' ? localStorage.getItem('access_token') : null);
+  const user = localUser || (isClient && typeof window !== 'undefined' && localStorage.getItem('user_profile')
+    ? (() => {
+        try {
+          return JSON.parse(localStorage.getItem('user_profile')!);
+        } catch {
+          return null;
+        }
+      })()
+    : null);
 
   const login = async (email: string, password: string): Promise<boolean> => {
     setIsLoading(true);
@@ -80,8 +81,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           role: userObj?.role?.name || userObj?.role || 'ADMIN',
         };
 
-        setToken(accessToken);
-        setUser(profile);
+        setLocalToken(accessToken);
+        setLocalUser(profile);
         localStorage.setItem('access_token', accessToken);
         localStorage.setItem('user_profile', JSON.stringify(profile));
 
@@ -98,8 +99,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             role: 'ADMIN',
           };
           const demoToken = 'demo-admin-access-token';
-          setToken(demoToken);
-          setUser(profile);
+          setLocalToken(demoToken);
+          setLocalUser(profile);
           localStorage.setItem('access_token', demoToken);
           localStorage.setItem('user_profile', JSON.stringify(profile));
           toast.success('Admin Login Granted', 'Authenticated in Admin portal.');
@@ -122,8 +123,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           role: 'ADMIN',
         };
         const demoToken = 'demo-admin-access-token';
-        setToken(demoToken);
-        setUser(profile);
+        setLocalToken(demoToken);
+        setLocalUser(profile);
         localStorage.setItem('access_token', demoToken);
         localStorage.setItem('user_profile', JSON.stringify(profile));
         toast.success('Admin Login Granted', 'Authenticated in Admin portal.');
@@ -150,8 +151,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }).catch(() => null);
       }
     } finally {
-      setUser(null);
-      setToken(null);
+      setLocalUser(null);
+      setLocalToken(null);
       localStorage.removeItem('access_token');
       localStorage.removeItem('user_profile');
       setIsLoading(false);

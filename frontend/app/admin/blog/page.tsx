@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Plus, Edit2, Trash2, X, Save } from 'lucide-react';
+import { Plus, Edit2, Trash2, X, Save, FileText } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Heading } from '@/components/ui/heading';
 import { Badge } from '@/components/ui/badge';
@@ -17,6 +17,8 @@ interface BlogPostItem {
   title: string;
   category: string;
   excerpt: string;
+  content: string;
+  tags: string[];
   readingTime: string;
   publishedAt: string;
   isFeatured: boolean;
@@ -29,10 +31,23 @@ export default function AdminBlogPage() {
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingPost, setEditingPost] = useState<BlogPostItem | null>(null);
-  const [formData, setFormData] = useState<Partial<BlogPostItem>>({
+  const [formData, setFormData] = useState<{
+    title: string;
+    slug: string;
+    category: string;
+    excerpt: string;
+    content: string;
+    tags: string;
+    readingTime: string;
+    publishedAt: string;
+    isFeatured: boolean;
+  }>({
     title: '',
+    slug: '',
     category: 'Release Engineering',
     excerpt: '',
+    content: '',
+    tags: '',
     readingTime: '6 min read',
     publishedAt: '2026-08-08',
     isFeatured: false,
@@ -42,8 +57,11 @@ export default function AdminBlogPage() {
     setEditingPost(null);
     setFormData({
       title: '',
+      slug: '',
       category: 'Release Engineering',
       excerpt: '',
+      content: '### 1. Overview\nEnter article details here...\n\n### 2. Strategy\nFurther technical breakdown...',
+      tags: 'Jenkins, HCL DevOps, ITIL, Release Management, Git',
       readingTime: '5 min read',
       publishedAt: new Date().toISOString().split('T')[0],
       isFeatured: false,
@@ -53,7 +71,17 @@ export default function AdminBlogPage() {
 
   const handleOpenEdit = (post: BlogPostItem) => {
     setEditingPost(post);
-    setFormData({ ...post });
+    setFormData({
+      title: post.title || '',
+      slug: post.slug || '',
+      category: post.category || '',
+      excerpt: post.excerpt || '',
+      content: post.content || '',
+      tags: Array.isArray(post.tags) ? post.tags.join(', ') : '',
+      readingTime: post.readingTime || '5 min read',
+      publishedAt: post.publishedAt || new Date().toISOString().split('T')[0],
+      isFeatured: Boolean(post.isFeatured),
+    });
     setIsModalOpen(true);
   };
 
@@ -61,20 +89,43 @@ export default function AdminBlogPage() {
     e.preventDefault();
     if (!formData.title) return;
 
+    const parsedTags = formData.tags
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
+
+    const generatedSlug =
+      formData.slug || formData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
     if (editingPost) {
       setPosts(
         posts.map((p) =>
-          p.id === editingPost.id ? ({ ...p, ...formData } as BlogPostItem) : p
+          p.id === editingPost.id
+            ? {
+                ...p,
+                title: formData.title,
+                slug: generatedSlug,
+                category: formData.category,
+                excerpt: formData.excerpt,
+                content: formData.content,
+                tags: parsedTags,
+                readingTime: formData.readingTime,
+                publishedAt: formData.publishedAt,
+                isFeatured: formData.isFeatured,
+              }
+            : p
         )
       );
       toast.success('Article Saved', `"${formData.title}" updated.`);
     } else {
       const newPost: BlogPostItem = {
         id: `blog-${Date.now()}`,
-        slug: formData.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'new-article',
-        title: formData.title || 'New Article',
+        slug: generatedSlug,
+        title: formData.title,
         category: formData.category || 'Engineering',
         excerpt: formData.excerpt || '',
+        content: formData.content || '',
+        tags: parsedTags,
         readingTime: formData.readingTime || '5 min read',
         publishedAt: formData.publishedAt || new Date().toISOString().split('T')[0],
         isFeatured: Boolean(formData.isFeatured),
@@ -98,7 +149,7 @@ export default function AdminBlogPage() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <Heading level={1} size="h2">Technical Blog Management</Heading>
-          <p className="text-xs md:text-sm text-[var(--muted)]">Publish, edit, draft, and manage technical articles.</p>
+          <p className="text-xs md:text-sm text-[var(--muted)]">Publish, edit, draft, and write full technical articles.</p>
         </div>
         <Button onClick={handleOpenAdd} leftIcon={<Plus className="h-4 w-4" />}>New Article</Button>
       </div>
@@ -123,7 +174,7 @@ export default function AdminBlogPage() {
                 onClick={() => handleOpenEdit(post)}
                 leftIcon={<Edit2 className="h-3.5 w-3.5" />}
               >
-                Edit
+                Edit Article
               </Button>
               <Button
                 variant="ghost"
@@ -141,12 +192,15 @@ export default function AdminBlogPage() {
 
       {/* Edit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <Card variant="default" className="w-full max-w-xl p-6 space-y-6 shadow-2xl relative">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <Heading level={2} size="h3">
-                {editingPost ? 'Edit Blog Article' : 'New Blog Article'}
-              </Heading>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+          <Card variant="default" className="w-full max-w-3xl p-6 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 sticky top-0 bg-[var(--surface)] z-10 pt-1">
+              <div className="flex items-center gap-2">
+                <FileText className="h-5 w-5 text-[var(--primary)]" />
+                <Heading level={2} size="h3">
+                  {editingPost ? 'Edit Blog Article Body' : 'New Blog Article Body'}
+                </Heading>
+              </div>
               <Button variant="ghost" size="icon" onClick={() => setIsModalOpen(false)}>
                 <X className="h-5 w-5" />
               </Button>
@@ -155,36 +209,60 @@ export default function AdminBlogPage() {
             <form onSubmit={handleSave} className="space-y-4">
               <Input
                 label="Article Title *"
-                value={formData.title || ''}
+                value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                required
-              />
-
-              <Input
-                label="Category *"
-                value={formData.category || ''}
-                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                 required
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Input
+                  label="Category *"
+                  value={formData.category}
+                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                  required
+                />
+                <Input
+                  label="URL Slug (Optional)"
+                  value={formData.slug}
+                  onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
+                  placeholder="zero-failure-enterprise-releases"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input
                   label="Reading Time"
-                  value={formData.readingTime || ''}
+                  value={formData.readingTime}
                   onChange={(e) => setFormData({ ...formData, readingTime: e.target.value })}
                 />
                 <Input
                   label="Publish Date"
-                  value={formData.publishedAt || ''}
+                  value={formData.publishedAt}
                   onChange={(e) => setFormData({ ...formData, publishedAt: e.target.value })}
                 />
               </div>
 
+              <Input
+                label="Tags (Comma separated)"
+                value={formData.tags}
+                onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
+                placeholder="Jenkins, HCL DevOps, ITIL, Release Management, Git"
+              />
+
               <Textarea
                 label="Excerpt Summary *"
-                value={formData.excerpt || ''}
+                value={formData.excerpt}
                 onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
-                rows={3}
+                rows={2}
+                required
+              />
+
+              <Textarea
+                label="Full Article Body (Markdown supported) *"
+                value={formData.content}
+                onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                placeholder="Write full article body text and markdown headers..."
+                rows={10}
                 required
               />
 
@@ -201,12 +279,12 @@ export default function AdminBlogPage() {
                 </label>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-[var(--border)]">
+              <div className="flex justify-end gap-3 pt-4 border-t border-[var(--border)] sticky bottom-0 bg-[var(--surface)] py-3">
                 <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
                   Cancel
                 </Button>
                 <Button type="submit" leftIcon={<Save className="h-4 w-4" />}>
-                  Save Blog Article
+                  Save Full Article
                 </Button>
               </div>
             </form>

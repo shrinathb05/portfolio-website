@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Plus, Edit2, Trash2, X, Save } from 'lucide-react';
+import { Plus, Edit2, Trash2, X, Save, FileText } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Heading } from '@/components/ui/heading';
 import { Badge } from '@/components/ui/badge';
@@ -17,6 +17,15 @@ interface ProblemItem {
   title: string;
   category: string;
   shortDescription: string;
+  technologies: string[];
+  problem: string;
+  context: string;
+  investigation: string;
+  rootCause: string;
+  solution: string;
+  implementation: string[];
+  result: string;
+  lessonsLearned: string[];
   impactMetric?: string;
   createdAt: string;
 }
@@ -27,30 +36,78 @@ export default function AdminProblemsPage() {
     rawProblems as unknown as ProblemItem[]
   );
 
-  // Modal state
+  // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProb, setEditingProb] = useState<ProblemItem | null>(null);
-  const [formData, setFormData] = useState<Partial<ProblemItem>>({
+  
+  // Form State covering complete Case Study fields
+  const [formData, setFormData] = useState<{
+    title: string;
+    slug: string;
+    category: string;
+    shortDescription: string;
+    technologies: string;
+    problem: string;
+    context: string;
+    investigation: string;
+    rootCause: string;
+    solution: string;
+    implementation: string;
+    result: string;
+    lessonsLearned: string;
+  }>({
     title: '',
-    category: 'CI/CD Automation',
+    slug: '',
+    category: 'Release Engineering & CI/CD',
     shortDescription: '',
-    impactMetric: '100% SLA Compliance',
+    technologies: '',
+    problem: '',
+    context: '',
+    investigation: '',
+    rootCause: '',
+    solution: '',
+    implementation: '',
+    result: '',
+    lessonsLearned: '',
   });
 
   const handleOpenAdd = () => {
     setEditingProb(null);
     setFormData({
       title: '',
-      category: 'CI/CD Automation',
+      slug: '',
+      category: 'Release Engineering & CI/CD',
       shortDescription: '',
-      impactMetric: 'Zero Critical Release Failures',
+      technologies: 'Jenkins, HCL DevOps, Git, GitHub, Oracle, PostgreSQL, ITIL',
+      problem: '',
+      context: '',
+      investigation: '',
+      rootCause: '',
+      solution: '',
+      implementation: 'Configured automated release pipelines in Jenkins and HCL DevOps.\nImplemented database validation scripts.\nEstablished ITIL RFC and CAB change checkpoints.',
+      result: 'Maintained 100% release success rate with zero critical deployment failures.',
+      lessonsLearned: 'Pre-release dry runs in DR environments eliminate 90% of go-live schema conflicts.\nStandardized change management accelerates cross-functional alignment.',
     });
     setIsModalOpen(true);
   };
 
   const handleOpenEdit = (prob: ProblemItem) => {
     setEditingProb(prob);
-    setFormData({ ...prob });
+    setFormData({
+      title: prob.title || '',
+      slug: prob.slug || '',
+      category: prob.category || '',
+      shortDescription: prob.shortDescription || '',
+      technologies: Array.isArray(prob.technologies) ? prob.technologies.join(', ') : '',
+      problem: prob.problem || '',
+      context: prob.context || '',
+      investigation: prob.investigation || '',
+      rootCause: prob.rootCause || '',
+      solution: prob.solution || '',
+      implementation: Array.isArray(prob.implementation) ? prob.implementation.join('\n') : prob.implementation || '',
+      result: prob.result || '',
+      lessonsLearned: Array.isArray(prob.lessonsLearned) ? prob.lessonsLearned.join('\n') : prob.lessonsLearned || '',
+    });
     setIsModalOpen(true);
   };
 
@@ -58,25 +115,68 @@ export default function AdminProblemsPage() {
     e.preventDefault();
     if (!formData.title) return;
 
+    const parsedTech = formData.technologies
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
+
+    const parsedImplementation = formData.implementation
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    const parsedLessons = formData.lessonsLearned
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    const generatedSlug =
+      formData.slug || formData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
     if (editingProb) {
       setProblems(
         problems.map((p) =>
-          p.id === editingProb.id ? ({ ...p, ...formData } as ProblemItem) : p
+          p.id === editingProb.id
+            ? {
+                ...p,
+                title: formData.title,
+                slug: generatedSlug,
+                category: formData.category,
+                shortDescription: formData.shortDescription,
+                technologies: parsedTech,
+                problem: formData.problem,
+                context: formData.context,
+                investigation: formData.investigation,
+                rootCause: formData.rootCause,
+                solution: formData.solution,
+                implementation: parsedImplementation,
+                result: formData.result,
+                lessonsLearned: parsedLessons,
+              }
+            : p
         )
       );
-      toast.success('Case Study Saved', `"${formData.title}" updated.`);
+      toast.success('Full Case Study Saved', `"${formData.title}" updated successfully.`);
     } else {
       const newProb: ProblemItem = {
         id: `prob-${Date.now()}`,
-        slug: formData.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'new-case-study',
-        title: formData.title || 'New Case Study',
-        category: formData.category || 'Release Automation',
-        shortDescription: formData.shortDescription || '',
-        impactMetric: formData.impactMetric || '100% Success Rate',
-        createdAt: '2026-08-08',
+        slug: generatedSlug,
+        title: formData.title,
+        category: formData.category || 'Release Engineering',
+        shortDescription: formData.shortDescription,
+        technologies: parsedTech,
+        problem: formData.problem,
+        context: formData.context,
+        investigation: formData.investigation,
+        rootCause: formData.rootCause,
+        solution: formData.solution,
+        implementation: parsedImplementation,
+        result: formData.result,
+        lessonsLearned: parsedLessons,
+        createdAt: new Date().toISOString().split('T')[0],
       };
       setProblems([newProb, ...problems]);
-      toast.success('Case Study Added', `"${newProb.title}" published.`);
+      toast.success('Full Case Study Added', `"${newProb.title}" published.`);
     }
 
     setIsModalOpen(false);
@@ -94,15 +194,15 @@ export default function AdminProblemsPage() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <Heading level={1} size="h2">Problems Solved Management</Heading>
-          <p className="text-xs md:text-sm text-[var(--muted)]">Manage engineering case studies, RCA investigations, and solution steps.</p>
+          <p className="text-xs md:text-sm text-[var(--muted)]">Upload and manage complete engineering case studies, RCA investigations, solutions, and implementation steps.</p>
         </div>
-        <Button onClick={handleOpenAdd} leftIcon={<Plus className="h-4 w-4" />}>Add Case Study</Button>
+        <Button onClick={handleOpenAdd} leftIcon={<Plus className="h-4 w-4" />}>Add Full Case Study</Button>
       </div>
 
       <div className="space-y-4">
         {problems.map((prob) => (
           <Card key={prob.id} variant="default" className="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div className="space-y-1">
+            <div className="space-y-1 flex-1">
               <div className="flex items-center gap-2">
                 <Badge variant="primary" size="sm">{prob.category}</Badge>
                 <span className="text-xs text-[var(--muted)] font-mono">{prob.createdAt}</span>
@@ -118,7 +218,7 @@ export default function AdminProblemsPage() {
                 onClick={() => handleOpenEdit(prob)}
                 leftIcon={<Edit2 className="h-3.5 w-3.5" />}
               >
-                Edit
+                Edit Case Study
               </Button>
               <Button
                 variant="ghost"
@@ -134,56 +234,175 @@ export default function AdminProblemsPage() {
         ))}
       </div>
 
-      {/* Edit Modal */}
+      {/* Full Case Study Edit / Upload Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <Card variant="default" className="w-full max-w-xl p-6 space-y-6 shadow-2xl relative">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <Heading level={2} size="h3">
-                {editingProb ? 'Edit Case Study' : 'Add Case Study'}
-              </Heading>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+          <Card variant="default" className="w-full max-w-3xl p-6 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 sticky top-0 bg-[var(--surface)] z-10 pt-1">
+              <div className="flex items-center gap-2">
+                <FileText className="h-5 w-5 text-[var(--primary)]" />
+                <Heading level={2} size="h3">
+                  {editingProb ? 'Edit Full Case Study' : 'Upload Full Case Study'}
+                </Heading>
+              </div>
               <Button variant="ghost" size="icon" onClick={() => setIsModalOpen(false)}>
                 <X className="h-5 w-5" />
               </Button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4">
-              <Input
-                label="Case Study Title *"
-                value={formData.title || ''}
-                onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                required
-              />
+            <form onSubmit={handleSave} className="space-y-6">
+              {/* Section 1: Overview */}
+              <div className="space-y-4">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--primary)] border-b border-[var(--border)] pb-1">
+                  1. Title & Overview
+                </h4>
+                
+                <Input
+                  label="Case Study Title *"
+                  value={formData.title}
+                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  placeholder="e.g. Enterprise BFSI Release Management & Zero-Failure Deployment Pipeline"
+                  required
+                />
 
-              <Input
-                label="Category *"
-                value={formData.category || ''}
-                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                required
-              />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="Category *"
+                    value={formData.category}
+                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                    placeholder="e.g. Release Engineering & CI/CD"
+                    required
+                  />
+                  <Input
+                    label="URL Slug (Optional)"
+                    value={formData.slug}
+                    onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
+                    placeholder="zero-failure-bfsi-release-pipeline"
+                  />
+                </div>
 
-              <Input
-                label="Impact Metric *"
-                value={formData.impactMetric || ''}
-                onChange={(e) => setFormData({ ...formData, impactMetric: e.target.value })}
-                placeholder="e.g. 100% Release Compliance & 0 Downtime"
-                required
-              />
+                <Textarea
+                  label="Short Card Description *"
+                  value={formData.shortDescription}
+                  onChange={(e) => setFormData({ ...formData, shortDescription: e.target.value })}
+                  placeholder="Brief 1-2 sentence summary displayed on cards..."
+                  rows={2}
+                  required
+                />
 
-              <Textarea
-                label="Short Problem Summary *"
-                value={formData.shortDescription || ''}
-                onChange={(e) => setFormData({ ...formData, shortDescription: e.target.value })}
-                rows={3}
-                required
-              />
+                <Input
+                  label="Technologies Used (Comma separated)"
+                  value={formData.technologies}
+                  onChange={(e) => setFormData({ ...formData, technologies: e.target.value })}
+                  placeholder="Jenkins, HCL DevOps, Git, GitHub, Oracle, PostgreSQL, ITIL, CAB"
+                />
+              </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-[var(--border)]">
+              {/* Section 2: Problem & Context */}
+              <div className="space-y-4">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--primary)] border-b border-[var(--border)] pb-1">
+                  2. Problem & Context
+                </h4>
+
+                <Textarea
+                  label="Problem Statement *"
+                  value={formData.problem}
+                  onChange={(e) => setFormData({ ...formData, problem: e.target.value })}
+                  placeholder="Describe the challenge or risk encountered..."
+                  rows={3}
+                  required
+                />
+
+                <Textarea
+                  label="Environment & Context *"
+                  value={formData.context}
+                  onChange={(e) => setFormData({ ...formData, context: e.target.value })}
+                  placeholder="Client environment, applications involved, and background context..."
+                  rows={3}
+                  required
+                />
+              </div>
+
+              {/* Section 3: Investigation & Root Cause */}
+              <div className="space-y-4">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--primary)] border-b border-[var(--border)] pb-1">
+                  3. Investigation & Technical Root Cause
+                </h4>
+
+                <Textarea
+                  label="Investigation & Audit Steps *"
+                  value={formData.investigation}
+                  onChange={(e) => setFormData({ ...formData, investigation: e.target.value })}
+                  placeholder="Audit procedures, log analysis, and discovery process..."
+                  rows={3}
+                  required
+                />
+
+                <Textarea
+                  label="Technical Root Cause *"
+                  value={formData.rootCause}
+                  onChange={(e) => setFormData({ ...formData, rootCause: e.target.value })}
+                  placeholder="Underlying technical failure or inefficiency..."
+                  rows={3}
+                  required
+                />
+              </div>
+
+              {/* Section 4: Solution & Implementation */}
+              <div className="space-y-4">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--primary)] border-b border-[var(--border)] pb-1">
+                  4. Solution & Implementation Steps
+                </h4>
+
+                <Textarea
+                  label="Solution Overview *"
+                  value={formData.solution}
+                  onChange={(e) => setFormData({ ...formData, solution: e.target.value })}
+                  placeholder="Architecture & strategy implemented to solve the issue..."
+                  rows={3}
+                  required
+                />
+
+                <Textarea
+                  label="Implementation Action Steps (One per line) *"
+                  value={formData.implementation}
+                  onChange={(e) => setFormData({ ...formData, implementation: e.target.value })}
+                  placeholder="Step 1: Configured Jenkins pipelines...\nStep 2: Built database validation scripts..."
+                  rows={4}
+                  required
+                />
+              </div>
+
+              {/* Section 5: Results & Lessons Learned */}
+              <div className="space-y-4">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--primary)] border-b border-[var(--border)] pb-1">
+                  5. Measurable Impact & Lessons Learned
+                </h4>
+
+                <Textarea
+                  label="Measurable Results / Impact *"
+                  value={formData.result}
+                  onChange={(e) => setFormData({ ...formData, result: e.target.value })}
+                  placeholder="Maintained 100% release success rate with zero critical deployment failures..."
+                  rows={2}
+                  required
+                />
+
+                <Textarea
+                  label="Lessons Learned (One per line)"
+                  value={formData.lessonsLearned}
+                  onChange={(e) => setFormData({ ...formData, lessonsLearned: e.target.value })}
+                  placeholder="Lesson 1: Pre-release dry runs in DR environments eliminate 90% of conflicts...\nLesson 2: Standardized change management accelerates alignment..."
+                  rows={3}
+                />
+              </div>
+
+              <div className="flex justify-end gap-3 pt-4 border-t border-[var(--border)] sticky bottom-0 bg-[var(--surface)] py-3">
                 <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
                   Cancel
                 </Button>
                 <Button type="submit" leftIcon={<Save className="h-4 w-4" />}>
-                  Save Case Study
+                  Save Full Case Study
                 </Button>
               </div>
             </form>

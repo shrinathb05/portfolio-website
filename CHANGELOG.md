@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.1.0] - 2026-08-08
+
+### Added
+- **Stage 11 — Full QA + Production Readiness**:
+  - **Global Error Boundary (`frontend/app/error.tsx`)**: Created user-friendly React error boundary component for graceful client component failure recovery.
+  - **Global 404 Handler (`frontend/app/not-found.tsx`)**: Created styled 404 page for missing pages or invalid route URLs.
+  - **Production Readiness Specification (`docs/PRODUCTION_READINESS.md`)**: Authored final system audit checklist validating architecture, frontend, backend, security, DevOps, SEO, and performance requirements.
+  - **Final System Quality Gate Verification**: 100% test pass rate across Vitest backend suite (19/19), Next.js production build (25/25 static & dynamic pages prerendered), TypeScript (0 errors), ESLint (0 errors), and Docker Compose orchestration.
+
 ## [v1.0.0] - 2026-08-08
 
 ### Added

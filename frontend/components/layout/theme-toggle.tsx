@@ -4,7 +4,6 @@ import React, { useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/hooks/use-theme';
-import { Button } from '@/components/ui/button';
 
 const emptySubscribe = () => () => {};
 
@@ -18,19 +17,17 @@ export function ThemeToggle() {
 
   if (!isMounted) {
     return (
-      <Button variant="ghost" size="icon" aria-label="Toggle theme">
+      <div className="h-9 w-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center">
         <div className="h-4 w-4 rounded-full bg-[var(--muted)]/40 animate-pulse" />
-      </Button>
+      </div>
     );
   }
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
+    <button
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
-      className="relative text-[var(--text)] hover:bg-[var(--muted-background)]"
+      className="relative h-9 w-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-sm hover:bg-[var(--muted-background)] hover:border-[var(--primary)]/40 transition-all focus-ring shrink-0 flex items-center justify-center overflow-hidden cursor-pointer"
     >
       <motion.div
         initial={false}
@@ -40,7 +37,7 @@ export function ThemeToggle() {
           opacity: isDark ? 0 : 1,
         }}
         transition={{ duration: 0.2 }}
-        className="absolute"
+        className="absolute inset-0 flex items-center justify-center"
       >
         <Sun className="h-4 w-4 text-amber-500" />
       </motion.div>
@@ -52,10 +49,10 @@ export function ThemeToggle() {
           opacity: isDark ? 1 : 0,
         }}
         transition={{ duration: 0.2 }}
-        className="absolute"
+        className="absolute inset-0 flex items-center justify-center"
       >
         <Moon className="h-4 w-4 text-blue-400" />
       </motion.div>
-    </Button>
+    </button>
   );
 }

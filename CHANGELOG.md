@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.5.0] - 2026-08-08
+
+### Added
+- **Dedicated About Page (`app/about/page.tsx`)**: Built Hero with status indicator badge, quick profile fact card, multi-paragraph professional story, core domain cards, education & languages grid, and career navigation CTA.
+- **Dedicated Experience Page (`app/experience/page.tsx`)**: Built career history header, metrics bar, staggered vertical timeline cards highlighting client roles (L&T Finance, YES Bank) and C-edge Technologies, checkmarked responsibilities, technology badges, and academic foundation grid.
+- **Dedicated Skills Showcase Page (`app/skills/page.tsx`)**: Built technical skills header, metrics bar, instant text search engine, category filter badges, core domain cards, and complete 10-domain technical matrix.
+- **Header Navigation Routes**: Updated `ResponsiveHeader` navigation links to point directly to `/about`, `/experience`, and `/skills` routes.
+
 ## [v0.4.0] - 2026-08-08
 
 ### Added

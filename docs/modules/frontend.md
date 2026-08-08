@@ -50,6 +50,27 @@ The **Frontend Application** is built on top of **Next.js 16 App Router**, **Typ
 - **Pagination**: Reusable pagination control (`components/ui/pagination.tsx`).
 - **Loading & Empty States**: Skeleton loading animation grid and 0-result empty search placeholder with reset trigger.
 
+### 3. Dedicated About Page (`app/about/page.tsx`)
+- **Page Hero**: Shrinath Bhosale title, headline, status badge ("Available for Hire"), and quick profile fact card.
+- **Professional Story**: Multi-paragraph summary, BFSI domain context, ITIL/CAB compliance, and structured key highlight cards.
+- **Core Domains**: 4 focus areas (Release Lifecycle & Deployment Engine, CI/CD Automation, Multi-Database Release Ops, L2 Production Support & Shell Scripting).
+- **Education & Languages**: Bachelor's of Computer Science (80.04%), 12th HSC (65%), 10th SSC (79%), and multilingual communication badges.
+- **Navigation CTA**: Direct triggers to View Experience, View Skills, View Projects, and Download Resume.
+
+### 4. Dedicated Experience Page (`app/experience/page.tsx`)
+- **Page Header**: Title, subtitle, and metrics bar (5 Yrs IT, 2 Yrs Release/DevOps, 3 Yrs Production Support, 0 Failure Releases).
+- **Career Timeline**: Staggered interactive timeline cards for Micropoint Computers (L&T Finance), Clover InfoTech (YES Bank), and C-edge Technologies.
+- **Card Breakdown**: Role, company, dates, location, responsibility bullet points with checkmark indicators, and technology badges.
+- **Academic Foundation**: Complete education cards grid.
+- **Navigation CTA**: Direct triggers to Skills, Projects, and Resume PDF download.
+
+### 5. Dedicated Skills Showcase Page (`app/skills/page.tsx`)
+- **Page Header**: Title, subtitle, and metrics bar (10 Technical Domains, 4 DBs, 2 CI/CD engines).
+- **Instant Search & Category Filter**: Live text search and category filter badges (All, Release Engineering & CI/CD, Cloud & Container Platforms, Databases & Scripting, Security & Quality Tools).
+- **Core Domain Cards**: 4 high-level domain cards with category icons and skill badges.
+- **Complete Technical Matrix**: 10-domain breakdown (CI/CD, Cloud, Databases, Scripting, Containers, Version Control, Release Management, OS, Security & Quality, Tools & Access).
+- **Navigation CTA**: Direct triggers to View Projects, View Experience, and Download Resume.
+
 ---
 
 ## Content Layer Architecture (`content/profile/`)

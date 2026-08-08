@@ -78,7 +78,7 @@ Configure in **Vercel Dashboard → Project Settings → Environment Variables**
 1. Log into [render.com](https://render.com) and create a **New Web Service** connected to your GitHub repository.
 2. Select repository root or configure:
    - **Root Directory**: `backend` (or leave root if using [`render.yaml`](../render.yaml))
-   - **Build Command**: `npm ci --include=dev && npx prisma generate && npm run build`
+   - **Build Command**: `npm ci --include=dev --production=false && npx prisma generate && npm run build`
    - **Start Command**: `npm run start`
    - **Health Check Path**: `/api/v1/health`
 3. Populate Environment Variables matching Section 3.1.

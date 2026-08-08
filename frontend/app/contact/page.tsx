@@ -124,11 +124,13 @@ export default function ContactPage() {
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
+      <Section spacing="md" className="border-b border-[var(--border)]/60 bg-gradient-to-b from-[var(--surface)] to-[var(--background)] relative overflow-hidden">
+        <div className="pointer-events-none absolute -top-24 left-10 h-[350px] w-[350px] rounded-full bg-[var(--accent)]/10 blur-[100px]" />
+
         <Container size="xl">
           <FadeUp>
             <div className="flex items-center gap-2 mb-3">
-              <Badge variant="primary" icon={<Mail className="h-3.5 w-3.5" />}>
+              <Badge variant="accent" icon={<Mail className="h-3.5 w-3.5" />}>
                 Direct Communication
               </Badge>
               <Badge variant="success" icon={<span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />}>
@@ -167,9 +169,9 @@ export default function ContactPage() {
                 <StaggerContainer className="flex flex-col gap-4">
                   {/* Email Card */}
                   <StaggerItem>
-                    <Card variant="default" isHoverable className="p-5 flex items-center justify-between gap-4">
+                    <Card variant="default" isHoverable className="p-5 flex items-center justify-between gap-4 border-[var(--border)] hover:border-[var(--primary)]/40 transition-all duration-300">
                       <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-xl bg-[var(--primary)]/10 text-[var(--primary)] shrink-0">
+                        <div className="p-3 rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)] shrink-0">
                           <Mail className="h-5 w-5" />
                         </div>
                         <div>
@@ -189,15 +191,15 @@ export default function ContactPage() {
                         aria-label="Copy email address"
                         className="shrink-0"
                       >
-                        {copiedEmail ? <CheckCircle2 className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
+                        {copiedEmail ? <CheckCircle2 className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4 text-[var(--accent)]" />}
                       </Button>
                     </Card>
                   </StaggerItem>
 
                   {/* Location Card */}
                   <StaggerItem>
-                    <Card variant="default" className="p-5 flex items-center gap-3">
-                      <div className="p-3 rounded-xl bg-[var(--accent)]/10 text-[var(--accent)] shrink-0">
+                    <Card variant="default" className="p-5 flex items-center gap-3 border-[var(--border)]">
+                      <div className="p-3 rounded-2xl bg-[var(--accent)]/10 text-[var(--accent)] shrink-0">
                         <MapPin className="h-5 w-5" />
                       </div>
                       <div>
@@ -211,9 +213,9 @@ export default function ContactPage() {
 
                   {/* LinkedIn Card */}
                   <StaggerItem>
-                    <Card variant="default" isHoverable className="p-5 flex items-center justify-between gap-4">
+                    <Card variant="default" isHoverable className="p-5 flex items-center justify-between gap-4 border-[var(--border)] hover:border-[var(--primary)]/40 transition-all duration-300">
                       <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-xl bg-blue-500/10 text-blue-500 shrink-0">
+                        <div className="p-3 rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)] shrink-0">
                           <Share2 className="h-5 w-5" />
                         </div>
                         <div>
@@ -233,9 +235,9 @@ export default function ContactPage() {
 
                   {/* GitHub Card */}
                   <StaggerItem>
-                    <Card variant="default" isHoverable className="p-5 flex items-center justify-between gap-4">
+                    <Card variant="default" isHoverable className="p-5 flex items-center justify-between gap-4 border-[var(--border)] hover:border-[var(--accent)]/40 transition-all duration-300">
                       <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-xl bg-slate-500/10 text-[var(--text)] shrink-0">
+                        <div className="p-3 rounded-2xl bg-[var(--accent)]/10 text-[var(--accent)] shrink-0">
                           <Code2 className="h-5 w-5" />
                         </div>
                         <div>
@@ -255,9 +257,9 @@ export default function ContactPage() {
                 </StaggerContainer>
 
                 {/* Status Box */}
-                <Card variant="glass" className="p-6 border-[var(--primary)]/20 flex flex-col gap-3 mt-2">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
-                    <Clock className="h-4 w-4" />
+                <Card variant="glass" className="p-6 border-[var(--primary)]/30 flex flex-col gap-3 mt-2 shadow-xl shadow-[var(--primary)]/5">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                    <Clock className="h-4 w-4 text-[var(--accent)]" />
                     <span>Response Time SLA</span>
                   </div>
                   <p className="text-xs text-[var(--muted)] leading-relaxed">
@@ -268,7 +270,7 @@ export default function ContactPage() {
 
               {/* Right Column (7 Cols): Interactive Form */}
               <div className="lg:col-span-7">
-                <Card variant="default" className="p-6 md:p-10 flex flex-col gap-6 shadow-xl border-[var(--border)]">
+                <Card variant="default" className="p-6 md:p-10 flex flex-col gap-6 shadow-2xl border-[var(--border)]">
                   <div>
                     <Badge variant="primary" icon={<MessageSquare className="h-3.5 w-3.5" />} className="w-fit mb-2">
                       Send a Message
@@ -299,7 +301,7 @@ export default function ContactPage() {
                         placeholder="John Doe"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        leftIcon={<User className="h-4 w-4" />}
+                        leftIcon={<User className="h-4 w-4 text-[var(--accent)]" />}
                         required
                       />
 
@@ -309,7 +311,7 @@ export default function ContactPage() {
                         placeholder="john@example.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        leftIcon={<Mail className="h-4 w-4" />}
+                        leftIcon={<Mail className="h-4 w-4 text-[var(--accent)]" />}
                         required
                       />
                     </div>
@@ -319,7 +321,7 @@ export default function ContactPage() {
                       placeholder="Engineering Role / Project Discussion"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      leftIcon={<FileText className="h-4 w-4" />}
+                      leftIcon={<FileText className="h-4 w-4 text-[var(--accent)]" />}
                     />
 
                     <Textarea
@@ -337,7 +339,7 @@ export default function ContactPage() {
                         size="lg"
                         isLoading={isSubmitting}
                         leftIcon={<Send className="h-4 w-4" />}
-                        className="w-full sm:w-auto"
+                        className="w-full sm:w-auto shadow-lg shadow-[var(--primary)]/30"
                       >
                         Send Message
                       </Button>

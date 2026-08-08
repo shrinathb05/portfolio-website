@@ -5,26 +5,26 @@
 
 export const colors = {
   dark: {
-    background: '#09090B',
-    surface: '#111827',
-    card: '#18181B',
-    border: '#27272A',
-    primary: '#3B82F6',
-    primaryHover: '#2563EB',
-    accent: '#06B6D4',
-    text: '#FAFAFA',
-    muted: '#A1A1AA',
+    background: '#070B14',
+    surface: '#0D1322',
+    card: '#0F172A',
+    border: '#1E293B',
+    primary: '#8B5CF6',
+    primaryHover: '#7C3AED',
+    accent: '#22D3EE',
+    text: '#F8FAFC',
+    muted: '#94A3B8',
   },
   light: {
-    background: '#FAFAFA',
+    background: '#F8FAFC',
     surface: '#FFFFFF',
     card: '#FFFFFF',
-    border: '#E5E7EB',
-    primary: '#2563EB',
-    primaryHover: '#1D4ED8',
+    border: '#E2E8F0',
+    primary: '#7C3AED',
+    primaryHover: '#6D28D9',
     accent: '#0891B2',
-    text: '#111827',
-    muted: '#6B7280',
+    text: '#0F172A',
+    muted: '#64748B',
   },
 } as const;
 
@@ -73,7 +73,7 @@ export const shadows = {
   md: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
   lg: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
   xl: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
-  glow: '0 0 20px -3px var(--color-primary-alpha)',
+  glow: '0 0 25px -2px rgba(139, 92, 246, 0.3)',
 } as const;
 
 export const animation = {
@@ -85,7 +85,7 @@ export const animation = {
   easing: {
     easeInOut: 'cubic-bezier(0.4, 0, 0.2, 1)',
     easeOut: 'cubic-bezier(0, 0, 0.2, 1)',
-    spring: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+    spring: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 } as const;
 

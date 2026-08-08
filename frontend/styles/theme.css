@@ -1,18 +1,19 @@
 :root {
   /* Light Theme Color Tokens */
-  --background: #FAFAFA;
+  --background: #F8FAFC;
   --surface: #FFFFFF;
   --card: #FFFFFF;
-  --card-border: #E5E7EB;
-  --border: #E5E7EB;
-  --primary: #2563EB;
-  --primary-hover: #1D4ED8;
+  --card-border: #E2E8F0;
+  --border: #E2E8F0;
+  --primary: #7C3AED;
+  --primary-hover: #6D28D9;
   --primary-foreground: #FFFFFF;
   --accent: #0891B2;
+  --accent-hover: #0E7490;
   --accent-foreground: #FFFFFF;
-  --text: #111827;
-  --muted: #6B7280;
-  --muted-background: #F3F4F6;
+  --text: #0F172A;
+  --muted: #64748B;
+  --muted-background: #F1F5F9;
 
   /* Status Colors */
   --success: #10B981;
@@ -24,24 +25,26 @@
 
   /* Shadows & Alpha */
   --shadow-color: 220 3% 15%;
-  --glow-color: rgba(37, 99, 235, 0.15);
+  --glow-color: rgba(124, 58, 237, 0.15);
+  --cyan-glow: rgba(8, 145, 178, 0.15);
 }
 
 .dark {
-  /* Dark Theme Color Tokens */
-  --background: #09090B;
-  --surface: #111827;
-  --card: #18181B;
-  --card-border: #27272A;
-  --border: #27272A;
-  --primary: #3B82F6;
-  --primary-hover: #2563EB;
+  /* Dark Theme Color Tokens - Modern Energetic Pop Palette */
+  --background: #070B14;
+  --surface: #0D1322;
+  --card: #0F172A;
+  --card-border: #1E293B;
+  --border: #1E293B;
+  --primary: #8B5CF6;
+  --primary-hover: #7C3AED;
   --primary-foreground: #FFFFFF;
-  --accent: #06B6D4;
-  --accent-foreground: #FFFFFF;
-  --text: #FAFAFA;
-  --muted: #A1A1AA;
-  --muted-background: #1F2937;
+  --accent: #22D3EE;
+  --accent-hover: #06B6D4;
+  --accent-foreground: #070B14;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --muted-background: #1E293B;
 
   /* Status Colors */
   --success: #34D399;
@@ -50,5 +53,6 @@
 
   /* Shadows & Alpha */
   --shadow-color: 0 0% 0%;
-  --glow-color: rgba(59, 130, 246, 0.25);
+  --glow-color: rgba(139, 92, 246, 0.25);
+  --cyan-glow: rgba(34, 211, 238, 0.2);
 }

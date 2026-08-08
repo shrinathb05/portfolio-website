@@ -32,21 +32,21 @@ export function ResponsiveHeader({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-[1200] w-full border-b border-[var(--border)] glass-effect transition-colors duration-200">
+    <header className="sticky top-0 z-[1200] w-full border-b border-[var(--border)]/60 glass-effect transition-colors duration-200 shadow-lg shadow-black/5">
       <Container size="xl" className="h-16 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 group focus-ring rounded-lg p-1"
+          className="flex items-center gap-2.5 group focus-ring rounded-xl p-1"
         >
-          <div className="h-9 w-9 rounded-xl bg-[var(--primary)] text-white flex items-center justify-center font-bold shadow-md shadow-[var(--primary)]/20 transition-transform group-hover:scale-105">
-            <Layers className="h-5 w-5" />
+          <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-[var(--accent)] text-white flex items-center justify-center font-bold shadow-lg shadow-[var(--primary)]/30 transition-transform group-hover:scale-105 group-hover:rotate-3">
+            <Layers className="h-5 w-5 text-white" />
           </div>
           <div className="flex flex-col">
-            <span className="font-extrabold text-base tracking-tight text-[var(--text)] leading-tight">
+            <span className="font-black text-base tracking-tight text-[var(--text)] leading-tight group-hover:text-[var(--primary)] transition-colors">
               Shrinath Bhosale
             </span>
-            <span className="text-[10px] text-[var(--muted)] font-medium tracking-wider uppercase">
+            <span className="text-[10px] text-[var(--accent)] font-bold tracking-wider uppercase">
               Release Engineer & DevOps
             </span>
           </div>
@@ -63,7 +63,7 @@ export function ResponsiveHeader({
             size="icon"
             onClick={() => setMobileOpen(true)}
             aria-label="Open mobile menu"
-            className="md:hidden"
+            className="md:hidden text-[var(--text)]"
           >
             <Menu className="h-5 w-5" />
           </Button>

@@ -97,11 +97,13 @@ export default function ProjectsPage() {
       <ResponsiveHeader />
 
       {/* Header Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
+      <Section spacing="md" className="border-b border-[var(--border)]/60 bg-gradient-to-b from-[var(--surface)] to-[var(--background)] relative overflow-hidden">
+        <div className="pointer-events-none absolute -top-24 right-10 h-[350px] w-[350px] rounded-full bg-[var(--primary)]/10 blur-[100px]" />
+
         <Container size="xl">
           <FadeUp>
             <div className="flex items-center gap-2 mb-3">
-              <Badge variant="primary" icon={<Layers className="h-3.5 w-3.5" />}>
+              <Badge variant="accent" icon={<Layers className="h-3.5 w-3.5" />}>
                 Portfolio Showcase
               </Badge>
               <Badge variant="secondary">v0.4.0 Production Architecture</Badge>
@@ -126,7 +128,7 @@ export default function ProjectsPage() {
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-emerald-500">100%</span>
+                <span className="font-extrabold text-xl text-emerald-400">100%</span>
                 <span className="text-[var(--muted)] font-medium">ITIL Release Compliance</span>
               </div>
             </div>
@@ -146,7 +148,7 @@ export default function ProjectsPage() {
                   placeholder="Search projects, technologies, or keywords..."
                   value={searchTerm}
                   onChange={handleSearchChange}
-                  leftIcon={<Search className="h-4 w-4" />}
+                  leftIcon={<Search className="h-4 w-4 text-[var(--accent)]" />}
                   rightIcon={
                     searchTerm ? (
                       <button
@@ -167,7 +169,7 @@ export default function ProjectsPage() {
                 <span className="text-xs text-[var(--muted)] font-semibold uppercase tracking-wider hidden sm:inline">
                   View Layout:
                 </span>
-                <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-[var(--border)] rounded-lg">
+                <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-sm">
                   <Button
                     variant={viewMode === 'grid' ? 'primary' : 'ghost'}
                     size="sm"
@@ -231,7 +233,7 @@ export default function ProjectsPage() {
             ) : projectData.data.length === 0 ? (
               /* Empty Search State */
               <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-12">
-                <div className="h-16 w-16 rounded-2xl bg-[var(--muted-background)] border border-[var(--border)] text-[var(--muted)] flex items-center justify-center">
+                <div className="h-16 w-16 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-[var(--accent)] flex items-center justify-center">
                   <Search className="h-8 w-8" />
                 </div>
                 <Heading level={3} size="h3">
@@ -242,7 +244,7 @@ export default function ProjectsPage() {
                 </p>
                 <Button
                   variant="outline"
-                  leftIcon={<RotateCcw className="h-4 w-4" />}
+                  leftIcon={<RotateCcw className="h-4 w-4 text-[var(--accent)]" />}
                   onClick={handleClearFilters}
                   className="mt-2"
                 >
@@ -254,23 +256,24 @@ export default function ProjectsPage() {
               <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {projectData.data.map((project) => (
                   <StaggerItem key={project.id}>
-                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full">
+                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full border-[var(--border)] hover:border-[var(--primary)]/50 transition-all duration-300">
                       <div>
                         {/* Cover Image Illustration */}
-                        <div className="h-44 w-full rounded-xl bg-gradient-to-br from-[var(--surface)] to-[var(--muted-background)] border border-[var(--border)] flex items-center justify-center relative overflow-hidden mb-5">
-                          <div className="flex flex-col items-center gap-2 text-[var(--muted)]">
-                            <Code2 className="h-8 w-8 text-[var(--primary)]" />
-                            <span className="text-xs font-mono">{project.category}</span>
+                        <div className="h-44 w-full rounded-2xl bg-gradient-to-br from-[var(--surface)] via-[var(--background)] to-[var(--surface)] border border-[var(--border)] flex items-center justify-center relative overflow-hidden mb-5 group">
+                          <div className="absolute inset-0 bg-gradient-to-tr from-[var(--primary)]/10 to-[var(--accent)]/10 opacity-50 group-hover:opacity-100 transition-opacity" />
+                          <div className="flex flex-col items-center gap-2 text-[var(--muted)] z-10">
+                            <Code2 className="h-8 w-8 text-[var(--accent)] group-hover:scale-110 transition-transform" />
+                            <span className="text-xs font-mono font-bold text-[var(--text)]">{project.category}</span>
                           </div>
                           {project.isFeatured && (
-                            <Badge variant="primary" size="sm" className="absolute top-3 right-3">
+                            <Badge variant="primary" size="sm" className="absolute top-3 right-3 shadow-md shadow-[var(--primary)]/30">
                               Featured
                             </Badge>
                           )}
                         </div>
 
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <h3 className="font-bold text-lg text-[var(--text)] tracking-tight">
+                          <h3 className="font-extrabold text-lg text-[var(--text)] tracking-tight hover:text-[var(--primary)] transition-colors">
                             {project.title}
                           </h3>
                         </div>
@@ -291,8 +294,8 @@ export default function ProjectsPage() {
                       {/* Card Footer Action Buttons */}
                       <div className="mt-6 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-3 text-xs text-[var(--muted)] font-mono">
-                          <span className="flex items-center gap-1"><Star className="h-3.5 w-3.5 text-amber-500" /> {project.starsCount}</span>
-                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5" /> {project.forksCount}</span>
+                          <span className="flex items-center gap-1"><Star className="h-3.5 w-3.5 text-amber-400" /> {project.starsCount}</span>
+                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5 text-[var(--accent)]" /> {project.forksCount}</span>
                         </div>
 
                         <div className="flex items-center gap-1.5">
@@ -319,14 +322,14 @@ export default function ProjectsPage() {
               <StaggerContainer className="flex flex-col gap-4">
                 {projectData.data.map((project) => (
                   <StaggerItem key={project.id}>
-                    <Card variant="default" isHoverable className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <Card variant="default" isHoverable className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 border-[var(--border)] hover:border-[var(--primary)]/50 transition-all duration-300">
                       <div className="flex flex-col md:flex-row items-start md:items-center gap-4 flex-1">
-                        <div className="h-16 w-16 rounded-xl bg-[var(--surface)] border border-[var(--border)] shrink-0 flex items-center justify-center text-[var(--primary)] font-bold">
-                          <Code2 className="h-8 w-8" />
+                        <div className="h-16 w-16 rounded-2xl bg-gradient-to-tr from-[var(--primary)]/20 to-[var(--accent)]/10 border border-[var(--primary)]/30 shrink-0 flex items-center justify-center text-[var(--accent)] font-bold">
+                          <Code2 className="h-8 w-8 text-[var(--accent)]" />
                         </div>
                         <div className="flex flex-col gap-1">
                           <div className="flex items-center gap-2">
-                            <h3 className="font-bold text-lg text-[var(--text)]">{project.title}</h3>
+                            <h3 className="font-extrabold text-lg text-[var(--text)]">{project.title}</h3>
                             {project.isFeatured && <Badge variant="primary" size="sm">Featured</Badge>}
                           </div>
                           <p className="text-sm text-[var(--muted)] max-w-2xl leading-relaxed">
@@ -342,8 +345,8 @@ export default function ProjectsPage() {
 
                       <div className="flex flex-wrap md:flex-col items-end justify-between gap-3 shrink-0 pt-4 md:pt-0 border-t md:border-t-0 border-[var(--border)]">
                         <div className="flex items-center gap-3 text-xs text-[var(--muted)] font-mono">
-                          <span className="flex items-center gap-1"><Star className="h-3.5 w-3.5 text-amber-500" /> {project.starsCount}</span>
-                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5" /> {project.forksCount}</span>
+                          <span className="flex items-center gap-1"><Star className="h-3.5 w-3.5 text-amber-400" /> {project.starsCount}</span>
+                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5 text-[var(--accent)]" /> {project.forksCount}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <a href={project.githubUrl} target="_blank" rel="noreferrer">

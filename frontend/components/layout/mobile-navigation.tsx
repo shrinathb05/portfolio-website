@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, Layers } from 'lucide-react';
+import { X, Layers, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { NavItem } from './desktop-navigation';
@@ -41,7 +41,7 @@ export function MobileNavigation({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/70 backdrop-blur-md"
           />
 
           {/* Drawer Panel */}
@@ -49,30 +49,34 @@ export function MobileNavigation({
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="relative z-10 w-4/5 max-w-sm h-full bg-[var(--background)] border-l border-[var(--border)] p-6 flex flex-col justify-between shadow-2xl"
+            transition={{ type: 'spring', damping: 26, stiffness: 220 }}
+            className="relative z-10 w-4/5 max-w-sm h-full bg-[var(--surface)] border-l border-[var(--border)] p-6 flex flex-col justify-between shadow-2xl overflow-y-auto"
           >
             <div>
               {/* Header */}
               <div className="flex items-center justify-between pb-6 border-b border-[var(--border)]">
-                <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-lg bg-[var(--primary)] text-white flex items-center justify-center font-bold">
-                    <Layers className="h-4 w-4" />
+                <div className="flex items-center gap-2.5">
+                  <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-[var(--accent)] text-white flex items-center justify-center font-bold shadow-md shadow-[var(--primary)]/30">
+                    <Layers className="h-5 w-5 text-white" />
                   </div>
-                  <span className="font-bold text-sm text-[var(--text)]">Design System</span>
+                  <div className="flex flex-col">
+                    <span className="font-bold text-sm text-[var(--text)]">Shrinath Bhosale</span>
+                    <span className="text-[10px] text-[var(--accent)] font-semibold">DevOps & Release</span>
+                  </div>
                 </div>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={onClose}
                   aria-label="Close mobile menu"
+                  className="rounded-full"
                 >
                   <X className="h-5 w-5" />
                 </Button>
               </div>
 
               {/* Navigation Links */}
-              <nav aria-label="Mobile Navigation" className="mt-6 flex flex-col gap-2">
+              <nav aria-label="Mobile Navigation" className="mt-6 flex flex-col gap-1.5">
                 {items.map((item) => {
                   const isActive = pathname === item.href;
                   return (
@@ -81,15 +85,17 @@ export function MobileNavigation({
                       href={item.href}
                       onClick={onClose}
                       className={cn(
-                        'px-4 py-3 rounded-lg text-base font-medium transition-colors flex items-center justify-between',
+                        'px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-between',
                         isActive
-                          ? 'bg-[var(--primary)]/10 text-[var(--primary)] font-semibold'
-                          : 'text-[var(--text)] hover:bg-[var(--muted-background)]'
+                          ? 'bg-gradient-to-r from-[var(--primary)]/20 to-[var(--accent)]/10 text-[var(--primary)] border border-[var(--primary)]/30 font-bold'
+                          : 'text-[var(--text)] hover:bg-[var(--muted-background)] hover:text-[var(--primary)]'
                       )}
                     >
                       <span>{item.label}</span>
-                      {isActive && (
-                        <div className="h-2 w-2 rounded-full bg-[var(--primary)]" />
+                      {isActive ? (
+                        <div className="h-2 w-2 rounded-full bg-[var(--accent)] shadow-sm shadow-[var(--accent)]" />
+                      ) : (
+                        <ChevronRight className="h-4 w-4 opacity-40" />
                       )}
                     </Link>
                   );
@@ -98,9 +104,9 @@ export function MobileNavigation({
             </div>
 
             {/* Footer */}
-            <div className="pt-6 border-t border-[var(--border)] text-xs text-[var(--muted)]">
-              <p>Portfolio Platform Design System</p>
-              <p className="mt-1 opacity-75">WCAG AAA / AA Accessible & Responsive</p>
+            <div className="pt-6 border-t border-[var(--border)] text-xs text-[var(--muted)] flex flex-col gap-1">
+              <p className="font-semibold text-[var(--text)]">Shrinath Bhosale Portfolio</p>
+              <p className="opacity-80">Release Engineer & Production Operations Specialist</p>
             </div>
           </motion.div>
         </div>

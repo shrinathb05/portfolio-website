@@ -19,7 +19,7 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1">
+    <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1 bg-[var(--surface)]/80 p-1.5 rounded-full border border-[var(--border)] shadow-md">
       {items.map((item) => {
         const isActive = pathname === item.href;
 
@@ -28,9 +28,9 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
             key={item.href}
             href={item.href}
             className={cn(
-              'relative px-3 py-1.5 text-sm font-medium transition-colors rounded-md focus-ring',
+              'relative px-4 py-1.5 text-xs font-semibold transition-colors rounded-full focus-ring z-10',
               isActive
-                ? 'text-[var(--primary)] font-semibold'
+                ? 'text-white font-bold'
                 : 'text-[var(--muted)] hover:text-[var(--text)]'
             )}
           >
@@ -38,8 +38,8 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
             {isActive && (
               <motion.div
                 layoutId="desktop-nav-active"
-                className="absolute inset-x-1 -bottom-1 h-0.5 rounded-full bg-[var(--primary)]"
-                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] shadow-md shadow-[var(--primary)]/30 -z-10"
+                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
               />
             )}
           </Link>

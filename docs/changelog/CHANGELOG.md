@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.8.0] - 2026-08-08
+
+### Added
+- **Stage 5 — Authentication System (`/login` & `contexts/auth-context.tsx`)**: Built complete client authentication state provider (`useAuth()`), login page with email/password validation, JWT Bearer token integration, OAuth placeholders, and authentication guards.
+- **Stage 6 — Admin Dashboard (`/admin` & Sub-pages)**: Built internal administration platform featuring a responsive sidebar layout, overview metric cards, system SLA monitors, and full CRUD management routes:
+  - `/admin` (System Overview & Metrics)
+  - `/admin/projects` (Projects Showcase CRUD)
+  - `/admin/experience` (Experience Entries CRUD)
+  - `/admin/skills` (Skills Matrix Management)
+  - `/admin/certifications` (Certifications Management)
+  - `/admin/problems` (Case Studies Management)
+  - `/admin/blog` (Technical Articles Publishing)
+  - `/admin/profile` (Profile Metadata Settings)
+  - `/admin/messages` (Contact Inquiries & Mail Reader)
+
 ## [v0.7.0] - 2026-08-08
 
 ### Added

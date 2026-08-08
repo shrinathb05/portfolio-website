@@ -1,0 +1,63 @@
+'use client';
+
+import React, { useState } from 'react';
+
+import { Plus, Edit2, Trash2 } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import { Heading } from '@/components/ui/heading';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
+import rawProblems from '@content/profile/problems.json';
+
+export default function AdminProblemsPage() {
+  const { toast } = useToast();
+  const [problems, setProblems] = useState(rawProblems);
+
+  const handleDelete = (id: string, title: string) => {
+    if (confirm(`Delete case study "${title}"?`)) {
+      setProblems(problems.filter((p) => p.id !== id));
+      toast.success('Case Study Deleted', `"${title}" has been removed.`);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <Heading level={1} size="h2">Problems Solved Management</Heading>
+          <p className="text-xs md:text-sm text-[var(--muted)]">Manage engineering case studies, RCA investigations, and solution steps.</p>
+        </div>
+        <Button leftIcon={<Plus className="h-4 w-4" />}>Add Case Study</Button>
+      </div>
+
+      <div className="space-y-4">
+        {problems.map((prob) => (
+          <Card key={prob.id} variant="default" className="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <Badge variant="primary" size="sm">{prob.category}</Badge>
+                <span className="text-xs text-[var(--muted)] font-mono">{prob.createdAt}</span>
+              </div>
+              <h3 className="font-bold text-base text-[var(--text)]">{prob.title}</h3>
+              <p className="text-xs text-[var(--muted)] line-clamp-1">{prob.shortDescription}</p>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <Button variant="outline" size="sm" leftIcon={<Edit2 className="h-3.5 w-3.5" />}>Edit</Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-rose-500 hover:bg-rose-500/10"
+                onClick={() => handleDelete(prob.id, prob.title)}
+                leftIcon={<Trash2 className="h-3.5 w-3.5" />}
+              >
+                Delete
+              </Button>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Plus, Edit2, Trash2, X, Save, FileText } from 'lucide-react';
+import { Plus, Edit2, Trash2, X, Save, FileText, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 import { Heading } from '@/components/ui/heading';
 import { Badge } from '@/components/ui/badge';
@@ -32,15 +33,45 @@ interface ProblemItem {
 
 export default function AdminProblemsPage() {
   const { toast } = useToast();
-  const [problems, setProblems] = useState<ProblemItem[]>(
-    rawProblems as unknown as ProblemItem[]
-  );
+  const [problems, setProblems] = useState<ProblemItem[]>(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('admin_problems_data');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        } catch {
+          // Fallback
+        }
+      }
+    }
+    return rawProblems as unknown as ProblemItem[];
+  });
+
+  // Helper to persist changes to both localStorage and backend disk
+  const persistProblems = async (updated: ProblemItem[]) => {
+    setProblems(updated);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('admin_problems_data', JSON.stringify(updated));
+    }
+    try {
+      await fetch('/api/v1/content/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'problems', data: updated }),
+      });
+    } catch {
+      // Disk sync optional if offline
+    }
+  };
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProb, setEditingProb] = useState<ProblemItem | null>(null);
-  
-  // Form State covering complete Case Study fields
+
+  // Form State
   const [formData, setFormData] = useState<{
     title: string;
     slug: string;
@@ -111,7 +142,7 @@ export default function AdminProblemsPage() {
     setIsModalOpen(true);
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.title) return;
 
@@ -133,30 +164,30 @@ export default function AdminProblemsPage() {
     const generatedSlug =
       formData.slug || formData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
+    let updatedList: ProblemItem[];
+
     if (editingProb) {
-      setProblems(
-        problems.map((p) =>
-          p.id === editingProb.id
-            ? {
-                ...p,
-                title: formData.title,
-                slug: generatedSlug,
-                category: formData.category,
-                shortDescription: formData.shortDescription,
-                technologies: parsedTech,
-                problem: formData.problem,
-                context: formData.context,
-                investigation: formData.investigation,
-                rootCause: formData.rootCause,
-                solution: formData.solution,
-                implementation: parsedImplementation,
-                result: formData.result,
-                lessonsLearned: parsedLessons,
-              }
-            : p
-        )
+      updatedList = problems.map((p) =>
+        p.id === editingProb.id
+          ? {
+              ...p,
+              title: formData.title,
+              slug: generatedSlug,
+              category: formData.category,
+              shortDescription: formData.shortDescription,
+              technologies: parsedTech,
+              problem: formData.problem,
+              context: formData.context,
+              investigation: formData.investigation,
+              rootCause: formData.rootCause,
+              solution: formData.solution,
+              implementation: parsedImplementation,
+              result: formData.result,
+              lessonsLearned: parsedLessons,
+            }
+          : p
       );
-      toast.success('Full Case Study Saved', `"${formData.title}" updated successfully.`);
+      toast.success('Case Study Saved', `"${formData.title}" updated and persisted.`);
     } else {
       const newProb: ProblemItem = {
         id: `prob-${Date.now()}`,
@@ -175,16 +206,18 @@ export default function AdminProblemsPage() {
         lessonsLearned: parsedLessons,
         createdAt: new Date().toISOString().split('T')[0],
       };
-      setProblems([newProb, ...problems]);
-      toast.success('Full Case Study Added', `"${newProb.title}" published.`);
+      updatedList = [newProb, ...problems];
+      toast.success('Case Study Published', `"${newProb.title}" added to portfolio.`);
     }
 
+    await persistProblems(updatedList);
     setIsModalOpen(false);
   };
 
-  const handleDelete = (id: string, title: string) => {
+  const handleDelete = async (id: string, title: string) => {
     if (confirm(`Delete case study "${title}"?`)) {
-      setProblems(problems.filter((p) => p.id !== id));
+      const updatedList = problems.filter((p) => p.id !== id);
+      await persistProblems(updatedList);
       toast.success('Case Study Deleted', `"${title}" has been removed.`);
     }
   };
@@ -212,13 +245,18 @@ export default function AdminProblemsPage() {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              <Link href={`/problems/${prob.slug}`} target="_blank">
+                <Button variant="ghost" size="sm" leftIcon={<ExternalLink className="h-3.5 w-3.5" />}>
+                  View Live
+                </Button>
+              </Link>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => handleOpenEdit(prob)}
                 leftIcon={<Edit2 className="h-3.5 w-3.5" />}
               >
-                Edit Case Study
+                Edit
               </Button>
               <Button
                 variant="ghost"

@@ -37,14 +37,30 @@ export interface PaginatedProblemsResponse {
   };
 }
 
-export const PROBLEMS_DATA: ProblemCaseStudy[] = rawProblemsData as ProblemCaseStudy[];
+export function getProblemsData(): ProblemCaseStudy[] {
+  if (typeof window !== 'undefined') {
+    const stored = localStorage.getItem('admin_problems_data');
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      } catch {
+        // Fallback
+      }
+    }
+  }
+  return rawProblemsData as ProblemCaseStudy[];
+}
 
 export async function getProblems(query: ProblemFilterQuery = {}): Promise<PaginatedProblemsResponse> {
   const { search = '', category = 'All', page = 1, limit = 6 } = query;
 
-  await new Promise((resolve) => setTimeout(resolve, 150));
+  await new Promise((resolve) => setTimeout(resolve, 50));
 
-  let filtered = [...PROBLEMS_DATA];
+  const allProblems = getProblemsData();
+  let filtered = [...allProblems];
 
   if (search.trim() !== '') {
     const term = search.toLowerCase();
@@ -52,9 +68,9 @@ export async function getProblems(query: ProblemFilterQuery = {}): Promise<Pagin
       (p) =>
         p.title.toLowerCase().includes(term) ||
         p.shortDescription.toLowerCase().includes(term) ||
-        p.problem.toLowerCase().includes(term) ||
+        (p.problem && p.problem.toLowerCase().includes(term)) ||
         p.category.toLowerCase().includes(term) ||
-        p.technologies.some((t) => t.toLowerCase().includes(term))
+        (p.technologies && p.technologies.some((t) => t.toLowerCase().includes(term)))
     );
   }
 
@@ -79,11 +95,13 @@ export async function getProblems(query: ProblemFilterQuery = {}): Promise<Pagin
 }
 
 export async function getProblemBySlug(slug: string): Promise<ProblemCaseStudy | null> {
-  const found = PROBLEMS_DATA.find((p) => p.slug === slug);
+  const allProblems = getProblemsData();
+  const found = allProblems.find((p) => p.slug === slug);
   return found || null;
 }
 
 export async function getProblemCategories(): Promise<string[]> {
-  const categories = Array.from(new Set(PROBLEMS_DATA.map((p) => p.category)));
+  const allProblems = getProblemsData();
+  const categories = Array.from(new Set(allProblems.map((p) => p.category)));
   return ['All', ...categories];
 }

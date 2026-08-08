@@ -8,7 +8,9 @@ import {
   Search,
   X,
   Save,
+  ExternalLink,
 } from 'lucide-react';
+import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 import { Heading } from '@/components/ui/heading';
 import { Badge } from '@/components/ui/badge';
@@ -31,7 +33,39 @@ interface ProjectItem {
 
 export default function AdminProjectsPage() {
   const { toast } = useToast();
-  const [projects, setProjects] = useState<ProjectItem[]>(rawProjects as ProjectItem[]);
+  const [projects, setProjects] = useState<ProjectItem[]>(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('admin_projects_data');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        } catch {
+          // Fallback
+        }
+      }
+    }
+    return rawProjects as ProjectItem[];
+  });
+
+  const persistProjects = async (updated: ProjectItem[]) => {
+    setProjects(updated);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('admin_projects_data', JSON.stringify(updated));
+    }
+    try {
+      await fetch('/api/v1/content/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'projects', data: updated }),
+      });
+    } catch {
+      // Offline fallback
+    }
+  };
+
   const [searchTerm, setSearchTerm] = useState('');
   
   // Modal state
@@ -73,20 +107,18 @@ export default function AdminProjectsPage() {
     setIsModalOpen(true);
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.title) return;
 
+    let updatedList: ProjectItem[];
+
     if (editingProject) {
-      // Update existing
-      setProjects(
-        projects.map((p) =>
-          p.id === editingProject.id ? ({ ...p, ...formData } as ProjectItem) : p
-        )
+      updatedList = projects.map((p) =>
+        p.id === editingProject.id ? ({ ...p, ...formData } as ProjectItem) : p
       );
-      toast.success('Project Updated', `"${formData.title}" saved successfully.`);
+      toast.success('Project Updated', `"${formData.title}" saved.`);
     } else {
-      // Create new
       const newItem: ProjectItem = {
         id: `proj-${Date.now()}`,
         title: formData.title || 'New Project',
@@ -97,16 +129,18 @@ export default function AdminProjectsPage() {
         demoUrl: formData.demoUrl,
         githubUrl: formData.githubUrl,
       };
-      setProjects([newItem, ...projects]);
+      updatedList = [newItem, ...projects];
       toast.success('Project Created', `"${newItem.title}" added to showcase.`);
     }
 
+    await persistProjects(updatedList);
     setIsModalOpen(false);
   };
 
-  const handleDelete = (id: string, title: string) => {
+  const handleDelete = async (id: string, title: string) => {
     if (confirm(`Are you sure you want to delete "${title}"?`)) {
-      setProjects(projects.filter((p) => p.id !== id));
+      const updatedList = projects.filter((p) => p.id !== id);
+      await persistProjects(updatedList);
       toast.success('Project Deleted', `"${title}" has been removed.`);
     }
   };
@@ -153,6 +187,11 @@ export default function AdminProjectsPage() {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              <Link href="/projects" target="_blank">
+                <Button variant="ghost" size="sm" leftIcon={<ExternalLink className="h-3.5 w-3.5" />}>
+                  View Public
+                </Button>
+              </Link>
               <Button
                 variant="outline"
                 size="sm"

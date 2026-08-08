@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Plus, Edit2, Trash2, X, Save, FileText } from 'lucide-react';
+import { Plus, Edit2, Trash2, X, Save, FileText, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 import { Heading } from '@/components/ui/heading';
 import { Badge } from '@/components/ui/badge';
@@ -26,7 +27,38 @@ interface BlogPostItem {
 
 export default function AdminBlogPage() {
   const { toast } = useToast();
-  const [posts, setPosts] = useState<BlogPostItem[]>(rawBlog as BlogPostItem[]);
+  const [posts, setPosts] = useState<BlogPostItem[]>(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('admin_blog_data');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        } catch {
+          // Fallback
+        }
+      }
+    }
+    return rawBlog as BlogPostItem[];
+  });
+
+  const persistBlog = async (updated: BlogPostItem[]) => {
+    setPosts(updated);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('admin_blog_data', JSON.stringify(updated));
+    }
+    try {
+      await fetch('/api/v1/content/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'blog', data: updated }),
+      });
+    } catch {
+      // Offline fallback
+    }
+  };
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -85,7 +117,7 @@ export default function AdminBlogPage() {
     setIsModalOpen(true);
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.title) return;
 
@@ -97,24 +129,24 @@ export default function AdminBlogPage() {
     const generatedSlug =
       formData.slug || formData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
+    let updatedList: BlogPostItem[];
+
     if (editingPost) {
-      setPosts(
-        posts.map((p) =>
-          p.id === editingPost.id
-            ? {
-                ...p,
-                title: formData.title,
-                slug: generatedSlug,
-                category: formData.category,
-                excerpt: formData.excerpt,
-                content: formData.content,
-                tags: parsedTags,
-                readingTime: formData.readingTime,
-                publishedAt: formData.publishedAt,
-                isFeatured: formData.isFeatured,
-              }
-            : p
-        )
+      updatedList = posts.map((p) =>
+        p.id === editingPost.id
+          ? {
+              ...p,
+              title: formData.title,
+              slug: generatedSlug,
+              category: formData.category,
+              excerpt: formData.excerpt,
+              content: formData.content,
+              tags: parsedTags,
+              readingTime: formData.readingTime,
+              publishedAt: formData.publishedAt,
+              isFeatured: formData.isFeatured,
+            }
+          : p
       );
       toast.success('Article Saved', `"${formData.title}" updated.`);
     } else {
@@ -130,16 +162,18 @@ export default function AdminBlogPage() {
         publishedAt: formData.publishedAt || new Date().toISOString().split('T')[0],
         isFeatured: Boolean(formData.isFeatured),
       };
-      setPosts([newPost, ...posts]);
+      updatedList = [newPost, ...posts];
       toast.success('Article Published', `"${newPost.title}" created.`);
     }
 
+    await persistBlog(updatedList);
     setIsModalOpen(false);
   };
 
-  const handleDelete = (id: string, title: string) => {
+  const handleDelete = async (id: string, title: string) => {
     if (confirm(`Delete blog post "${title}"?`)) {
-      setPosts(posts.filter((p) => p.id !== id));
+      const updatedList = posts.filter((p) => p.id !== id);
+      await persistBlog(updatedList);
       toast.success('Article Deleted', `"${title}" has been removed.`);
     }
   };
@@ -168,13 +202,18 @@ export default function AdminBlogPage() {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              <Link href={`/blog/${post.slug}`} target="_blank">
+                <Button variant="ghost" size="sm" leftIcon={<ExternalLink className="h-3.5 w-3.5" />}>
+                  View Live
+                </Button>
+              </Link>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => handleOpenEdit(post)}
                 leftIcon={<Edit2 className="h-3.5 w-3.5" />}
               >
-                Edit Article
+                Edit
               </Button>
               <Button
                 variant="ghost"

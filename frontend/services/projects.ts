@@ -52,32 +52,45 @@ export const MOCK_TECHNOLOGY_FILTERS = [
   'PostgreSQL',
 ] as const;
 
-export const PROJECTS_DATA: Project[] = rawProjectsData as Project[];
+export function getProjectsData(): Project[] {
+  if (typeof window !== 'undefined') {
+    const stored = localStorage.getItem('admin_projects_data');
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      } catch {
+        // Fallback
+      }
+    }
+  }
+  return rawProjectsData as Project[];
+}
 
-/**
- * Fetch projects reading directly from content/profile/projects.json.
- */
 export async function getProjects(query: ProjectFilterQuery = {}): Promise<PaginatedProjectsResponse> {
   const { search = '', technology = 'All', page = 1, limit = 6 } = query;
 
-  await new Promise((resolve) => setTimeout(resolve, 200));
+  await new Promise((resolve) => setTimeout(resolve, 50));
 
-  let filtered = [...PROJECTS_DATA];
+  const allProjects = getProjectsData();
+  let filtered = [...allProjects];
 
   if (search.trim() !== '') {
     const term = search.toLowerCase();
     filtered = filtered.filter(
       (p) =>
         p.title.toLowerCase().includes(term) ||
-        p.summary.toLowerCase().includes(term) ||
-        p.description.toLowerCase().includes(term) ||
-        p.technologies.some((t) => t.toLowerCase().includes(term))
+        (p.summary && p.summary.toLowerCase().includes(term)) ||
+        (p.description && p.description.toLowerCase().includes(term)) ||
+        (p.technologies && p.technologies.some((t) => t.toLowerCase().includes(term)))
     );
   }
 
   if (technology !== 'All') {
     filtered = filtered.filter((p) =>
-      p.technologies.some((t) => t.toLowerCase() === technology.toLowerCase())
+      p.technologies && p.technologies.some((t) => t.toLowerCase() === technology.toLowerCase())
     );
   }
 
@@ -98,5 +111,6 @@ export async function getProjects(query: ProjectFilterQuery = {}): Promise<Pagin
 }
 
 export async function getFeaturedProjects(): Promise<Project[]> {
-  return PROJECTS_DATA.filter((p) => p.isFeatured);
+  const allProjects = getProjectsData();
+  return allProjects.filter((p) => p.isFeatured);
 }

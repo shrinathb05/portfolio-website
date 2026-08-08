@@ -19,6 +19,7 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getProblemBySlug, ProblemCaseStudy } from '@/services/problems';
+import { CommentSection } from '@/components/comments/comment-section';
 
 interface ProblemPageProps {
   params: Promise<{ slug: string }>;
@@ -266,6 +267,9 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
                     )}
                   </div>
                 )}
+
+                {/* YouTube Style Comment Section */}
+                <CommentSection targetId={`prob-${problem.id}`} targetTitle={problem.title} />
               </div>
 
               {/* Right Column (4 Cols): Sidebar Specs */}

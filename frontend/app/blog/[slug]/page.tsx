@@ -19,6 +19,7 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getBlogPostBySlug, BlogPost } from '@/services/blog';
+import { CommentSection } from '@/components/comments/comment-section';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -173,6 +174,9 @@ export default function BlogPostDetailPage({ params }: BlogPostPageProps) {
                     ))}
                   </div>
                 )}
+
+                {/* YouTube Style Comment Section */}
+                <CommentSection targetId={`blog-${post.id}`} targetTitle={post.title} />
               </div>
 
               {/* Sidebar (4 Cols) */}

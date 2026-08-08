@@ -32,29 +32,37 @@ The **Frontend Application** is built on top of **Next.js 16 App Router**, **Typ
 ## Page Architecture
 
 ### 1. Home Page (`app/page.tsx`)
-- **Hero Section**: Large gradient headline, status indicator badge, introduction, CTA buttons (Resume PDF download, View Projects, Contact Me), floating background elements, scroll prompt.
-- **About Preview (`#about`)**: Engineering summary & 4 statistics cards (Years Experience, Projects Delivered, Core Technologies, Certifications).
-- **Skills Preview (`#skills`)**: Grid layout featuring 7 domain cards (Cloud, CI/CD, Containers, IaC, Monitoring, Databases, OS & Security).
-- **Experience Timeline (`#experience`)**: Animated vertical timeline highlighting Staff DevOps & Systems Engineering roles.
-- **Featured Projects Preview**: Responsive project card grid with technology badges, GitHub source link, and live demo triggers.
-- **Latest Publications (`#blog`)**: Technical articles preview with reading time and category badges.
-- **Call to Action (`#contact`)**: Interactive CTA section for consulting and staff role inquiries.
-- **Footer**: Social links, quick links, theme toggle, and system operational badge.
+- **Hero Section**: Headline ("Release Engineer | DevOps & Production Support Specialist"), status badge ("Available for Release Engineering & DevOps Roles"), introduction, CTA buttons with direct resume download (`/DevOpsEngineer.pdf`), View Projects, and mailto contact link.
+- **About Preview (`#about`)**: Engineering summary & 4 statistics cards (Years Total Experience, Release Experience, Production Support, Supported Databases).
+- **Skills Preview (`#skills`)**: Grid layout featuring 4 domain cards derived from `DevOpsEngineer.pdf` (Release Engineering & CI/CD, Cloud & Container Platforms, Databases & Scripting, Security & Quality Tools).
+- **Experience Timeline (`#experience`)**: Animated vertical timeline highlighting Micropoint Computers Ltd (L&T Finance Client), Clover InfoTech (YES Bank Client), and C-edge Technologies.
+- **Featured Projects Preview**: Responsive project card grid featuring BFSI Release Pipeline, YES Bank Support Automation, BANCS24 Server Uptime, and Portfolio Platform.
+- **Latest Publications (`#blog`)**: Technical articles preview covering release engineering and operations.
+- **Call to Action (`#contact`)**: Interactive CTA section linking directly to Shrinath Bhosale's email, LinkedIn, and GitHub.
+- **Footer**: Shrinath Bhosale branding, social links (LinkedIn, GitHub, Email), navigation links, and tech stack.
 
 ### 2. Projects Showcase Page (`app/projects/page.tsx`)
-- **Header**: Title, subtitle, system metrics (total systems, stars count, CI/CD coverage).
-- **Search Bar**: Animated search input with real-time text matching against titles, summaries, and tech tags.
-- **Technology Filters**: Interactive filter badges (All, Cloud, AWS, GCP, Docker, Kubernetes, Terraform, Ansible, Jenkins, GitHub Actions, Linux).
+- **Header**: Title, subtitle focused on release engineering and DevOps, system metrics derived from real data (total projects, 5 years IT experience, 100% ITIL release compliance).
+- **Search Bar**: Animated search input with real-time text matching against titles, summaries, descriptions, and technology tags.
+- **Technology Filters**: Interactive filter badges (All, Jenkins, HCL DevOps, Git, GitHub, AWS, Docker, Linux, Bash Shell Scripting, SQL, Oracle, PostgreSQL).
 - **View Toggle**: Dynamic layout switch between Grid and List card arrangements.
-- **Paginated Grid / List**: Responsive project cards with star/fork counts, architecture tags, GitHub links, and live demo links.
+- **Paginated Grid / List**: Responsive project cards with technology tags, GitHub links, and live demo links.
 - **Pagination**: Reusable pagination control (`components/ui/pagination.tsx`).
 - **Loading & Empty States**: Skeleton loading animation grid and 0-result empty search placeholder with reset trigger.
 
 ---
 
+## Content Layer Architecture (`content/profile/`)
+- Single source of truth parsed directly from `DevOpsEngineer.pdf`.
+- Synced to `frontend/content/` for Turbopack & static build prerendering.
+- Includes `profile.json`, `summary.json`, `experience.json`, `skills.json`, `projects.json`, `contact.json`, `socials.json`, `seo.json`, `education.json`.
+
+---
+
 ## API Integration Architecture (`services/`)
-- `services/home.ts`: Mock data service for statistics, skill categories, experience timeline items, and publications (`getHomePageData()`).
-- `services/projects.ts`: Mock data service providing filtered paginated project queries (`getProjects()`) structured to match the `/api/v1/projects` REST endpoint format.
+- `services/profile.ts`, `services/experience.ts`, `services/skills.ts`, `services/contact.ts`: Consumes structured JSON content layer.
+- `services/home.ts`: Aggregates profile, summary, statistics, experience timeline, and skills for Home page (`getHomePageData()`).
+- `services/projects.ts`: Fetches and filters projects asynchronously matching `/api/v1/projects` REST endpoint format (`getProjects()`).
 
 ---
 
@@ -90,5 +98,6 @@ The **Frontend Application** is built on top of **Next.js 16 App Router**, **Typ
 
 ## Verification
 - Next.js Production Build (`npm run build`) — `✓ Compiled successfully`.
-- ESLint Hygiene Check (`npm run lint`) — `0 errors`.
+- ESLint Hygiene Check (`npm run lint`) — `0 errors, 0 warnings`.
 - TypeScript Strict Mode — `0 errors`.
+- Vitest Integration Suite — `15/15 tests passed`.

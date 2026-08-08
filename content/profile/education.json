@@ -1,0 +1,23 @@
+[
+  {
+    "id": "edu-1",
+    "degree": "Bachelor's of Computer Science",
+    "institution": "Maharashtra State Board",
+    "score": "80.04%",
+    "location": "Maharashtra, India"
+  },
+  {
+    "id": "edu-2",
+    "degree": "12th HSC",
+    "institution": "Maharashtra State Board",
+    "score": "65.00%",
+    "location": "Maharashtra, India"
+  },
+  {
+    "id": "edu-3",
+    "degree": "10th SSC",
+    "institution": "Maharashtra State Board",
+    "score": "79.00%",
+    "location": "Maharashtra, India"
+  }
+]

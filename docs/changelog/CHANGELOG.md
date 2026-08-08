@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [v0.4.0] - 2026-08-07
 
 ### Added
+- **Structured Content Layer Architecture (`content/profile/`)**:
+  - Automatically parsed resume source file `DevOpsEngineer.pdf` and constructed 12 structured JSON files (`profile.json`, `summary.json`, `experience.json`, `skills.json`, `projects.json`, `certifications.json`, `education.json`, `contact.json`, `socials.json`, `resume.json`, `seo.json`, `metadata.json`).
+  - Implemented typed frontend content services in `frontend/services/` (`profile.ts`, `experience.ts`, `skills.ts`, `contact.ts`, `projects.ts`).
+  - Implemented future-ready backend Prisma seed script in `backend/prisma/seeds/profile.seed.ts`.
+  - Authored content model architecture documentation in `docs/content-model.md`.
 - **Production Pages Implementation**:
   - **Home Page (`app/page.tsx`)**: Complete 8-section engineering portfolio home page (Hero, About Stats Preview, Skills Category Grid, Experience Timeline, Featured Projects Grid, Technical Blog Preview, CTA, and Footer).
   - **Projects Page (`app/projects/page.tsx`)**: Dedicated system showcase page featuring real-time search, technology filter bar, Grid/List view toggle, reusable Pagination controls, Skeleton loading state, and 0-result Empty state.

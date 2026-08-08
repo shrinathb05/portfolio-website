@@ -15,8 +15,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Portfolio Platform Design System & Foundation',
-  description: 'Enterprise-grade Design System, Design Tokens, UI Component Library, and Framer Motion Architecture.',
+  title: 'Shrinath Bhosale - Release Engineer | DevOps & Production Support Specialist',
+  description: 'Portfolio of Shrinath Bhosale - Release Engineer with 5 years of IT experience across enterprise BFSI application releases, CI/CD automation pipelines, database deployments, and production operations.',
+  keywords: ['Release Engineer', 'DevOps', 'Production Support', 'Jenkins', 'HCL DevOps', 'Linux', 'AWS', 'PostgreSQL', 'Oracle', 'ITIL', 'CAB'],
+  authors: [{ name: 'Shrinath Bhosale' }],
+  openGraph: {
+    title: 'Shrinath Bhosale - Release Engineer | DevOps & Production Support Specialist',
+    description: '5 Years IT Experience in Release Engineering, CI/CD Automation, and Production Operations.',
+    type: 'website',
+    url: 'https://github.com/shrinathb05',
+  },
 };
 
 export default function RootLayout({

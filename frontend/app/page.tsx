@@ -8,8 +8,6 @@ import {
   ChevronDown,
   Cloud,
   GitBranch,
-  Box,
-  FileCode2,
   Activity,
   Database,
   Terminal,
@@ -28,7 +26,6 @@ import { Heading } from '@/components/ui/heading';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { useToast } from '@/hooks/use-toast';
 import {
   FadeUp,
   StaggerContainer,
@@ -41,7 +38,6 @@ import { getHomePageData, StatItem, SkillCategory, ExperienceItem, BlogPostPrevi
 import { getFeaturedProjects, Project } from '@/services/projects';
 
 export default function HomePage() {
-  const { toast } = useToast();
   const [stats, setStats] = useState<StatItem[]>([]);
   const [skills, setSkills] = useState<SkillCategory[]>([]);
   const [experience, setExperience] = useState<ExperienceItem[]>([]);
@@ -67,14 +63,12 @@ export default function HomePage() {
     loadData();
   }, []);
 
-  const getSkillIcon = (name: string) => {
-    switch (name) {
-      case 'Cloud': return <Cloud className="h-5 w-5 text-blue-500" />;
-      case 'GitBranch': return <GitBranch className="h-5 w-5 text-emerald-500" />;
-      case 'Box': return <Box className="h-5 w-5 text-cyan-500" />;
-      case 'FileCode2': return <FileCode2 className="h-5 w-5 text-purple-500" />;
-      case 'Activity': return <Activity className="h-5 w-5 text-amber-500" />;
-      case 'Database': return <Database className="h-5 w-5 text-rose-500" />;
+  const getSkillIcon = (id: string) => {
+    switch (id) {
+      case 'release-devops': return <GitBranch className="h-5 w-5 text-emerald-500" />;
+      case 'cloud-containers': return <Cloud className="h-5 w-5 text-blue-500" />;
+      case 'databases-scripting': return <Database className="h-5 w-5 text-rose-500" />;
+      case 'security-tools': return <Activity className="h-5 w-5 text-amber-500" />;
       default: return <Terminal className="h-5 w-5 text-indigo-500" />;
     }
   };
@@ -101,35 +95,36 @@ export default function HomePage() {
                 icon={<span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />}
                 className="py-1 px-3 text-xs shadow-sm"
               >
-                Available for Infrastructure Architecture & Staff Engineering Roles
+                Available for Release Engineering & DevOps Roles
               </Badge>
             </FadeUp>
 
             {/* Main Headline */}
             <FadeUp delay={0.2}>
               <Heading level={1} size="display" gradient className="tracking-tight leading-[1.08]">
-                Senior Cloud & DevOps Infrastructure Architect
+                Release Engineer | DevOps & Production Support Specialist
               </Heading>
             </FadeUp>
 
             {/* Tagline & Short Intro */}
             <FadeUp delay={0.3}>
               <p className="text-lg md:text-xl text-[var(--muted)] leading-relaxed max-w-3xl">
-                Engineering high-availability multi-region Kubernetes clusters, automated zero-downtime CI/CD release pipelines, and secure cloud platforms. Turning complex systems into resilient, high-performance infrastructure.
+                Release Engineer with 5 years of IT experience, specializing in UAT, Pre-Production, Production, and DR deployments. Experienced in planned and emergency releases, CI/CD automation pipelines, database release management, and ITIL compliance.
               </p>
             </FadeUp>
 
             {/* Hero CTA Buttons */}
             <FadeUp delay={0.4} className="mt-4 flex flex-wrap items-center gap-4">
-              <MagneticButton>
-                <Button
-                  size="lg"
-                  leftIcon={<Download className="h-4 w-4" />}
-                  onClick={() => toast.info('Resume Download', 'Resume PDF generated cleanly.')}
-                >
-                  Download Resume
-                </Button>
-              </MagneticButton>
+              <a href="/DevOpsEngineer.pdf" download="Shrinath_Bhosale_Release_Engineer.pdf">
+                <MagneticButton>
+                  <Button
+                    size="lg"
+                    leftIcon={<Download className="h-4 w-4" />}
+                  >
+                    Download Resume
+                  </Button>
+                </MagneticButton>
+              </a>
 
               <Link href="/projects">
                 <Button
@@ -141,7 +136,7 @@ export default function HomePage() {
                 </Button>
               </Link>
 
-              <Link href="#contact">
+              <a href="mailto:bhosaleshri05@gmail.com">
                 <Button
                   variant="outline"
                   size="lg"
@@ -149,7 +144,7 @@ export default function HomePage() {
                 >
                   Contact Me
                 </Button>
-              </Link>
+              </a>
             </FadeUp>
           </div>
 
@@ -159,17 +154,17 @@ export default function HomePage() {
               <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)]/80 p-6 backdrop-blur-xl shadow-2xl flex items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
                   <div className="h-12 w-12 rounded-xl bg-[var(--primary)]/10 text-[var(--primary)] flex items-center justify-center font-bold">
-                    <Cloud className="h-6 w-6" />
+                    <GitBranch className="h-6 w-6" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[var(--text)]">Multi-Region EKS Architecture</h4>
-                    <p className="text-xs text-[var(--muted)]">Zero-Downtime Failover & ArgoCD GitOps Engine</p>
+                    <h4 className="font-bold text-sm text-[var(--text)]">Enterprise BFSI Release Engine</h4>
+                    <p className="text-xs text-[var(--muted)]">Zero Critical Failures Across Prod & DR Deployments</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Badge variant="outline">AWS US-East-1</Badge>
-                  <Badge variant="outline">AWS EU-Central-1</Badge>
-                  <Badge variant="success">99.99% Uptime</Badge>
+                  <Badge variant="outline">ITIL & CAB Compliant</Badge>
+                  <Badge variant="outline">Jenkins & HCL DevOps</Badge>
+                  <Badge variant="success">100% Release Success</Badge>
                 </div>
               </div>
             </FloatingCard>
@@ -179,7 +174,7 @@ export default function HomePage() {
           <div className="mt-16 flex justify-center">
             <Link href="#about" aria-label="Scroll to About Section">
               <div className="flex flex-col items-center gap-2 text-xs text-[var(--muted)] hover:text-[var(--text)] transition-colors cursor-pointer">
-                <span>Explore Architecture</span>
+                <span>Explore Experience</span>
                 <ChevronDown className="h-4 w-4 animate-bounce text-[var(--primary)]" />
               </div>
             </Link>
@@ -193,10 +188,10 @@ export default function HomePage() {
           <div className="flex flex-col gap-3 mb-12">
             <Badge variant="primary" className="w-fit">About Expertise</Badge>
             <Heading level={2} size="h2">
-              Engineering Resilient Platform Systems
+              Release Engineering & Production Operations
             </Heading>
             <p className="text-sm md:text-base text-[var(--muted)] max-w-2xl">
-              With over 7 years of specialized cloud infrastructure experience, I design scale-ready backend architectures, containerized microservices, and automated developer platform tooling.
+              Release Engineer with 5 years of IT experience (2 years in Release Engineering DevOps and 3 years in Production Support), specializing in UAT, Pre-Production, Production, and DR zero-failure deployments.
             </p>
           </div>
         </ScrollReveal>
@@ -245,7 +240,7 @@ export default function HomePage() {
             <Card key={category.id} variant="default" isHoverable className="p-6 flex flex-col gap-4">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-xl bg-[var(--muted-background)] border border-[var(--border)] shrink-0">
-                  {getSkillIcon(category.iconName)}
+                  {getSkillIcon(category.id)}
                 </div>
                 <h3 className="font-bold text-base text-[var(--text)]">{category.category}</h3>
               </div>
@@ -288,14 +283,16 @@ export default function HomePage() {
                   <span className="text-sm font-semibold text-[var(--primary)]">{item.company}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Badge variant="secondary" size="sm">{item.duration}</Badge>
+                  <Badge variant="secondary" size="sm">{item.period}</Badge>
                   <span className="text-xs text-[var(--muted)]">{item.location}</span>
                 </div>
               </div>
 
-              <p className="text-sm text-[var(--muted)] leading-relaxed max-w-3xl">
-                {item.description}
-              </p>
+              <div className="text-sm text-[var(--muted)] leading-relaxed max-w-3xl flex flex-col gap-1">
+                {item.highlights.map((highlight, hIdx) => (
+                  <p key={hIdx}>• {highlight}</p>
+                ))}
+              </div>
 
               <div className="flex flex-wrap gap-2 pt-1">
                 {item.technologies.map((tech, i) => (
@@ -432,26 +429,27 @@ export default function HomePage() {
               Let&apos;s Build Something Great Together
             </Heading>
             <p className="text-base md:text-lg text-[var(--muted)] max-w-2xl leading-relaxed">
-              Available for staff-level DevOps leadership, cloud infrastructure consulting, and high-scale architecture initiatives.
+              Available for Release Engineering, DevOps, and Production Support roles. Let&apos;s discuss how I can contribute to your team.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
-              <MagneticButton>
-                <Button
-                  size="lg"
-                  leftIcon={<Mail className="h-5 w-5" />}
-                  onClick={() => toast.success('Contact Request Initiated', 'Direct email link prepared.')}
-                >
-                  Get In Touch
-                </Button>
-              </MagneticButton>
+              <a href="mailto:bhosaleshri05@gmail.com">
+                <MagneticButton>
+                  <Button
+                    size="lg"
+                    leftIcon={<Mail className="h-5 w-5" />}
+                  >
+                    Get In Touch
+                  </Button>
+                </MagneticButton>
+              </a>
 
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+              <a href="https://www.linkedin.com/in/shrinathbhosale05" target="_blank" rel="noreferrer">
                 <Button variant="secondary" size="lg" leftIcon={<Share2 className="h-5 w-5" />}>
                   LinkedIn Profile
                 </Button>
               </a>
 
-              <a href="https://github.com" target="_blank" rel="noreferrer">
+              <a href="https://github.com/shrinathb05" target="_blank" rel="noreferrer">
                 <Button variant="outline" size="lg" leftIcon={<Code2 className="h-5 w-5" />}>
                   GitHub Portfolio
                 </Button>

@@ -41,10 +41,10 @@ export function ResponsiveHeader({
           </div>
           <div className="flex flex-col">
             <span className="font-extrabold text-base tracking-tight text-[var(--text)] leading-tight">
-              Design System
+              Shrinath Bhosale
             </span>
             <span className="text-[10px] text-[var(--muted)] font-medium tracking-wider uppercase">
-              Portfolio Platform
+              Release Engineer & DevOps
             </span>
           </div>
         </Link>

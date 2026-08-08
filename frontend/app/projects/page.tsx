@@ -110,24 +110,24 @@ export default function ProjectsPage() {
               Engineering Projects & Systems
             </Heading>
             <p className="mt-3 text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
-              Explore production cloud infrastructure, Kubernetes automation pipelines, Terraform modules, and developer tooling implementations.
+              Explore enterprise release engineering pipelines, L2 production support automation scripts, BANCS24 uptime management, and full-stack portfolio system architecture.
             </p>
 
             {/* Statistics Row */}
             <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm">
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-xl text-[var(--primary)]">{projectData.meta.total}</span>
-                <span className="text-[var(--muted)] font-medium">Total Systems</span>
+                <span className="text-[var(--muted)] font-medium">Projects & Systems</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--accent)]">1,140+</span>
-                <span className="text-[var(--muted)] font-medium">GitHub Stars</span>
+                <span className="font-extrabold text-xl text-[var(--accent)]">5 Yrs</span>
+                <span className="text-[var(--muted)] font-medium">IT Experience</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-xl text-emerald-500">100%</span>
-                <span className="text-[var(--muted)] font-medium">Automated CI/CD</span>
+                <span className="text-[var(--muted)] font-medium">ITIL Release Compliance</span>
               </div>
             </div>
           </FadeUp>

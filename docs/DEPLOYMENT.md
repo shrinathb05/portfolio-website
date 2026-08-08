@@ -20,7 +20,7 @@ This document specifies the production deployment architecture, container orches
                  ▼ (Port 3000)                           ▼ (Port 5000 /api/v1)
     ┌────────────────────────┐              ┌────────────────────────┐
     │ Next.js Frontend       │              │ Express Backend        │
-    │ (node:20-alpine)       │              │ (node:20-alpine)       │
+    │ (node:20-alpine)       │              │ (node:20-slim Debian)  │
     │ USER nextjs (UID 1001) │              │ USER expressjs (1001)  │
     └────────────────────────┘              └───────────┬────────────┘
                                                         │

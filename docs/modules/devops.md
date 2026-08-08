@@ -16,7 +16,7 @@ This document specifies the containerization, orchestration, health probing, gra
 - **Healthcheck Probe**: `wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1`.
 
 ### Backend Container (`backend/Dockerfile`)
-- **Base Image**: `node:20-alpine`.
+- **Base Image**: `node:20-slim` (Debian Bookworm Slim for Prisma OpenSSL 3.0 / glibc native runtime compatibility).
 - **Multi-Stage Pipeline**:
   1. `builder`: Generates Prisma Client (`npx prisma generate`) and compiles TypeScript (`npm run build`).
   2. `runner`: Production runtime containing only `dist/`, Prisma engines, and production dependencies (`npm ci --omit=dev`), executing as non-root user `expressjs` (UID 1001).

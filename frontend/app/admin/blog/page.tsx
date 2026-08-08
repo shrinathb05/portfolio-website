@@ -1,18 +1,90 @@
 'use client';
 
 import React, { useState } from 'react';
-
-import { Plus, Edit2, Trash2 } from 'lucide-react';
+import { Plus, Edit2, Trash2, X, Save } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Heading } from '@/components/ui/heading';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import rawBlog from '@content/profile/blog.json';
 
+interface BlogPostItem {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  excerpt: string;
+  readingTime: string;
+  publishedAt: string;
+  isFeatured: boolean;
+}
+
 export default function AdminBlogPage() {
   const { toast } = useToast();
-  const [posts, setPosts] = useState(rawBlog);
+  const [posts, setPosts] = useState<BlogPostItem[]>(rawBlog as BlogPostItem[]);
+
+  // Modal State
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingPost, setEditingPost] = useState<BlogPostItem | null>(null);
+  const [formData, setFormData] = useState<Partial<BlogPostItem>>({
+    title: '',
+    category: 'Release Engineering',
+    excerpt: '',
+    readingTime: '6 min read',
+    publishedAt: '2026-08-08',
+    isFeatured: false,
+  });
+
+  const handleOpenAdd = () => {
+    setEditingPost(null);
+    setFormData({
+      title: '',
+      category: 'Release Engineering',
+      excerpt: '',
+      readingTime: '5 min read',
+      publishedAt: new Date().toISOString().split('T')[0],
+      isFeatured: false,
+    });
+    setIsModalOpen(true);
+  };
+
+  const handleOpenEdit = (post: BlogPostItem) => {
+    setEditingPost(post);
+    setFormData({ ...post });
+    setIsModalOpen(true);
+  };
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.title) return;
+
+    if (editingPost) {
+      setPosts(
+        posts.map((p) =>
+          p.id === editingPost.id ? ({ ...p, ...formData } as BlogPostItem) : p
+        )
+      );
+      toast.success('Article Saved', `"${formData.title}" updated.`);
+    } else {
+      const newPost: BlogPostItem = {
+        id: `blog-${Date.now()}`,
+        slug: formData.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'new-article',
+        title: formData.title || 'New Article',
+        category: formData.category || 'Engineering',
+        excerpt: formData.excerpt || '',
+        readingTime: formData.readingTime || '5 min read',
+        publishedAt: formData.publishedAt || new Date().toISOString().split('T')[0],
+        isFeatured: Boolean(formData.isFeatured),
+      };
+      setPosts([newPost, ...posts]);
+      toast.success('Article Published', `"${newPost.title}" created.`);
+    }
+
+    setIsModalOpen(false);
+  };
 
   const handleDelete = (id: string, title: string) => {
     if (confirm(`Delete blog post "${title}"?`)) {
@@ -28,7 +100,7 @@ export default function AdminBlogPage() {
           <Heading level={1} size="h2">Technical Blog Management</Heading>
           <p className="text-xs md:text-sm text-[var(--muted)]">Publish, edit, draft, and manage technical articles.</p>
         </div>
-        <Button leftIcon={<Plus className="h-4 w-4" />}>New Article</Button>
+        <Button onClick={handleOpenAdd} leftIcon={<Plus className="h-4 w-4" />}>New Article</Button>
       </div>
 
       <div className="space-y-4">
@@ -45,7 +117,14 @@ export default function AdminBlogPage() {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <Button variant="outline" size="sm" leftIcon={<Edit2 className="h-3.5 w-3.5" />}>Edit</Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => handleOpenEdit(post)}
+                leftIcon={<Edit2 className="h-3.5 w-3.5" />}
+              >
+                Edit
+              </Button>
               <Button
                 variant="ghost"
                 size="sm"
@@ -59,6 +138,81 @@ export default function AdminBlogPage() {
           </Card>
         ))}
       </div>
+
+      {/* Edit Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <Card variant="default" className="w-full max-w-xl p-6 space-y-6 shadow-2xl relative">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+              <Heading level={2} size="h3">
+                {editingPost ? 'Edit Blog Article' : 'New Blog Article'}
+              </Heading>
+              <Button variant="ghost" size="icon" onClick={() => setIsModalOpen(false)}>
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+
+            <form onSubmit={handleSave} className="space-y-4">
+              <Input
+                label="Article Title *"
+                value={formData.title || ''}
+                onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                required
+              />
+
+              <Input
+                label="Category *"
+                value={formData.category || ''}
+                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                required
+              />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input
+                  label="Reading Time"
+                  value={formData.readingTime || ''}
+                  onChange={(e) => setFormData({ ...formData, readingTime: e.target.value })}
+                />
+                <Input
+                  label="Publish Date"
+                  value={formData.publishedAt || ''}
+                  onChange={(e) => setFormData({ ...formData, publishedAt: e.target.value })}
+                />
+              </div>
+
+              <Textarea
+                label="Excerpt Summary *"
+                value={formData.excerpt || ''}
+                onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
+                rows={3}
+                required
+              />
+
+              <div className="flex items-center gap-2 pt-2">
+                <input
+                  type="checkbox"
+                  id="isFeaturedBlog"
+                  checked={Boolean(formData.isFeatured)}
+                  onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
+                  className="rounded border-[var(--border)] text-[var(--primary)] focus:ring-[var(--primary)]"
+                />
+                <label htmlFor="isFeaturedBlog" className="text-xs font-semibold text-[var(--text)]">
+                  Pin as Featured Blog Spotlight
+                </label>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-4 border-t border-[var(--border)]">
+                <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
+                  Cancel
+                </Button>
+                <Button type="submit" leftIcon={<Save className="h-4 w-4" />}>
+                  Save Blog Article
+                </Button>
+              </div>
+            </form>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }

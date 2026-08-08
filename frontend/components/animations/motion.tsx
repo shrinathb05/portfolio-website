@@ -6,13 +6,13 @@ import { motion, HTMLMotionProps } from 'framer-motion';
 export function FadeUp({
   children,
   delay = 0,
-  duration = 0.4,
+  duration = 0.22,
   className,
   ...props
 }: HTMLMotionProps<'div'> & { delay?: number; duration?: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration, delay, ease: [0.25, 0.1, 0.25, 1] }}
       className={className}
@@ -26,7 +26,7 @@ export function FadeUp({
 export function FadeIn({
   children,
   delay = 0,
-  duration = 0.4,
+  duration = 0.2,
   className,
   ...props
 }: HTMLMotionProps<'div'> & { delay?: number; duration?: number }) {
@@ -46,13 +46,13 @@ export function FadeIn({
 export function SlideLeft({
   children,
   delay = 0,
-  duration = 0.4,
+  duration = 0.22,
   className,
   ...props
 }: HTMLMotionProps<'div'> & { delay?: number; duration?: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: 30 }}
+      initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration, delay, ease: [0.25, 0.1, 0.25, 1] }}
       className={className}
@@ -66,13 +66,13 @@ export function SlideLeft({
 export function SlideRight({
   children,
   delay = 0,
-  duration = 0.4,
+  duration = 0.22,
   className,
   ...props
 }: HTMLMotionProps<'div'> & { delay?: number; duration?: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: -30 }}
+      initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration, delay, ease: [0.25, 0.1, 0.25, 1] }}
       className={className}
@@ -86,13 +86,13 @@ export function SlideRight({
 export function ScaleIn({
   children,
   delay = 0,
-  duration = 0.3,
+  duration = 0.18,
   className,
   ...props
 }: HTMLMotionProps<'div'> & { delay?: number; duration?: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
+      initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration, delay, ease: 'easeOut' }}
       className={className}
@@ -105,7 +105,7 @@ export function ScaleIn({
 
 export function StaggerContainer({
   children,
-  staggerChildren = 0.08,
+  staggerChildren = 0.04,
   delayChildren = 0,
   className,
   ...props
@@ -139,8 +139,8 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 15 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
+        hidden: { opacity: 0, y: 10 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.2, ease: 'easeOut' } },
       }}
       className={className}
       {...props}
@@ -157,10 +157,10 @@ export function PageTransition({
 }: HTMLMotionProps<'div'>) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 5 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.3, ease: 'easeInOut' }}
+      exit={{ opacity: 0, y: -5 }}
+      transition={{ duration: 0.18, ease: 'easeInOut' }}
       className={className}
       {...props}
     >
@@ -172,15 +172,15 @@ export function PageTransition({
 export function ScrollReveal({
   children,
   className,
-  threshold = 0.2,
+  threshold = 0.1,
   ...props
 }: HTMLMotionProps<'div'> & { threshold?: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: threshold }}
-      transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+      transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
       className={className}
       {...props}
     >

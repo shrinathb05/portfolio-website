@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authController } from './auth.controller';
 import { validate } from '../../../middlewares/validate.middleware';
 import { authenticate } from '../../../middlewares/auth.middleware';
+import { strictRateLimiter } from '../../../middlewares/rate-limit.middleware';
 import { registerSchema, loginSchema, refreshTokenSchema } from './auth.validation';
 
 const authRouter = Router();
@@ -9,16 +10,16 @@ const authRouter = Router();
 /**
  * @route POST /api/v1/auth/register
  * @desc Register a new user account
- * @access Public
+ * @access Public (Strict Rate Limited)
  */
-authRouter.post('/register', validate(registerSchema), authController.register);
+authRouter.post('/register', strictRateLimiter, validate(registerSchema), authController.register);
 
 /**
  * @route POST /api/v1/auth/login
  * @desc Authenticate credentials and issue JWT tokens
- * @access Public
+ * @access Public (Strict Rate Limited)
  */
-authRouter.post('/login', validate(loginSchema), authController.login);
+authRouter.post('/login', strictRateLimiter, validate(loginSchema), authController.login);
 
 /**
  * @route POST /api/v1/auth/logout

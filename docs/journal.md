@@ -190,3 +190,35 @@
 
 ### Notes
 - Milestone M4 (Frontend Architecture, Design System, Production Pages, & Content Layer) is 100% complete and fully verified.
+
+## 2026-08-08 - Day 5: Stage 7 DevOps Infrastructure & Stage 8 Platform Security Hardening
+
+### Completed
+1. **Production Docker Architecture (`frontend/Dockerfile` & `backend/Dockerfile`)**:
+   - Created multi-stage Docker builds using `node:20-alpine` base images.
+   - Configured non-root service execution (`USER nextjs` UID 1001, `USER expressjs` UID 1001).
+   - Added active HTTP container healthcheck probes (`wget` for frontend, `curl` for backend).
+   - Created `.dockerignore` files for both services.
+2. **Multi-Service Container Orchestration (`docker-compose.yml`)**:
+   - Orchestrated PostgreSQL 16 Alpine, Express Backend, Next.js Frontend, and Nginx Reverse Proxy.
+   - Configured named Docker volume (`postgres_data`) for database persistence across container restarts.
+   - Enforced dependency health conditions (`condition: service_healthy`).
+3. **Nginx Reverse Proxy & Security (`docker/nginx/`)**:
+   - Created Nginx proxy configuration forwarding `/` to Next.js and `/api/` to Express.
+   - Enforced body size limits (`10MB`), Gzip compression, and security headers (`X-Frame-Options`, `X-Content-Type-Options`, `X-XSS-Protection`, `Referrer-Policy`).
+4. **Automated CI/CD Workflows (`.github/workflows/ci.yml`)**:
+   - Built GitHub Actions CI pipeline executing ESLint, TypeScript type-check, Prisma schema validation, PostgreSQL database testing, Vitest integration suite, Next.js build, and Docker build verification.
+5. **Platform Security Hardening**:
+   - **Rate Limiting Protection (`express-rate-limit`)**: Implemented standard rate limiting (`100 req / 15 min`) for API browsing and strict rate limiting (`10 req / 15 min`) for authentication and contact forms.
+   - **HTTP Headers & CORS**: Hardened Helmet middleware with CSP, HSTS, frame protection, and explicit origin validation.
+   - **Cookie Security & CSRF**: Configured refresh tokens in `HttpOnly, Secure, SameSite=Lax` cookies.
+   - **Health Probes**: Added `GET /api/v1/health` and `GET /api/v1/health/ready` readiness endpoints.
+
+### Verification
+- `(cd backend && npm run type-check && npm run lint && npm test)` -> 19/19 Vitest integration tests passed, 0 TypeScript/ESLint errors.
+- `(cd frontend && npm run type-check && npm run lint && npm run build)` -> 0 TypeScript/ESLint errors, Next.js production build succeeded (`✓ Compiled successfully`).
+- `docker compose config` -> Validated multi-service Compose configuration.
+- `npm audit` -> 0 vulnerabilities found across backend and frontend.
+
+### Notes
+- Stage 7 (DevOps) and Stage 8 (Security) are 100% complete and fully verified.

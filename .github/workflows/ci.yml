@@ -1,0 +1,152 @@
+name: Portfolio Platform CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+      - dev
+
+permissions:
+  contents: read
+
+jobs:
+  backend-ci:
+    name: Backend CI (Lint, Type-Check, Tests)
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: portfolio_test_user
+          POSTGRES_PASSWORD: portfolio_test_pass
+          POSTGRES_DB: portfolio_test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'backend/package-lock.json'
+
+      - name: Install Backend Dependencies
+        run: |
+          cd backend
+          npm ci
+
+      - name: TypeScript Type Check
+        run: |
+          cd backend
+          npm run type-check
+
+      - name: ESLint Audit
+        run: |
+          cd backend
+          npm run lint
+
+      - name: Prisma Client Generation & Schema Validation
+        run: |
+          cd backend
+          npx prisma generate
+          npx prisma validate
+
+      - name: Apply Database Migrations (Test PostgreSQL)
+        env:
+          DATABASE_URL: postgresql://portfolio_test_user:portfolio_test_pass@localhost:5432/portfolio_test_db?schema=public
+        run: |
+          cd backend
+          npx prisma db push --skip-generate
+
+      - name: Run Backend Vitest Unit & Integration Tests
+        env:
+          NODE_ENV: test
+          PORT: 5000
+          DATABASE_URL: postgresql://portfolio_test_user:portfolio_test_pass@localhost:5432/portfolio_test_db?schema=public
+          JWT_SECRET: ci_test_jwt_secret_key_12345
+          JWT_REFRESH_SECRET: ci_test_jwt_refresh_secret_key_12345
+        run: |
+          cd backend
+          npm test
+
+  frontend-ci:
+    name: Frontend CI (Lint, Type-Check, Build)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'frontend/package-lock.json'
+
+      - name: Install Frontend Dependencies
+        run: |
+          cd frontend
+          npm ci
+
+      - name: TypeScript Type Check
+        run: |
+          cd frontend
+          npm run type-check
+
+      - name: ESLint Audit
+        run: |
+          cd frontend
+          npm run lint
+
+      - name: Next.js Production Build
+        env:
+          NEXT_PUBLIC_APP_NAME: "Shrinath Bhosale Portfolio"
+          NEXT_PUBLIC_APP_URL: "https://shrinathbhosale.dev"
+          NEXT_PUBLIC_API_URL: "https://shrinathbhosale.dev/api/v1"
+        run: |
+          cd frontend
+          npm run build
+
+  docker-verification:
+    name: Docker Container Build Verification
+    runs-on: ubuntu-latest
+    needs: [backend-ci, frontend-ci]
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Backend Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: false
+          tags: portfolio-backend:test
+
+      - name: Build Frontend Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: false
+          tags: portfolio-frontend:test

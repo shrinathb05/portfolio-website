@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.9.0] - 2026-08-08
+
+### Added
+- **Stage 7 — DevOps & Infrastructure**:
+  - **Multi-Stage Production Dockerfiles**: Created `frontend/Dockerfile` and `backend/Dockerfile` using `node:20-alpine` base images, multi-stage builds, non-root users (`USER nextjs`, `USER expressjs`), and active container healthcheck probes.
+  - **Docker Compose Orchestration (`docker-compose.yml`)**: Created multi-service orchestration comprising PostgreSQL 16 Alpine database with named volume persistence (`postgres_data`), Express backend, Next.js frontend, and Nginx reverse proxy.
+  - **Nginx Reverse Proxy & Security (`docker/nginx/`)**: Created Nginx configuration with request forwarding (`/` to frontend, `/api/` to backend), body limit (`10MB`), Gzip compression, and security headers.
+  - **GitHub Actions CI/CD Pipeline (`.github/workflows/ci.yml`)**: Configured automated multi-job pipeline performing ESLint, TypeScript type-check, Prisma schema validation, PostgreSQL database testing, Vitest integration testing, Next.js build, and Docker container build verification.
+  - **Health & Readiness Endpoints**: Added `GET /api/v1/health` and `GET /api/v1/health/ready` endpoints in Express backend.
+
+- **Stage 8 — Platform Security Hardening**:
+  - **Rate Limiting Protection (`express-rate-limit`)**: Implemented standard rate limiting (`100 req / 15 min`) for API browsing and strict rate limiting (`10 req / 15 min`) for authentication (`/auth/login`, `/auth/register`) and contact submissions (`/contact`).
+  - **HTTP Security Headers & CORS**: Hardened Helmet middleware with strict CSP, HSTS, frame protection, referrer policy, and explicit origin validation in CORS middleware.
+  - **Cookie Security & CSRF Defense**: Configured refresh tokens in `HttpOnly, Secure, SameSite=Lax` cookies with token-based `Authorization: Bearer` authentication architecture.
+  - **Request Body & Validation Safeguards**: Enforced JSON request body limits (`10MB`), Zod schema validation across all API routes, and Prisma parameterization.
+
 ## [v0.8.0] - 2026-08-08
 
 ### Added

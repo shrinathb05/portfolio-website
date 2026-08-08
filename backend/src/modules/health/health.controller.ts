@@ -27,6 +27,22 @@ export class HealthController {
       healthData,
     );
   };
+
+  public getReadiness = async (_req: Request, res: Response): Promise<Response> => {
+    const isDbConnected = await checkDatabaseConnection();
+
+    if (isDbConnected) {
+      return ApiResponse.send(res, 200, true, 'Service is ready to accept traffic', {
+        ready: true,
+        database: 'CONNECTED',
+      });
+    }
+
+    return ApiResponse.send(res, 503, false, 'Service is not ready - Database unavailable', {
+      ready: false,
+      database: 'DISCONNECTED',
+    });
+  };
 }
 
 export const healthController = new HealthController();

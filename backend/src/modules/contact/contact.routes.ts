@@ -1,6 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { z } from 'zod';
 import { validate } from '../../middlewares/validate.middleware';
+import { strictRateLimiter } from '../../middlewares/rate-limit.middleware';
 
 export const contactSchema = z.object({
   name: z.string().min(1, 'Name is required').max(100, 'Name cannot exceed 100 characters'),
@@ -15,8 +16,8 @@ export const contactSchema = z.object({
 
 const contactRouter = Router();
 
-contactRouter.post('/', validate(contactSchema), (req: Request, res: Response) => {
-  const { name, email, subject, message, honeypot } = req.body;
+contactRouter.post('/', strictRateLimiter, validate(contactSchema), (req: Request, res: Response) => {
+  const { name, email, subject, honeypot } = req.body;
 
   // Spam Prevention: Honeypot check
   if (honeypot && honeypot.trim() !== '') {

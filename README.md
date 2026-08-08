@@ -1,12 +1,12 @@
 # 🚀 Production-Grade Portfolio Platform
 
-A flagship production-grade portfolio platform designed for a Release Engineer / DevOps / Backend Engineer, demonstrating Clean Architecture, Domain Isolation, robust DevOps pipelines, observability, and enterprise software engineering practices.
+A flagship production-grade portfolio platform designed for a Release Engineer / DevOps / Production Support Specialist (Shrinath Bhosale), demonstrating Clean Architecture, Domain Isolation, robust DevOps pipelines, security hardening, and enterprise software engineering practices.
 
 ---
 
 ## 📚 AI Knowledge Base & Documentation
 
-The codebase includes an enterprise-grade AI Knowledge Base in [`docs/ai/`](docs/ai/README.md) governing architecture, coding standards, security guidelines, database schemas, and AI workflow rules:
+The codebase includes an enterprise-grade AI Knowledge Base in [`docs/ai/`](docs/ai/README.md) governing architecture, coding standards, security guidelines, database schemas, and operational rules:
 
 - 📘 [Project Context](docs/ai/PROJECT_CONTEXT.md)
 - 🏗️ [Architecture Specification](docs/ai/ARCHITECTURE.md)
@@ -19,35 +19,73 @@ The codebase includes an enterprise-grade AI Knowledge Base in [`docs/ai/`](docs
 - 🗄️ [Database Standards](docs/ai/DATABASE_STANDARDS.md)
 - 🧪 [Testing Standards](docs/ai/TESTING_STANDARDS.md)
 - 📦 [Dependency Management](docs/ai/DEPENDENCY_MANAGEMENT.md)
-- 🚀 [DevOps & Infrastructure](docs/ai/DEVOPS_STANDARDS.md)
-- 📋 [Master Prompt Template](docs/ai/PROMPT_TEMPLATE.md)
-- 🤖 [AI Rules & Guardrails](docs/ai/AI_RULES.md)
+- 🚀 [DevOps & Infrastructure Specification](docs/modules/devops.md)
+- 🔒 [Platform Security Guide](docs/modules/security.md)
 
 ---
 
-## Tech Stack
+## 🛠️ Quickstart & Local Setup
 
-### Backend
-- **Runtime & Framework**: Node.js, Express.js, TypeScript (Strict Mode)
-- **Database & ORM**: PostgreSQL, Prisma ORM
-- **Logging & Validation**: Pino, Pino-HTTP, Zod
-- **Architecture**: Hybrid Modular Architecture (Vertical Feature Slices)
+### 1. Local Development Mode
 
-### Frontend
-- **Framework & Language**: HTML5, TypeScript / JavaScript, Vanilla CSS
+#### Backend Setup:
+```bash
+cd backend
+npm install
+cp .env.example .env
+npx prisma generate
+npx prisma db push
+npm run dev
+```
 
-### DevOps & Infrastructure
-- **Containerization**: Docker, Docker Compose (Multi-stage builds)
-- **CI/CD & Monitoring**: GitHub Actions, Prometheus, Grafana, Grafana Loki
+#### Frontend Setup:
+```bash
+cd frontend
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
 ---
 
-## Project Status
+### 2. Multi-Container Production Orchestration (Docker Compose)
 
-🚧 Currently Under Development (Phase 1 Backend Foundation Complete)
+Start PostgreSQL 16 database, Express Backend, Next.js Frontend, and Nginx Reverse Proxy in a single command:
+
+```bash
+docker compose up --build -d
+```
+
+- **Frontend**: `http://localhost/`
+- **Backend API**: `http://localhost/api/v1/health`
+- **Nginx Health**: `http://localhost/nginx-health`
+
+---
+
+## 🧪 Testing & Verification
+
+```bash
+# Backend Vitest Suite & Linting
+(cd backend && npm run type-check && npm run lint && npm test)
+
+# Frontend Build & Linting
+(cd frontend && npm run type-check && npm run lint && npm run build)
+
+# Docker Compose Configuration Validation
+docker compose config
+```
+
+---
+
+## 🔐 Security Features
+
+- **Rate Limiting**: `express-rate-limit` protecting API routes (`100 req/15min`) and auth/contact endpoints (`10 req/15min`).
+- **Security Headers**: Helmet CSP, HSTS, frame protection, referrer policy, `X-Content-Type-Options: nosniff`.
+- **Session Security**: JWT refresh tokens stored in `HttpOnly, Secure, SameSite=Lax` cookies.
+- **Container Hardening**: Multi-stage Alpine images executing as non-root service users (`USER nextjs`, `USER expressjs`).
 
 ---
 
 ## Author
 
-Shrinath Bhosale
+**Shrinath Bhosale** — Release Engineer & DevOps Specialist

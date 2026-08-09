@@ -1,26 +1,30 @@
 'use client';
 
-import { useCallback, useSyncExternalStore } from 'react';
+import { useState, useEffect } from 'react';
 
 /**
  * Custom hook listening to CSS media query matches.
- * Uses useSyncExternalStore for hydration-safe SSR execution.
+ * Hydration-safe execution that defaults to false on SSR and updates post-mount.
  *
  * @param query - Media query string (e.g. '(min-width: 768px)')
  * @returns boolean indicating if the query currently matches
  */
 export function useMediaQuery(query: string): boolean {
-  const subscribe = useCallback(
-    (callback: () => void) => {
-      const media = window.matchMedia(query);
-      media.addEventListener('change', callback);
-      return () => media.removeEventListener('change', callback);
-    },
-    [query]
-  );
+  const [matches, setMatches] = useState(false);
 
-  const getSnapshot = () => window.matchMedia(query).matches;
-  const getServerSnapshot = () => false;
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
 
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+    const media = window.matchMedia(query);
+    queueMicrotask(() => {
+      setMatches(media.matches);
+    });
+
+    const listener = (e: MediaQueryListEvent) => setMatches(e.matches);
+    media.addEventListener('change', listener);
+
+    return () => media.removeEventListener('change', listener);
+  }, [query]);
+
+  return matches;
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   MessageSquare,
   ThumbsUp,
@@ -90,23 +90,28 @@ export function CommentSection({ targetId, targetTitle }: CommentSectionProps) {
 
   const storageKey = `comments_${targetId}`;
 
-  // Lazy state initializer for comments
-  const [comments, setComments] = useState<CommentItem[]>(() => {
+  // Deterministic state initializer for SSR
+  const [comments, setComments] = useState<CommentItem[]>(
+    () => DEFAULT_COMMENTS[targetId] || DEFAULT_COMMENTS['default']
+  );
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem(storageKey);
       if (stored) {
         try {
           const parsed = JSON.parse(stored);
           if (Array.isArray(parsed)) {
-            return parsed;
+            queueMicrotask(() => {
+              setComments(parsed);
+            });
           }
         } catch {
           // Fallback
         }
       }
     }
-    return DEFAULT_COMMENTS[targetId] || DEFAULT_COMMENTS['default'];
-  });
+  }, [storageKey]);
 
   const [newCommentText, setNewCommentText] = useState('');
   

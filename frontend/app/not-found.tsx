@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -20,11 +19,9 @@ export default function NotFound() {
         </div>
 
         <div className="flex items-center gap-3 w-full">
-          <Link href="/" className="w-full">
-            <Button variant="primary" size="sm" leftIcon={<Home className="h-4 w-4" />} className="w-full text-xs">
-              Return to Portfolio
-            </Button>
-          </Link>
+          <Button href="/" variant="primary" size="sm" leftIcon={<Home className="h-4 w-4" />} className="w-full text-xs">
+            Return to Portfolio
+          </Button>
         </div>
       </Card>
     </div>

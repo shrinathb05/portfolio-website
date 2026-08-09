@@ -1,6 +1,7 @@
 'use client';
 
 import React, { forwardRef } from 'react';
+import Link from 'next/link';
 import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Spinner } from './spinner';
@@ -13,9 +14,15 @@ export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'>
   rightIcon?: React.ReactNode;
   children?: React.ReactNode;
   isMagnetic?: boolean;
+  href?: string;
+  target?: string;
+  rel?: string;
+  download?: string | boolean;
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+const MotionLink = motion.create(Link);
+
+export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
   (
     {
       className,
@@ -29,6 +36,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       isMagnetic = false,
       whileHover,
       whileTap,
+      href,
+      target,
+      rel,
+      download,
       ...props
     },
     ref
@@ -57,22 +68,17 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       icon: 'h-10 w-10 p-0 text-sm justify-center',
     };
 
-    return (
-      <motion.button
-        ref={ref}
-        disabled={disabled || isLoading}
-        whileHover={
-          whileHover ??
-          (!disabled && !isLoading
-            ? { y: isMagnetic ? -2 : -1, scale: 1.02 }
-            : undefined)
-        }
-        whileTap={
-          whileTap ?? (!disabled && !isLoading ? { scale: 0.97 } : undefined)
-        }
-        className={cn(baseStyles, variants[variant], sizes[size], className)}
-        {...props}
-      >
+    const hoverProps =
+      whileHover ??
+      (!disabled && !isLoading
+        ? { y: isMagnetic ? -2 : -1, scale: 1.02 }
+        : undefined);
+
+    const tapProps =
+      whileTap ?? (!disabled && !isLoading ? { scale: 0.97 } : undefined);
+
+    const content = (
+      <>
         {isLoading ? (
           <Spinner
             size={size === 'sm' ? 'sm' : 'md'}
@@ -83,6 +89,59 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         {children && <span>{children}</span>}
         {!isLoading && rightIcon}
+      </>
+    );
+
+    const combinedClassName = cn(baseStyles, variants[variant], sizes[size], className);
+
+    if (href) {
+      const isInternal = (href.startsWith('/') || href.startsWith('#')) && !download;
+      if (isInternal) {
+        const linkProps = props as unknown as HTMLMotionProps<'a'>;
+        return (
+          <MotionLink
+            ref={ref as React.Ref<HTMLAnchorElement>}
+            href={href}
+            target={target}
+            rel={rel}
+            whileHover={hoverProps}
+            whileTap={tapProps}
+            className={combinedClassName}
+            {...linkProps}
+          >
+            {content}
+          </MotionLink>
+        );
+      }
+
+      const anchorProps = props as unknown as HTMLMotionProps<'a'>;
+      return (
+        <motion.a
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          href={href}
+          target={target}
+          rel={rel}
+          download={download}
+          whileHover={hoverProps}
+          whileTap={tapProps}
+          className={combinedClassName}
+          {...anchorProps}
+        >
+          {content}
+        </motion.a>
+      );
+    }
+
+    return (
+      <motion.button
+        ref={ref as React.Ref<HTMLButtonElement>}
+        disabled={disabled || isLoading}
+        whileHover={hoverProps}
+        whileTap={tapProps}
+        className={combinedClassName}
+        {...props}
+      >
+        {content}
       </motion.button>
     );
   }

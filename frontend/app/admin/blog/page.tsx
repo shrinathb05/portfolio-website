@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, X, Save, FileText, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
@@ -28,22 +28,27 @@ interface BlogPostItem {
 
 export default function AdminBlogPage() {
   const { toast } = useToast();
-  const [posts, setPosts] = useState<BlogPostItem[]>(() => {
+  const [posts, setPosts] = useState<BlogPostItem[]>(
+    () => rawBlog as BlogPostItem[]
+  );
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('admin_blog_data');
       if (stored) {
         try {
           const parsed = JSON.parse(stored);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed;
+            queueMicrotask(() => {
+              setPosts(parsed);
+            });
           }
         } catch {
           // Fallback
         }
       }
     }
-    return rawBlog as BlogPostItem[];
-  });
+  }, []);
 
   const persistBlog = async (updated: BlogPostItem[]) => {
     setPosts(updated);

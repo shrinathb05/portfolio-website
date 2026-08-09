@@ -117,39 +117,37 @@ export default function HomePage() {
 
             {/* Hero CTA Buttons */}
             <FadeUp delay={0.4} className="mt-4 flex flex-wrap items-center gap-4">
-              <a href="/DevOpsEngineer.pdf" download="Shrinath_Bhosale_Release_Engineer.pdf">
-                <MagneticButton>
-                  <Button
-                    size="lg"
-                    leftIcon={<Download className="h-4 w-4" />}
-                    className="shadow-xl shadow-[var(--primary)]/30"
-                  >
-                    Download Resume
-                  </Button>
-                </MagneticButton>
-              </a>
-
-              <Link href="/projects">
-                <MagneticButton>
-                  <Button
-                    variant="secondary"
-                    size="lg"
-                    rightIcon={<ArrowRight className="h-4 w-4 text-[var(--accent)]" />}
-                  >
-                    View Projects
-                  </Button>
-                </MagneticButton>
-              </Link>
-
-              <a href="mailto:bhosaleshri05@gmail.com">
+              <MagneticButton>
                 <Button
-                  variant="outline"
+                  href="/DevOpsEngineer.pdf"
+                  download="Shrinath_Bhosale_Release_Engineer.pdf"
                   size="lg"
-                  leftIcon={<Mail className="h-4 w-4 text-[var(--primary)]" />}
+                  leftIcon={<Download className="h-4 w-4" />}
+                  className="shadow-xl shadow-[var(--primary)]/30"
                 >
-                  Contact Me
+                  Download Resume
                 </Button>
-              </a>
+              </MagneticButton>
+
+              <MagneticButton>
+                <Button
+                  href="/projects"
+                  variant="secondary"
+                  size="lg"
+                  rightIcon={<ArrowRight className="h-4 w-4 text-[var(--accent)]" />}
+                >
+                  View Projects
+                </Button>
+              </MagneticButton>
+
+              <Button
+                href="mailto:bhosaleshri05@gmail.com"
+                variant="outline"
+                size="lg"
+                leftIcon={<Mail className="h-4 w-4 text-[var(--primary)]" />}
+              >
+                Contact Me
+              </Button>
             </FadeUp>
           </div>
 
@@ -217,11 +215,9 @@ export default function HomePage() {
         </StaggerContainer>
 
         <div className="mt-10 flex justify-start">
-          <Link href="/projects">
-            <Button variant="outline" rightIcon={<ArrowRight className="h-4 w-4 text-[var(--accent)]" />}>
-              Learn More About Architecture Projects
-            </Button>
-          </Link>
+          <Button href="/projects" variant="outline" rightIcon={<ArrowRight className="h-4 w-4 text-[var(--accent)]" />}>
+            Learn More About Architecture Projects
+          </Button>
         </div>
       </Section>
 
@@ -229,29 +225,33 @@ export default function HomePage() {
       <Section id="skills" spacing="md" className="border-b border-[var(--border)]/60 bg-[var(--surface)]">
         <ScrollReveal>
           <div className="flex flex-col gap-3 mb-12">
-            <Badge variant="primary" className="w-fit">Core Competencies</Badge>
-            <Heading level={2} size="h2">
-              Technical Domain Matrix
+            <Badge variant="secondary" className="w-fit">Core Competencies</Badge>
+            <Heading level={2} size="h2" gradient>
+              Technical Domains & Stack
             </Heading>
-            <p className="text-sm md:text-base text-[var(--muted)] max-w-2xl">
-              Comprehensive technical capabilities across Cloud Native Ecosystems, Infrastructure as Code, CI/CD Pipelines, and High-Throughput Databases.
+            <p className="text-sm md:text-base text-[var(--muted)] max-w-2xl leading-relaxed">
+              10 key technical domains spanning enterprise release engineering, CI/CD automation, database operations, and production support.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* Category Cards Grid */}
+        {/* Skill Matrix Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skills.map((category) => (
-            <Card key={category.id} variant="default" isHoverable className="p-6 flex flex-col gap-4 border-[var(--border)] hover:border-[var(--accent)]/40 transition-all duration-300">
-              <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl bg-[var(--primary)]/10 border border-[var(--primary)]/20 shrink-0">
+            <Card key={category.id} variant="default" isHoverable className="p-6 border-[var(--border)] hover:border-[var(--primary)]/40 transition-all duration-300">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 rounded-xl bg-[var(--muted-background)] border border-[var(--border)]">
                   {getSkillIcon(category.id)}
                 </div>
-                <h3 className="font-extrabold text-base text-[var(--text)]">{category.category}</h3>
+                <div>
+                  <h3 className="font-bold text-base text-[var(--text)]">{category.category}</h3>
+                  <span className="text-[10px] text-[var(--accent)] font-semibold uppercase tracking-wider">{category.skills.length} Skills</span>
+                </div>
               </div>
+
               <div className="flex flex-wrap gap-2 pt-2">
                 {category.skills.map((skill, idx) => (
-                  <Badge key={idx} variant="outline" size="sm" className="hover:border-[var(--accent)]/40 hover:text-[var(--accent)] transition-colors">
+                  <Badge key={idx} variant="outline" size="sm" className="hover:border-[var(--primary)]/50 transition-colors">
                     {skill}
                   </Badge>
                 ))}
@@ -265,58 +265,50 @@ export default function HomePage() {
       <Section id="experience" spacing="md" className="border-b border-[var(--border)]/60">
         <ScrollReveal>
           <div className="flex flex-col gap-3 mb-12">
-            <Badge variant="accent" className="w-fit">Career Journey</Badge>
+            <Badge variant="accent" className="w-fit">Career History</Badge>
             <Heading level={2} size="h2" gradient>
-              Engineering Experience Timeline
+              Professional Experience Timeline
             </Heading>
-            <p className="text-sm md:text-base text-[var(--muted)] max-w-2xl">
-              Proven track record of driving DevOps transformations and building cloud platforms at top engineering organizations.
+            <p className="text-sm text-[var(--muted)]">
+              5 years of IT experience — 2 years in Release Engineering DevOps & 3 years in L2 Production Support.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* Vertical Timeline */}
-        <div className="relative pl-6 md:pl-8 border-l-2 border-[var(--primary)]/30 flex flex-col gap-10">
-          {experience.map((item) => (
-            <div key={item.id} className="relative flex flex-col gap-3 group">
-              {/* Timeline Dot */}
-              <div className="absolute -left-[31px] md:-left-[39px] top-1.5 h-4 w-4 rounded-full border-2 border-[var(--primary)] bg-[var(--background)] group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] transition-all duration-300 shadow-md shadow-[var(--primary)]/40" />
-
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                <div>
-                  <h3 className="font-bold text-lg text-[var(--text)] group-hover:text-[var(--primary)] transition-colors">{item.role}</h3>
-                  <span className="text-sm font-semibold text-[var(--accent)]">{item.company}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Badge variant="secondary" size="sm">{item.period}</Badge>
-                  <span className="text-xs text-[var(--muted)]">{item.location}</span>
-                </div>
-              </div>
-
-              <div className="text-sm text-[var(--muted)] leading-relaxed max-w-3xl flex flex-col gap-1.5">
-                {item.highlights.map((highlight, hIdx) => (
-                  <p key={hIdx}>• {highlight}</p>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                {item.technologies.map((tech, i) => (
-                  <Badge key={i} variant="outline" size="sm">
-                    {tech}
+        <StaggerContainer className="space-y-6">
+          {experience.map((exp) => (
+            <StaggerItem key={exp.id}>
+              <Card variant="default" isHoverable className="p-6 md:p-8 border-[var(--border)] hover:border-[var(--primary)]/40 transition-all duration-300">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border)] pb-4 mb-4">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-extrabold text-lg text-[var(--text)]">{exp.role}</h3>
+                      <Badge variant="primary" size="sm">{exp.location}</Badge>
+                    </div>
+                    <p className="text-sm font-semibold text-[var(--primary)] mt-0.5">{exp.company}</p>
+                  </div>
+                  <Badge variant="outline" className="w-fit border-[var(--accent)]/30 text-[var(--accent)] font-mono">
+                    {exp.period}
                   </Badge>
-                ))}
-              </div>
-            </div>
+                </div>
+
+                <ul className="space-y-2 text-xs md:text-sm text-[var(--muted)] leading-relaxed list-disc list-inside">
+                  {exp.highlights.map((pt, idx) => (
+                    <li key={idx} className="marker:text-[var(--primary)]">{pt}</li>
+                  ))}
+                </ul>
+              </Card>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </Section>
 
       {/* SECTION 5: FEATURED PROJECTS PREVIEW */}
-      <Section id="projects-preview" spacing="md" className="border-b border-[var(--border)]/60 bg-[var(--surface)]">
+      <Section id="projects" spacing="md" className="border-b border-[var(--border)]/60 bg-[var(--surface)]">
         <ScrollReveal>
-          <div className="flex items-end justify-between flex-wrap gap-4 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
-              <Badge variant="success" className="w-fit mb-2">Selected Works</Badge>
+              <Badge variant="accent" className="w-fit mb-3">Case Studies</Badge>
               <Heading level={2} size="h2">
                 Featured Engineering Projects
               </Heading>
@@ -324,39 +316,28 @@ export default function HomePage() {
                 Production-tested cloud infrastructure, design systems, and automated pipelines.
               </p>
             </div>
-            <Link href="/projects">
-              <Button variant="outline" rightIcon={<ArrowRight className="h-4 w-4 text-[var(--accent)]" />}>
-                Explore All Projects ({featuredProjects.length}+)
-              </Button>
-            </Link>
+            <Button href="/projects" variant="outline" rightIcon={<ArrowRight className="h-4 w-4 text-[var(--accent)]" />}>
+              Explore All Projects ({featuredProjects.length}+)
+            </Button>
           </div>
         </ScrollReveal>
 
         {/* Featured Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {featuredProjects.map((project) => (
-            <Card key={project.id} variant="default" isHoverable className="p-6 flex flex-col justify-between border-[var(--border)] hover:border-[var(--primary)]/50 transition-all duration-300">
+            <Card key={project.id} variant="default" isHoverable className="p-6 md:p-8 flex flex-col justify-between border-[var(--border)] hover:border-[var(--primary)]/40 transition-all duration-300">
               <div>
-                {/* Image Illustration Placeholder */}
-                <div className="h-48 w-full rounded-2xl bg-gradient-to-br from-[var(--surface)] via-[var(--background)] to-[var(--surface)] border border-[var(--border)] flex items-center justify-center relative overflow-hidden mb-5 group">
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[var(--primary)]/10 to-[var(--accent)]/10 opacity-50 group-hover:opacity-100 transition-opacity" />
-                  <div className="flex flex-col items-center gap-2 text-[var(--muted)] z-10">
-                    <Code2 className="h-10 w-10 text-[var(--accent)] group-hover:scale-110 transition-transform" />
-                    <span className="text-xs font-mono font-bold text-[var(--text)]">{project.category}</span>
-                  </div>
-                  {project.isFeatured && (
-                    <Badge variant="primary" size="sm" className="absolute top-3 right-3 shadow-md shadow-[var(--primary)]/30">
-                      Featured
-                    </Badge>
-                  )}
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <Badge variant="primary" size="sm">{project.category}</Badge>
                 </div>
-
-                <h3 className="font-extrabold text-lg text-[var(--text)] tracking-tight hover:text-[var(--primary)] transition-colors">{project.title}</h3>
-                <p className="text-sm text-[var(--muted)] mt-2 line-clamp-3 leading-relaxed">
+                <h3 className="font-extrabold text-xl text-[var(--text)] mb-2 group-hover:text-[var(--primary)] transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-xs md:text-sm text-[var(--muted)] leading-relaxed mb-6">
                   {project.summary}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5 mt-4">
+                <div className="flex flex-wrap gap-2">
                   {project.technologies.slice(0, 4).map((tech, idx) => (
                     <Badge key={idx} variant="outline" size="sm">
                       {tech}
@@ -366,16 +347,12 @@ export default function HomePage() {
               </div>
 
               <div className="mt-6 pt-4 border-t border-[var(--border)] flex items-center justify-between">
-                <Link href="/projects">
-                  <Button variant="ghost" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5 text-[var(--accent)]" />}>
-                    View Details
-                  </Button>
-                </Link>
-                <a href={project.githubUrl} target="_blank" rel="noreferrer">
-                  <Button variant="outline" size="icon" aria-label="GitHub Source">
-                    <Code2 className="h-4 w-4" />
-                  </Button>
-                </a>
+                <Button href="/projects" variant="ghost" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5 text-[var(--accent)]" />}>
+                  View Details
+                </Button>
+                <Button href={project.githubUrl} target="_blank" rel="noreferrer" variant="outline" size="icon" aria-label="GitHub Source">
+                  <Code2 className="h-4 w-4" />
+                </Button>
               </div>
             </Card>
           ))}

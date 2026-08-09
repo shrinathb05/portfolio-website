@@ -3,7 +3,7 @@ import { getProblemsData } from '@/services/problems';
 import { getBlogData } from '@/services/blog';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://shrinathbhosale.dev';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://shribhosale025.online';
   const currentDate = new Date().toISOString().split('T')[0];
 
   const staticRoutes = [

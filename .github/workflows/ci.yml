@@ -122,8 +122,8 @@ jobs:
       - name: Next.js Production Build
         env:
           NEXT_PUBLIC_APP_NAME: "Shrinath Bhosale Portfolio"
-          NEXT_PUBLIC_APP_URL: "https://shrinathbhosale.dev"
-          NEXT_PUBLIC_API_URL: "https://shrinathbhosale.dev/api/v1"
+          NEXT_PUBLIC_APP_URL: "https://shribhosale025.online"
+          NEXT_PUBLIC_API_URL: "https://api.shribhosale025.online"
         run: |
           cd frontend
           npm run build

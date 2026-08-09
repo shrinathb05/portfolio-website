@@ -42,9 +42,9 @@ This document specifies the production deployment architecture, container orches
 | `DATABASE_URL` | Backend | `postgresql://user:pass@postgres:5432/portfolio_db?schema=public` | **YES** |
 | `JWT_SECRET` | Backend | High-entropy random 256-bit string | **YES** |
 | `JWT_REFRESH_SECRET` | Backend | High-entropy random 256-bit string | **YES** |
-| `CORS_ORIGIN` | Backend | `https://shrinathbhosale.dev,http://localhost` | No |
-| `NEXT_PUBLIC_API_URL` | Frontend | `https://shrinathbhosale.dev/api/v1` | No |
-| `NEXT_PUBLIC_APP_URL` | Frontend | `https://shrinathbhosale.dev` | No |
+| `CORS_ORIGIN` | Backend | `https://shribhosale025.online,http://localhost` | No |
+| `NEXT_PUBLIC_API_URL` | Frontend | `https://api.shribhosale025.online` | No |
+| `NEXT_PUBLIC_APP_URL` | Frontend | `https://shribhosale025.online` | No |
 
 ---
 

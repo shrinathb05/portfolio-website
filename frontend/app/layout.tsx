@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
   display: 'swap',
 });
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://shrinathbhosale.dev';
+const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://shribhosale025.online';
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
@@ -148,7 +148,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200"
+      >
         <ThemeProvider>
           <ToastProvider>
             <AuthProvider>{children}</AuthProvider>

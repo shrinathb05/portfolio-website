@@ -5,12 +5,15 @@ import { motion } from 'framer-motion';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/hooks/use-theme';
 
-const emptySubscribe = () => () => {};
+const subscribe = (callback: () => void) => {
+  const timer = setTimeout(callback, 0);
+  return () => clearTimeout(timer);
+};
 
 export function ThemeToggle() {
   const { isDark, toggleTheme } = useTheme();
   const isMounted = useSyncExternalStore(
-    emptySubscribe,
+    subscribe,
     () => true,
     () => false
   );

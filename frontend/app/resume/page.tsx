@@ -56,23 +56,24 @@ export default function ResumePage() {
 
               {/* Action Triggers */}
               <div className="flex flex-wrap items-center gap-3">
-                <a href="/DevOpsEngineer.pdf" download="Shrinath_Bhosale_Release_Engineer.pdf">
-                  <MagneticButton>
-                    <Button size="md" leftIcon={<Download className="h-4 w-4" />}>
-                      Download PDF
-                    </Button>
-                  </MagneticButton>
-                </a>
+                <MagneticButton>
+                  <Button
+                    href="/DevOpsEngineer.pdf"
+                    download="Shrinath_Bhosale_Release_Engineer.pdf"
+                    size="md"
+                    leftIcon={<Download className="h-4 w-4" />}
+                  >
+                    Download PDF
+                  </Button>
+                </MagneticButton>
 
                 <Button variant="outline" size="md" onClick={handlePrint} leftIcon={<Printer className="h-4 w-4" />}>
                   Print Resume
                 </Button>
 
-                <Link href="/contact">
-                  <Button variant="secondary" size="md" leftIcon={<Mail className="h-4 w-4" />}>
-                    Contact Me
-                  </Button>
-                </Link>
+                <Button href="/contact" variant="secondary" size="md" leftIcon={<Mail className="h-4 w-4" />}>
+                  Contact Me
+                </Button>
               </div>
             </div>
           </FadeUp>
@@ -226,21 +227,22 @@ export default function ResumePage() {
 
             {/* Print Footer Action Bar - Hidden during print */}
             <div className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4 print:hidden">
-              <a href="/DevOpsEngineer.pdf" download="Shrinath_Bhosale_Release_Engineer.pdf">
-                <Button size="md" leftIcon={<Download className="h-4 w-4" />}>
-                  Download Official PDF
-                </Button>
-              </a>
+              <Button
+                href="/DevOpsEngineer.pdf"
+                download="Shrinath_Bhosale_Release_Engineer.pdf"
+                size="md"
+                leftIcon={<Download className="h-4 w-4" />}
+              >
+                Download Official PDF
+              </Button>
 
               <div className="flex items-center gap-3">
                 <Button variant="outline" size="md" onClick={handlePrint} leftIcon={<Printer className="h-4 w-4" />}>
                   Print Layout
                 </Button>
-                <Link href="/">
-                  <Button variant="ghost" size="md">
-                    Back to Portfolio Home
-                  </Button>
-                </Link>
+                <Button href="/" variant="ghost" size="md">
+                  Back to Portfolio Home
+                </Button>
               </div>
             </div>
           </Card>

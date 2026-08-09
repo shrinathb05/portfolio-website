@@ -55,7 +55,7 @@ Disallow: /admin/
 Disallow: /login
 Disallow: /api/
 
-Sitemap: https://shrinathbhosale.dev/sitemap.xml
+Sitemap: https://shribhosale025.online/sitemap.xml
 ```
 
 ---

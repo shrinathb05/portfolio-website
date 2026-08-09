@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import Link from 'next/link';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -42,11 +41,9 @@ export default function Error({
           >
             Try Again
           </Button>
-          <Link href="/" className="flex-1">
-            <Button variant="primary" size="sm" leftIcon={<Home className="h-4 w-4" />} className="w-full text-xs">
-              Go Home
-            </Button>
-          </Link>
+          <Button href="/" variant="primary" size="sm" leftIcon={<Home className="h-4 w-4" />} className="flex-1 text-xs">
+            Go Home
+          </Button>
         </div>
       </Card>
     </div>

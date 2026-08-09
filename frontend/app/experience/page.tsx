@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import {
   Briefcase,
   Calendar,
@@ -242,23 +241,23 @@ export default function ExperiencePage() {
                 Check technical domain skills, software release projects, or request a complete resume copy.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
-                <Link href="/skills">
-                  <Button size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    View Technical Skills
+                <Button href="/skills" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                  View Technical Skills
+                </Button>
+                <Button href="/projects" variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                  View Projects
+                </Button>
+                <MagneticButton>
+                  <Button
+                    href="/DevOpsEngineer.pdf"
+                    download="Shrinath_Bhosale_Release_Engineer.pdf"
+                    variant="outline"
+                    size="lg"
+                    leftIcon={<Download className="h-4 w-4" />}
+                  >
+                    Download Resume
                   </Button>
-                </Link>
-                <Link href="/projects">
-                  <Button variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    View Projects
-                  </Button>
-                </Link>
-                <a href="/DevOpsEngineer.pdf" download="Shrinath_Bhosale_Release_Engineer.pdf">
-                  <MagneticButton>
-                    <Button variant="outline" size="lg" leftIcon={<Download className="h-4 w-4" />}>
-                      Download Resume
-                    </Button>
-                  </MagneticButton>
-                </a>
+                </MagneticButton>
               </div>
             </Card>
           </Container>

@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import {
   Award,
   ExternalLink,
@@ -117,16 +116,12 @@ export default function CertificationsPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-                  <Link href="/skills">
-                    <Button variant="primary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                      Explore Technical Skills Matrix
-                    </Button>
-                  </Link>
-                  <Link href="/experience">
-                    <Button variant="outline" size="md">
-                      View Experience Timeline
-                    </Button>
-                  </Link>
+                  <Button href="/skills" variant="primary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                    Explore Technical Skills Matrix
+                  </Button>
+                  <Button href="/experience" variant="outline" size="md">
+                    View Experience Timeline
+                  </Button>
                 </div>
               </Card>
             ) : (

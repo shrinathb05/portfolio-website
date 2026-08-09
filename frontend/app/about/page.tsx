@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import {
   User,
   GitBranch,
@@ -125,23 +124,22 @@ export default function AboutPage() {
               </FadeUp>
 
               <FadeUp delay={0.4} className="flex flex-wrap items-center gap-3 pt-2">
-                <a href="/DevOpsEngineer.pdf" download="Shrinath_Bhosale_Release_Engineer.pdf">
-                  <MagneticButton>
-                    <Button size="md" leftIcon={<Download className="h-4 w-4" />}>
-                      Download Resume
-                    </Button>
-                  </MagneticButton>
-                </a>
-                <Link href="/experience">
-                  <Button variant="secondary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    View Career Timeline
+                <MagneticButton>
+                  <Button
+                    href="/DevOpsEngineer.pdf"
+                    download="Shrinath_Bhosale_Release_Engineer.pdf"
+                    size="md"
+                    leftIcon={<Download className="h-4 w-4" />}
+                  >
+                    Download Resume
                   </Button>
-                </Link>
-                <a href="mailto:bhosaleshri05@gmail.com">
-                  <Button variant="outline" size="md" leftIcon={<Mail className="h-4 w-4" />}>
-                    Contact Email
-                  </Button>
-                </a>
+                </MagneticButton>
+                <Button href="/experience" variant="secondary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                  View Career Timeline
+                </Button>
+                <Button href="mailto:bhosaleshri05@gmail.com" variant="outline" size="md" leftIcon={<Mail className="h-4 w-4" />}>
+                  Contact Email
+                </Button>
               </FadeUp>
             </div>
 
@@ -344,21 +342,15 @@ export default function AboutPage() {
               Inspect career timelines, complete technical skill categories, or review enterprise release projects.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
-              <Link href="/experience">
-                <Button size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                  View Experience
-                </Button>
-              </Link>
-              <Link href="/skills">
-                <Button variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                  View Skills
-                </Button>
-              </Link>
-              <Link href="/projects">
-                <Button variant="outline" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                  View Projects
-                </Button>
-              </Link>
+              <Button href="/experience" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                View Experience
+              </Button>
+              <Button href="/skills" variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                View Skills
+              </Button>
+              <Button href="/projects" variant="outline" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                View Projects
+              </Button>
             </div>
           </Card>
         </Container>

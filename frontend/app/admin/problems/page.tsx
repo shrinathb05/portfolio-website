@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, X, Save, FileText, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
@@ -11,9 +11,10 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { getApiUrl } from '@/lib/api';
+
 import rawProblems from '@content/profile/problems.json';
 
-interface ProblemItem {
+export interface ProblemItem {
   id: string;
   slug: string;
   title: string;
@@ -28,28 +29,32 @@ interface ProblemItem {
   implementation: string[];
   result: string;
   lessonsLearned: string[];
-  impactMetric?: string;
   createdAt: string;
 }
 
 export default function AdminProblemsPage() {
   const { toast } = useToast();
-  const [problems, setProblems] = useState<ProblemItem[]>(() => {
+  const [problems, setProblems] = useState<ProblemItem[]>(
+    () => rawProblems as unknown as ProblemItem[]
+  );
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('admin_problems_data');
       if (stored) {
         try {
           const parsed = JSON.parse(stored);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed;
+            queueMicrotask(() => {
+              setProblems(parsed);
+            });
           }
         } catch {
           // Fallback
         }
       }
     }
-    return rawProblems as unknown as ProblemItem[];
-  });
+  }, []);
 
   // Helper to persist changes to both localStorage and backend disk
   const persistProblems = async (updated: ProblemItem[]) => {

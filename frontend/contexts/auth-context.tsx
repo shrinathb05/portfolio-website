@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useSyncExternalStore } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 
@@ -24,8 +24,6 @@ interface AuthContextType {
   logout: () => Promise<void>;
 }
 
-const emptySubscribe = () => () => {};
-
 const AuthContext = createContext<AuthContextType>({
   user: null,
   token: null,
@@ -37,29 +35,37 @@ const AuthContext = createContext<AuthContextType>({
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const isClient = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
-
   const [localToken, setLocalToken] = useState<string | null>(null);
   const [localUser, setLocalUser] = useState<UserProfile | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
 
-  // Resolve token and user safely after hydration
-  const token = localToken || (isClient && typeof window !== 'undefined' ? localStorage.getItem('access_token') : null);
-  const user = localUser || (isClient && typeof window !== 'undefined' && localStorage.getItem('user_profile')
-    ? (() => {
-        try {
-          return JSON.parse(localStorage.getItem('user_profile')!);
-        } catch {
-          return null;
-        }
-      })()
-    : null);
+  // Populate auth credentials safely after initial client hydration pass
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const storedToken = localStorage.getItem('access_token');
+      const storedProfile = localStorage.getItem('user_profile');
+
+      if (storedToken || storedProfile) {
+        queueMicrotask(() => {
+          if (storedToken) {
+            setLocalToken(storedToken);
+          }
+          if (storedProfile) {
+            try {
+              setLocalUser(JSON.parse(storedProfile));
+            } catch {
+              // Ignore parse errors
+            }
+          }
+        });
+      }
+    }
+  }, []);
+
+  const token = localToken;
+  const user = localUser;
 
   const login = async (email: string, password: string): Promise<boolean> => {
     setIsLoading(true);

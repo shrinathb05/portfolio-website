@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Plus,
   Edit2,
@@ -34,22 +34,27 @@ interface ProjectItem {
 
 export default function AdminProjectsPage() {
   const { toast } = useToast();
-  const [projects, setProjects] = useState<ProjectItem[]>(() => {
+  const [projects, setProjects] = useState<ProjectItem[]>(
+    () => rawProjects as ProjectItem[]
+  );
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('admin_projects_data');
       if (stored) {
         try {
           const parsed = JSON.parse(stored);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed;
+            queueMicrotask(() => {
+              setProjects(parsed);
+            });
           }
         } catch {
           // Fallback
         }
       }
     }
-    return rawProjects as ProjectItem[];
-  });
+  }, []);
 
   const persistProjects = async (updated: ProjectItem[]) => {
     setProjects(updated);

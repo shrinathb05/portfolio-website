@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import {
   Code2,
   Search,
@@ -295,23 +294,23 @@ export default function SkillsPage() {
                 Review production projects built with these technologies or inspect the career timeline.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
-                <Link href="/projects">
-                  <Button size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    View Projects Showcase
+                <Button href="/projects" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                  View Projects Showcase
+                </Button>
+                <Button href="/experience" variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                  View Career Timeline
+                </Button>
+                <MagneticButton>
+                  <Button
+                    href="/DevOpsEngineer.pdf"
+                    download="Shrinath_Bhosale_Release_Engineer.pdf"
+                    variant="outline"
+                    size="lg"
+                    leftIcon={<Download className="h-4 w-4" />}
+                  >
+                    Download Resume
                   </Button>
-                </Link>
-                <Link href="/experience">
-                  <Button variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    View Career Timeline
-                  </Button>
-                </Link>
-                <a href="/DevOpsEngineer.pdf" download="Shrinath_Bhosale_Release_Engineer.pdf">
-                  <MagneticButton>
-                    <Button variant="outline" size="lg" leftIcon={<Download className="h-4 w-4" />}>
-                      Download Resume
-                    </Button>
-                  </MagneticButton>
-                </a>
+                </MagneticButton>
               </div>
             </Card>
           </Container>

@@ -22,9 +22,9 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   FadeUp,
-  StaggerContainer,
-  StaggerItem,
   ScrollReveal,
+  StaggerScrollContainer,
+  StaggerScrollItem,
   MagneticButton,
 } from '@/components/animations/motion';
 import {
@@ -33,6 +33,8 @@ import {
   ExperienceItem,
   EducationItem,
 } from '@/services/experience';
+
+import { ParticleBackground } from '@/components/ui/particle-background';
 
 export default function ExperiencePage() {
   const [experience, setExperience] = useState<ExperienceItem[]>([]);
@@ -58,47 +60,48 @@ export default function ExperiencePage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200 relative overflow-x-hidden">
+      <ParticleBackground density="standard" />
       {/* Header */}
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient">
         <Container size="xl">
           <FadeUp>
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
               <Badge variant="primary" icon={<Briefcase className="h-3.5 w-3.5" />}>
-                Career History
+                CAREER HISTORY
               </Badge>
-              <Badge variant="success">5 Years Total Experience</Badge>
+              <Badge variant="success">5 YEARS TOTAL EXPERIENCE</Badge>
             </div>
             <Heading level={1} size="display" gradient>
-              Professional Experience
+              Professional Experience Timeline
             </Heading>
             <p className="mt-3 text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
               Detailed career breakdown spanning Enterprise Release Engineering, DevOps CI/CD Automation, and L2 Production Operations across BFSI clients.
             </p>
 
             {/* Statistics Bar */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm">
+            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-xl text-[var(--primary)]">5 Yrs</span>
-                <span className="text-[var(--muted)] font-medium">IT Experience</span>
+                <span className="text-[var(--muted)]">IT Experience</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-emerald-500">2 Yrs</span>
-                <span className="text-[var(--muted)] font-medium">Release Engineering & DevOps</span>
+                <span className="font-extrabold text-xl text-[var(--success)]">2 Yrs</span>
+                <span className="text-[var(--muted)]">Release Engineering & DevOps</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--accent)]">3 Yrs</span>
-                <span className="text-[var(--muted)] font-medium">Production Support</span>
+                <span className="font-extrabold text-xl text-[var(--secondary)]">3 Yrs</span>
+                <span className="text-[var(--muted)]">Production Support</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-xl text-amber-500">0 Failure</span>
-                <span className="text-[var(--muted)] font-medium">Critical Release Failures</span>
+                <span className="text-[var(--muted)]">Critical Release Failures</span>
               </div>
             </div>
           </FadeUp>
@@ -129,7 +132,7 @@ export default function ExperiencePage() {
                       {/* Timeline Dot */}
                       <div className="absolute -left-[31px] md:-left-[39px] top-1.5 h-4 w-4 rounded-full border-2 border-[var(--primary)] bg-[var(--background)] transition-transform group-hover:scale-125 group-hover:bg-[var(--primary)]" />
 
-                      <Card variant="default" isHoverable className="p-6 md:p-8 flex flex-col gap-6">
+                      <Card variant="default" isHoverable className="p-6 md:p-8 flex flex-col gap-6 transition-all duration-200">
                         {/* Header Row */}
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
                           <div>
@@ -138,17 +141,17 @@ export default function ExperiencePage() {
                                 {item.role}
                               </h2>
                               {item.current && (
-                                <Badge variant="success" size="sm">Current Role</Badge>
+                                <Badge variant="success" size="sm" className="font-mono text-xs">Current Role</Badge>
                               )}
                             </div>
-                            <h3 className="text-base font-semibold text-[var(--primary)] mt-1">
+                            <h3 className="text-base font-semibold text-[var(--primary)] mt-1 font-mono">
                               {item.company}
                             </h3>
                           </div>
 
-                          <div className="flex flex-col sm:items-end gap-1 shrink-0 text-xs">
-                            <div className="flex items-center gap-1 text-[var(--muted)] font-medium">
-                              <Calendar className="h-3.5 w-3.5 text-[var(--primary)]" />
+                          <div className="flex flex-col sm:items-end gap-1 shrink-0 text-xs font-mono">
+                            <div className="flex items-center gap-1 text-[var(--primary)] font-medium">
+                              <Calendar className="h-3.5 w-3.5" />
                               <span>{item.period}</span>
                             </div>
                             <div className="flex items-center gap-1 text-[var(--muted)]">
@@ -160,13 +163,13 @@ export default function ExperiencePage() {
 
                         {/* Bullet Highlights */}
                         <div className="space-y-3">
-                          <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--muted)]">
                             Key Responsibilities & Achievements:
                           </h4>
                           <ul className="space-y-2.5 text-sm text-[var(--muted)] leading-relaxed">
                             {item.highlights.map((highlight, hIdx) => (
                               <li key={hIdx} className="flex items-start gap-2.5">
-                                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                                <CheckCircle2 className="h-4 w-4 text-[var(--success)] shrink-0 mt-0.5" />
                                 <span className="text-[var(--text)]">{highlight}</span>
                               </li>
                             ))}
@@ -175,11 +178,11 @@ export default function ExperiencePage() {
 
                         {/* Technology Badges */}
                         <div className="pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
-                          <span className="text-xs text-[var(--muted)] font-semibold mr-1">
+                          <span className="text-xs text-[var(--muted)] font-mono font-semibold mr-1">
                             Technologies & Standards:
                           </span>
                           {item.technologies.map((tech, tIdx) => (
-                            <Badge key={tIdx} variant="outline" size="sm">
+                            <Badge key={tIdx} variant="outline" size="sm" className="font-mono text-xs border-[var(--border)]">
                               {tech}
                             </Badge>
                           ))}
@@ -194,43 +197,43 @@ export default function ExperiencePage() {
         </Section>
 
         {/* Education & Academic Background */}
-        <Section spacing="md" className="border-t border-[var(--border)] bg-[var(--surface)]">
+        <Section spacing="md" className="border-t border-[var(--border)] bg-[var(--surface-elevated)]">
           <Container size="xl">
             <ScrollReveal>
               <div className="flex flex-col gap-3 mb-10 max-w-4xl">
-                <Badge variant="secondary" className="w-fit">Academic Foundation</Badge>
+                <Badge variant="secondary" className="w-fit font-mono">ACADEMIC FOUNDATION</Badge>
                 <Heading level={2} size="h2">
                   Education & Qualifications
                 </Heading>
               </div>
             </ScrollReveal>
 
-            <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl">
+            <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl">
               {education.map((edu) => (
-                <StaggerItem key={edu.id}>
-                  <Card variant="default" className="p-6 flex flex-col justify-between h-full">
+                <StaggerScrollItem key={edu.id}>
+                  <Card variant="default" className="p-6 flex flex-col justify-between h-full border-[var(--border)]">
                     <div className="space-y-3">
-                      <div className="p-3 rounded-xl bg-[var(--primary)]/10 text-[var(--primary)] w-fit">
+                      <div className="p-3 rounded-xl bg-[var(--surface-elevated)] text-[var(--primary)] w-fit border border-[var(--border)]">
                         <BookOpen className="h-5 w-5" />
                       </div>
                       <h3 className="font-bold text-base text-[var(--text)]">{edu.degree}</h3>
                       <p className="text-xs text-[var(--muted)]">{edu.institution}</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
+                    <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono">
                       <span className="text-[var(--muted)]">{edu.location}</span>
                       <Badge variant="success">{edu.score}</Badge>
                     </div>
                   </Card>
-                </StaggerItem>
+                </StaggerScrollItem>
               ))}
-            </StaggerContainer>
+            </StaggerScrollContainer>
           </Container>
         </Section>
 
         {/* Career Navigation CTA */}
-        <Section spacing="lg">
+        <Section spacing="lg" className="bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
           <Container size="lg">
-            <Card variant="glass" className="p-8 md:p-12 text-center flex flex-col items-center gap-6 border-[var(--primary)]/30">
+            <Card variant="glass" className="p-8 md:p-12 text-center flex flex-col items-center gap-6 border-[var(--border)]">
               <div className="h-12 w-12 rounded-2xl bg-[var(--primary)] text-white flex items-center justify-center font-bold shadow-xl">
                 <Sparkles className="h-6 w-6" />
               </div>
@@ -240,11 +243,11 @@ export default function ExperiencePage() {
               <p className="text-base text-[var(--muted)] max-w-xl leading-relaxed">
                 Check technical domain skills, software release projects, or request a complete resume copy.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
-                <Button href="/skills" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+              <div className="flex flex-wrap items-center justify-center gap-4 mt-2 font-mono text-xs">
+                <Button href="/skills" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />} className="font-bold">
                   View Technical Skills
                 </Button>
-                <Button href="/projects" variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                <Button href="/projects" variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4 text-white" />} className="font-bold">
                   View Projects
                 </Button>
                 <MagneticButton>
@@ -253,7 +256,8 @@ export default function ExperiencePage() {
                     download="Shrinath_Bhosale_Release_Engineer.pdf"
                     variant="outline"
                     size="lg"
-                    leftIcon={<Download className="h-4 w-4" />}
+                    leftIcon={<Download className="h-4 w-4 text-[var(--primary)]" />}
+                    className="border-[var(--border)] font-bold"
                   >
                     Download Resume
                   </Button>

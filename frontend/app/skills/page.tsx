@@ -29,12 +29,14 @@ import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   FadeUp,
-  StaggerContainer,
-  StaggerItem,
   ScrollReveal,
+  StaggerScrollContainer,
+  StaggerScrollItem,
   MagneticButton,
 } from '@/components/animations/motion';
 import { getSkills, SkillsData } from '@/services/skills';
+
+import { ParticleBackground } from '@/components/ui/particle-background';
 
 export default function SkillsPage() {
   const [skillsData, setSkillsData] = useState<SkillsData | null>(null);
@@ -58,25 +60,25 @@ export default function SkillsPage() {
 
   const getCategoryIcon = (id: string) => {
     switch (id) {
-      case 'release-devops': return <GitBranch className="h-5 w-5 text-emerald-500" />;
-      case 'cloud-containers': return <Cloud className="h-5 w-5 text-blue-500" />;
-      case 'databases-scripting': return <Database className="h-5 w-5 text-rose-500" />;
+      case 'release-devops': return <GitBranch className="h-5 w-5 text-[var(--success)]" />;
+      case 'cloud-containers': return <Cloud className="h-5 w-5 text-[var(--primary)]" />;
+      case 'databases-scripting': return <Database className="h-5 w-5 text-[var(--secondary)]" />;
       case 'security-tools': return <ShieldCheck className="h-5 w-5 text-amber-500" />;
-      default: return <Terminal className="h-5 w-5 text-indigo-500" />;
+      default: return <Terminal className="h-5 w-5 text-[var(--primary)]" />;
     }
   };
 
   const detailedDomains = [
-    { title: 'CI/CD & Automation', skills: skillsData?.cicdAutomation || [], icon: <GitBranch className="h-4 w-4 text-emerald-500" /> },
-    { title: 'Cloud & Infrastructure', skills: skillsData?.cloudAndInfrastructure || [], icon: <Cloud className="h-4 w-4 text-blue-500" /> },
-    { title: 'Databases', skills: skillsData?.databases || [], icon: <Database className="h-4 w-4 text-rose-500" /> },
+    { title: 'CI/CD & Automation', skills: skillsData?.cicdAutomation || [], icon: <GitBranch className="h-4 w-4 text-[var(--success)]" /> },
+    { title: 'Cloud & Infrastructure', skills: skillsData?.cloudAndInfrastructure || [], icon: <Cloud className="h-4 w-4 text-[var(--primary)]" /> },
+    { title: 'Databases', skills: skillsData?.databases || [], icon: <Database className="h-4 w-4 text-[var(--secondary)]" /> },
     { title: 'Scripting & Automation', skills: skillsData?.scripting || [], icon: <Terminal className="h-4 w-4 text-amber-500" /> },
-    { title: 'Containers & Orchestration', skills: skillsData?.containersAndOrchestration || [], icon: <Cpu className="h-4 w-4 text-cyan-500" /> },
-    { title: 'Version Control', skills: skillsData?.versionControl || [], icon: <Code2 className="h-4 w-4 text-indigo-500" /> },
-    { title: 'Release Management', skills: skillsData?.releaseManagement || [], icon: <Layers className="h-4 w-4 text-violet-500" /> },
-    { title: 'Operating Systems', skills: skillsData?.operatingSystems || [], icon: <Terminal className="h-4 w-4 text-emerald-500" /> },
-    { title: 'Security & Quality', skills: skillsData?.securityAndQuality || [], icon: <ShieldCheck className="h-4 w-4 text-red-500" /> },
-    { title: 'Tools & Platform Access', skills: skillsData?.toolsAndAccess || [], icon: <Layers className="h-4 w-4 text-blue-400" /> },
+    { title: 'Containers & Orchestration', skills: skillsData?.containersAndOrchestration || [], icon: <Cpu className="h-4 w-4 text-[var(--primary)]" /> },
+    { title: 'Version Control', skills: skillsData?.versionControl || [], icon: <Code2 className="h-4 w-4 text-[var(--secondary)]" /> },
+    { title: 'Release Management', skills: skillsData?.releaseManagement || [], icon: <Layers className="h-4 w-4 text-[var(--success)]" /> },
+    { title: 'Operating Systems', skills: skillsData?.operatingSystems || [], icon: <Terminal className="h-4 w-4 text-amber-500" /> },
+    { title: 'Security & Quality', skills: skillsData?.securityAndQuality || [], icon: <ShieldCheck className="h-4 w-4 text-rose-500" /> },
+    { title: 'Tools & Platform Access', skills: skillsData?.toolsAndAccess || [], icon: <Layers className="h-4 w-4 text-[var(--primary)]" /> },
   ];
 
   // Filtering Logic
@@ -97,19 +99,20 @@ export default function SkillsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200 relative overflow-x-hidden">
+      <ParticleBackground density="standard" />
       {/* Header */}
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient">
         <Container size="xl">
           <FadeUp>
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
               <Badge variant="primary" icon={<Code2 className="h-3.5 w-3.5" />}>
-                Technical Competencies
+                TECHNICAL COMPETENCIES
               </Badge>
-              <Badge variant="secondary">Verified Resume Stack</Badge>
+              <Badge variant="secondary">VERIFIED STACK</Badge>
             </div>
             <Heading level={1} size="display" gradient>
               Technical Skills & Tooling
@@ -119,20 +122,20 @@ export default function SkillsPage() {
             </p>
 
             {/* Metrics Bar */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm">
+            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-xl text-[var(--primary)]">10</span>
-                <span className="text-[var(--muted)] font-medium">Technical Domains</span>
+                <span className="text-[var(--muted)]">Technical Domains</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-emerald-500">4 DBs</span>
-                <span className="text-[var(--muted)] font-medium">Oracle, Postgres, MySQL, MSSQL</span>
+                <span className="font-extrabold text-xl text-[var(--success)]">4 DBs</span>
+                <span className="text-[var(--muted)]">Oracle, Postgres, MySQL, MSSQL</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--accent)]">2 CI/CD</span>
-                <span className="text-[var(--muted)] font-medium">Jenkins & HCL DevOps</span>
+                <span className="font-extrabold text-xl text-[var(--secondary)]">2 CI/CD</span>
+                <span className="text-[var(--muted)]">Jenkins & HCL DevOps</span>
               </div>
             </div>
           </FadeUp>
@@ -150,7 +153,7 @@ export default function SkillsPage() {
                   placeholder="Search technologies, tools, or categories..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  leftIcon={<Search className="h-4 w-4" />}
+                  leftIcon={<Search className="h-4 w-4 text-[var(--primary)]" />}
                   rightIcon={
                     searchTerm ? (
                       <button
@@ -162,20 +165,20 @@ export default function SkillsPage() {
                       </button>
                     ) : undefined
                   }
-                  className="w-full"
+                  className="w-full bg-[var(--surface-elevated)] border-[var(--border)] font-mono text-xs"
                 />
               </div>
 
               {/* Category Filter Chips */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-                <span className="text-xs text-[var(--muted)] font-semibold shrink-0 mr-1">
-                  Category:
+                <span className="text-xs text-[var(--muted)] font-mono font-semibold shrink-0 mr-1">
+                  CATEGORY:
                 </span>
                 {categoriesList.map((cat) => (
                   <button key={cat} onClick={() => setSelectedCategory(cat)} className="shrink-0">
                     <Badge
                       variant={selectedCategory === cat ? 'primary' : 'outline'}
-                      className="cursor-pointer transition-all hover:scale-105"
+                      className="cursor-pointer transition-all font-mono text-xs border-[var(--border)]"
                     >
                       {cat}
                     </Badge>
@@ -188,7 +191,7 @@ export default function SkillsPage() {
             {isLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                 {[1, 2, 3, 4].map((idx) => (
-                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4">
+                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4 border-[var(--border)]">
                     <Skeleton shape="text" className="w-1/2 h-6" />
                     <Skeleton shape="text" className="w-full h-4" />
                     <div className="flex gap-2 pt-2">
@@ -200,9 +203,9 @@ export default function SkillsPage() {
               </div>
             ) : filteredCategories.length === 0 ? (
               /* Empty Search State */
-              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-8">
-                <div className="h-16 w-16 rounded-2xl bg-[var(--muted-background)] border border-[var(--border)] text-[var(--muted)] flex items-center justify-center">
-                  <Search className="h-8 w-8" />
+              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-8 border-[var(--border)]">
+                <div className="h-16 w-16 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--primary)] flex items-center justify-center">
+                  <Search className="h-8 w-8 text-[var(--primary)]" />
                 </div>
                 <Heading level={3} size="h3">
                   No Matching Skills Found
@@ -212,44 +215,44 @@ export default function SkillsPage() {
                 </p>
                 <Button
                   variant="outline"
-                  leftIcon={<RotateCcw className="h-4 w-4" />}
+                  leftIcon={<RotateCcw className="h-4 w-4 text-[var(--primary)]" />}
                   onClick={handleResetFilters}
-                  className="mt-2"
+                  className="mt-2 font-mono"
                 >
                   Reset Filters
                 </Button>
               </Card>
             ) : (
-              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+              <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                 {filteredCategories.map((cat) => (
-                  <StaggerItem key={cat.id}>
-                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full">
+                  <StaggerScrollItem key={cat.id}>
+                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full border-[var(--border)] transition-all duration-200">
                       <div className="flex flex-col gap-4">
                         <div className="flex items-center gap-3">
-                          <div className="p-2.5 rounded-xl bg-[var(--muted-background)] border border-[var(--border)] shrink-0">
+                          <div className="p-2.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] shrink-0">
                             {getCategoryIcon(cat.id)}
                           </div>
                           <h3 className="font-bold text-lg text-[var(--text)]">{cat.category}</h3>
                         </div>
                         <div className="flex flex-wrap gap-2 pt-2">
                           {cat.skills.map((skill, sIdx) => (
-                            <Badge key={sIdx} variant="secondary">
+                            <Badge key={sIdx} variant="secondary" className="font-mono text-xs">
                               {skill}
                             </Badge>
                           ))}
                         </div>
                       </div>
                     </Card>
-                  </StaggerItem>
+                  </StaggerScrollItem>
                 ))}
-              </StaggerContainer>
+              </StaggerScrollContainer>
             )}
 
             {/* Detailed Technical Skill Matrix */}
             <ScrollReveal>
               <div className="mt-8 border-t border-[var(--border)] pt-12">
                 <div className="flex flex-col gap-2 mb-8">
-                  <Badge variant="primary" className="w-fit">Detailed Breakdown</Badge>
+                  <Badge variant="primary" className="w-fit font-mono">DETAILED BREAKDOWN</Badge>
                   <Heading level={2} size="h2">
                     Complete Technical Matrix
                   </Heading>
@@ -258,16 +261,16 @@ export default function SkillsPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 font-mono text-xs">
                   {detailedDomains.map((domain, idx) => (
-                    <Card key={idx} variant="default" className="p-5 flex flex-col gap-3">
-                      <div className="flex items-center gap-2 font-bold text-sm text-[var(--text)] pb-2 border-b border-[var(--border)]">
+                    <Card key={idx} variant="default" className="p-5 flex flex-col gap-3 border-[var(--border)]">
+                      <div className="flex items-center gap-2 font-bold text-sm text-[var(--text)] pb-2 border-b border-[var(--border)] font-sans">
                         {domain.icon}
                         <span>{domain.title}</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {domain.skills.map((item, i) => (
-                          <Badge key={i} variant="outline" size="sm">
+                          <Badge key={i} variant="outline" size="sm" className="font-mono border-[var(--border)]">
                             {item}
                           </Badge>
                         ))}
@@ -283,7 +286,7 @@ export default function SkillsPage() {
         {/* Navigation CTA */}
         <Section spacing="lg" className="bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
           <Container size="lg">
-            <Card variant="glass" className="p-8 md:p-12 text-center flex flex-col items-center gap-6 border-[var(--primary)]/30">
+            <Card variant="glass" className="p-8 md:p-12 text-center flex flex-col items-center gap-6 border-[var(--border)]">
               <div className="h-12 w-12 rounded-2xl bg-[var(--primary)] text-white flex items-center justify-center font-bold shadow-xl">
                 <Sparkles className="h-6 w-6" />
               </div>
@@ -293,11 +296,11 @@ export default function SkillsPage() {
               <p className="text-base text-[var(--muted)] max-w-xl leading-relaxed">
                 Review production projects built with these technologies or inspect the career timeline.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
-                <Button href="/projects" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+              <div className="flex flex-wrap items-center justify-center gap-4 mt-2 font-mono text-xs">
+                <Button href="/projects" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />} className="font-bold">
                   View Projects Showcase
                 </Button>
-                <Button href="/experience" variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                <Button href="/experience" variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4 text-white" />} className="font-bold">
                   View Career Timeline
                 </Button>
                 <MagneticButton>
@@ -306,7 +309,8 @@ export default function SkillsPage() {
                     download="Shrinath_Bhosale_Release_Engineer.pdf"
                     variant="outline"
                     size="lg"
-                    leftIcon={<Download className="h-4 w-4" />}
+                    leftIcon={<Download className="h-4 w-4 text-[var(--primary)]" />}
+                    className="border-[var(--border)] font-bold"
                   >
                     Download Resume
                   </Button>

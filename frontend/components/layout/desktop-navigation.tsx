@@ -19,7 +19,10 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1 bg-[var(--surface)]/80 p-1.5 rounded-full border border-[var(--border)] shadow-md">
+    <nav
+      aria-label="Main Navigation"
+      className="hidden lg:flex items-center gap-0.5 bg-[var(--surface-elevated)]/90 p-1.5 rounded-full border border-[var(--border)] shadow-md backdrop-blur-xl"
+    >
       {items.map((item) => {
         const isActive = pathname === item.href;
 
@@ -28,18 +31,18 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
             key={item.href}
             href={item.href}
             className={cn(
-              'relative px-4 py-1.5 text-xs font-semibold transition-colors rounded-full focus-ring z-10',
+              'relative px-3 py-1.5 text-xs font-semibold transition-all duration-200 rounded-full focus-ring z-10 select-none',
               isActive
-                ? 'text-white font-bold'
-                : 'text-[var(--muted)] hover:text-[var(--text)]'
+                ? 'text-white font-extrabold'
+                : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface)]/50'
             )}
           >
             {item.label}
             {isActive && (
               <motion.div
                 layoutId="desktop-nav-active"
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] shadow-md shadow-[var(--primary)]/30 -z-10"
-                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] shadow-sm shadow-[var(--primary)]/30 -z-10"
+                transition={{ type: 'spring', stiffness: 380, damping: 26 }}
               />
             )}
           </Link>

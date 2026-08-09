@@ -26,14 +26,16 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Pagination } from '@/components/ui/pagination';
 import {
   FadeUp,
-  StaggerContainer,
-  StaggerItem,
+  StaggerScrollContainer,
+  StaggerScrollItem,
 } from '@/components/animations/motion';
 import {
   getProjects,
   MOCK_TECHNOLOGY_FILTERS,
   PaginatedProjectsResponse,
 } from '@/services/projects';
+
+import { ParticleBackground } from '@/components/ui/particle-background';
 
 export default function ProjectsPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -92,21 +94,20 @@ export default function ProjectsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200 relative overflow-x-hidden">
+      <ParticleBackground density="standard" />
       {/* Global Header */}
       <ResponsiveHeader />
 
       {/* Header Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)]/60 bg-gradient-to-b from-[var(--surface)] to-[var(--background)] relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-24 right-10 h-[350px] w-[350px] rounded-full bg-[var(--primary)]/10 blur-[100px]" />
-
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient relative overflow-hidden">
         <Container size="xl">
           <FadeUp>
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
               <Badge variant="accent" icon={<Layers className="h-3.5 w-3.5" />}>
-                Portfolio Showcase
+                PORTFOLIO SHOWCASE
               </Badge>
-              <Badge variant="secondary">v0.4.0 Production Architecture</Badge>
+              <Badge variant="secondary">PRODUCTION ARCHITECTURE</Badge>
             </div>
             <Heading level={1} size="display" gradient>
               Engineering Projects & Systems
@@ -116,20 +117,20 @@ export default function ProjectsPage() {
             </p>
 
             {/* Statistics Row */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm">
+            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-xl text-[var(--primary)]">{projectData.meta.total}</span>
-                <span className="text-[var(--muted)] font-medium">Projects & Systems</span>
+                <span className="text-[var(--muted)]">Projects & Systems</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--accent)]">5 Yrs</span>
-                <span className="text-[var(--muted)] font-medium">IT Experience</span>
+                <span className="font-extrabold text-xl text-[var(--secondary)]">5 Yrs</span>
+                <span className="text-[var(--muted)]">IT Experience</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-emerald-400">100%</span>
-                <span className="text-[var(--muted)] font-medium">ITIL Release Compliance</span>
+                <span className="font-extrabold text-xl text-[var(--success)]">100%</span>
+                <span className="text-[var(--muted)]">ITIL Release Compliance</span>
               </div>
             </div>
           </FadeUp>
@@ -148,7 +149,7 @@ export default function ProjectsPage() {
                   placeholder="Search projects, technologies, or keywords..."
                   value={searchTerm}
                   onChange={handleSearchChange}
-                  leftIcon={<Search className="h-4 w-4 text-[var(--accent)]" />}
+                  leftIcon={<Search className="h-4 w-4 text-[var(--primary)]" />}
                   rightIcon={
                     searchTerm ? (
                       <button
@@ -160,16 +161,16 @@ export default function ProjectsPage() {
                       </button>
                     ) : undefined
                   }
-                  className="w-full"
+                  className="w-full bg-[var(--surface-elevated)] border-[var(--border)] font-mono text-xs"
                 />
               </div>
 
               {/* View Mode Toggle Button */}
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs text-[var(--muted)] font-semibold uppercase tracking-wider hidden sm:inline">
-                  View Layout:
+                <span className="text-xs text-[var(--muted)] font-mono font-semibold uppercase tracking-wider hidden sm:inline">
+                  LAYOUT:
                 </span>
-                <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-sm">
+                <div className="flex items-center gap-1 p-1 bg-[var(--surface-elevated)] border border-[var(--border)] rounded-xl shadow-sm">
                   <Button
                     variant={viewMode === 'grid' ? 'primary' : 'ghost'}
                     size="sm"
@@ -194,8 +195,8 @@ export default function ProjectsPage() {
 
             {/* Technology Filters Bar */}
             <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
-              <span className="text-xs text-[var(--muted)] font-semibold shrink-0 mr-1">
-                Filter Stack:
+              <span className="text-xs text-[var(--muted)] font-mono font-semibold shrink-0 mr-1">
+                FILTER STACK:
               </span>
               {MOCK_TECHNOLOGY_FILTERS.map((tech) => (
                 <button
@@ -205,7 +206,7 @@ export default function ProjectsPage() {
                 >
                   <Badge
                     variant={selectedTech === tech ? 'primary' : 'outline'}
-                    className="cursor-pointer transition-all hover:scale-105"
+                    className="cursor-pointer transition-all font-mono text-xs border-[var(--border)]"
                   >
                     {tech}
                   </Badge>
@@ -218,7 +219,7 @@ export default function ProjectsPage() {
               /* Loading Skeletons */
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[1, 2, 3, 4, 5, 6].map((idx) => (
-                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4">
+                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4 border-[var(--border)]">
                     <Skeleton shape="rectangular" className="h-48 w-full" />
                     <Skeleton shape="text" className="w-3/4 h-6" />
                     <Skeleton shape="text" className="w-full h-4" />
@@ -232,9 +233,9 @@ export default function ProjectsPage() {
               </div>
             ) : projectData.data.length === 0 ? (
               /* Empty Search State */
-              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-12">
-                <div className="h-16 w-16 rounded-2xl bg-[var(--surface)] border border-[var(--border)] text-[var(--accent)] flex items-center justify-center">
-                  <Search className="h-8 w-8" />
+              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-12 border-[var(--border)]">
+                <div className="h-16 w-16 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--primary)] flex items-center justify-center">
+                  <Search className="h-8 w-8 text-[var(--primary)]" />
                 </div>
                 <Heading level={3} size="h3">
                   No Projects Found
@@ -244,29 +245,29 @@ export default function ProjectsPage() {
                 </p>
                 <Button
                   variant="outline"
-                  leftIcon={<RotateCcw className="h-4 w-4 text-[var(--accent)]" />}
+                  leftIcon={<RotateCcw className="h-4 w-4 text-[var(--primary)]" />}
                   onClick={handleClearFilters}
-                  className="mt-2"
+                  className="mt-2 font-mono"
                 >
                   Reset All Filters
                 </Button>
               </Card>
             ) : viewMode === 'grid' ? (
               /* Grid Layout */
-              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {projectData.data.map((project) => (
-                  <StaggerItem key={project.id}>
-                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full border-[var(--border)] hover:border-[var(--primary)]/50 transition-all duration-300">
+                  <StaggerScrollItem key={project.id}>
+                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full border-[var(--border)] transition-all duration-200">
                       <div>
                         {/* Cover Image Illustration */}
-                        <div className="h-44 w-full rounded-2xl bg-gradient-to-br from-[var(--surface)] via-[var(--background)] to-[var(--surface)] border border-[var(--border)] flex items-center justify-center relative overflow-hidden mb-5 group">
-                          <div className="absolute inset-0 bg-gradient-to-tr from-[var(--primary)]/10 to-[var(--accent)]/10 opacity-50 group-hover:opacity-100 transition-opacity" />
-                          <div className="flex flex-col items-center gap-2 text-[var(--muted)] z-10">
-                            <Code2 className="h-8 w-8 text-[var(--accent)] group-hover:scale-110 transition-transform" />
-                            <span className="text-xs font-mono font-bold text-[var(--text)]">{project.category}</span>
+                        <div className="h-44 w-full rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] flex items-center justify-center relative overflow-hidden mb-5 group">
+                          <div className="absolute inset-0 bg-gradient-to-tr from-[var(--primary)]/10 to-[var(--secondary)]/10 opacity-50 group-hover:opacity-100 transition-opacity" />
+                          <div className="flex flex-col items-center gap-2 text-[var(--muted)] z-10 font-mono">
+                            <Code2 className="h-8 w-8 text-[var(--primary)] group-hover:scale-110 transition-transform" />
+                            <span className="text-xs font-bold text-[var(--text)]">{project.category}</span>
                           </div>
                           {project.isFeatured && (
-                            <Badge variant="primary" size="sm" className="absolute top-3 right-3 shadow-md shadow-[var(--primary)]/30">
+                            <Badge variant="primary" size="sm" className="absolute top-3 right-3 shadow-md font-mono">
                               Featured
                             </Badge>
                           )}
@@ -284,7 +285,7 @@ export default function ProjectsPage() {
 
                         <div className="flex flex-wrap gap-1.5 mt-4">
                           {project.technologies.map((t, i) => (
-                            <Badge key={i} variant="outline" size="sm">
+                            <Badge key={i} variant="outline" size="sm" className="font-mono text-xs border-[var(--border)]">
                               {t}
                             </Badge>
                           ))}
@@ -292,21 +293,21 @@ export default function ProjectsPage() {
                       </div>
 
                       {/* Card Footer Action Buttons */}
-                      <div className="mt-6 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-3 text-xs text-[var(--muted)] font-mono">
+                      <div className="mt-6 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                        <div className="flex items-center gap-3 text-[var(--muted)]">
                           <span className="flex items-center gap-1"><Star className="h-3.5 w-3.5 text-amber-400" /> {project.starsCount}</span>
-                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5 text-[var(--accent)]" /> {project.forksCount}</span>
+                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5 text-[var(--primary)]" /> {project.forksCount}</span>
                         </div>
 
                         <div className="flex items-center gap-1.5">
                           <a href={project.githubUrl} target="_blank" rel="noreferrer">
-                            <Button variant="outline" size="sm" leftIcon={<Code2 className="h-3.5 w-3.5" />}>
+                            <Button variant="outline" size="sm" leftIcon={<Code2 className="h-3.5 w-3.5" />} className="border-[var(--border)]">
                               GitHub
                             </Button>
                           </a>
                           {project.liveUrl && (
                             <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                              <Button variant="primary" size="sm" rightIcon={<ExternalLink className="h-3.5 w-3.5" />}>
+                              <Button variant="primary" size="sm" rightIcon={<ExternalLink className="h-3.5 w-3.5" />} className="font-bold">
                                 Live Demo
                               </Button>
                             </a>
@@ -314,47 +315,47 @@ export default function ProjectsPage() {
                         </div>
                       </div>
                     </Card>
-                  </StaggerItem>
+                  </StaggerScrollItem>
                 ))}
-              </StaggerContainer>
+              </StaggerScrollContainer>
             ) : (
               /* List Layout */
-              <StaggerContainer className="flex flex-col gap-4">
+              <StaggerScrollContainer className="flex flex-col gap-4">
                 {projectData.data.map((project) => (
-                  <StaggerItem key={project.id}>
-                    <Card variant="default" isHoverable className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 border-[var(--border)] hover:border-[var(--primary)]/50 transition-all duration-300">
+                  <StaggerScrollItem key={project.id}>
+                    <Card variant="default" isHoverable className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 border-[var(--border)] transition-all duration-200">
                       <div className="flex flex-col md:flex-row items-start md:items-center gap-4 flex-1">
-                        <div className="h-16 w-16 rounded-2xl bg-gradient-to-tr from-[var(--primary)]/20 to-[var(--accent)]/10 border border-[var(--primary)]/30 shrink-0 flex items-center justify-center text-[var(--accent)] font-bold">
-                          <Code2 className="h-8 w-8 text-[var(--accent)]" />
+                        <div className="h-16 w-16 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] shrink-0 flex items-center justify-center text-[var(--primary)] font-bold">
+                          <Code2 className="h-8 w-8 text-[var(--primary)]" />
                         </div>
                         <div className="flex flex-col gap-1">
                           <div className="flex items-center gap-2">
                             <h3 className="font-extrabold text-lg text-[var(--text)]">{project.title}</h3>
-                            {project.isFeatured && <Badge variant="primary" size="sm">Featured</Badge>}
+                            {project.isFeatured && <Badge variant="primary" size="sm" className="font-mono">Featured</Badge>}
                           </div>
                           <p className="text-sm text-[var(--muted)] max-w-2xl leading-relaxed">
                             {project.summary}
                           </p>
-                          <div className="flex flex-wrap gap-1.5 mt-2">
+                          <div className="flex flex-wrap gap-1.5 mt-2 font-mono text-xs">
                             {project.technologies.map((t, i) => (
-                              <Badge key={i} variant="outline" size="sm">{t}</Badge>
+                              <Badge key={i} variant="outline" size="sm" className="border-[var(--border)]">{t}</Badge>
                             ))}
                           </div>
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap md:flex-col items-end justify-between gap-3 shrink-0 pt-4 md:pt-0 border-t md:border-t-0 border-[var(--border)]">
-                        <div className="flex items-center gap-3 text-xs text-[var(--muted)] font-mono">
+                      <div className="flex flex-wrap md:flex-col items-end justify-between gap-3 shrink-0 pt-4 md:pt-0 border-t md:border-t-0 border-[var(--border)] font-mono text-xs">
+                        <div className="flex items-center gap-3 text-[var(--muted)]">
                           <span className="flex items-center gap-1"><Star className="h-3.5 w-3.5 text-amber-400" /> {project.starsCount}</span>
-                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5 text-[var(--accent)]" /> {project.forksCount}</span>
+                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5 text-[var(--primary)]" /> {project.forksCount}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <a href={project.githubUrl} target="_blank" rel="noreferrer">
-                            <Button variant="outline" size="sm">GitHub</Button>
+                            <Button variant="outline" size="sm" className="border-[var(--border)]">GitHub</Button>
                           </a>
                           {project.liveUrl && (
                             <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                              <Button variant="primary" size="sm" rightIcon={<ExternalLink className="h-3.5 w-3.5" />}>
+                              <Button variant="primary" size="sm" rightIcon={<ExternalLink className="h-3.5 w-3.5" />} className="font-bold">
                                 Live Demo
                               </Button>
                             </a>
@@ -362,9 +363,9 @@ export default function ProjectsPage() {
                         </div>
                       </div>
                     </Card>
-                  </StaggerItem>
+                  </StaggerScrollItem>
                 ))}
-              </StaggerContainer>
+              </StaggerScrollContainer>
             )}
 
             {/* Pagination Controls */}

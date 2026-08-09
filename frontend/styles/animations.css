@@ -1,4 +1,4 @@
-/* Custom Keyframe Animations & Energetic Pop Utilities */
+/* DevOps Telemetry & Ambient Data Field Keyframe Animations */
 
 @keyframes shimmer {
   0% {
@@ -16,41 +16,67 @@
   }
   50% {
     opacity: 0.8;
-    transform: scale(1.05);
+    transform: scale(1.02);
   }
 }
 
-@keyframes float-slow {
+/* Ambient Telemetry Particle Animation - Blinking, Fading, and Subtle Drift */
+@keyframes telemetry-particle {
   0%, 100% {
-    transform: translateY(0px);
+    opacity: var(--base-opacity, 0.15);
+    transform: translateY(0px) scale(1);
   }
   50% {
-    transform: translateY(-8px);
+    opacity: var(--peak-opacity, 0.6);
+    transform: translateY(-3px) scale(1.2);
   }
 }
 
-@keyframes border-glow-pulse {
-  0%, 100% {
-    border-color: rgba(139, 92, 246, 0.2);
-    box-shadow: 0 0 15px rgba(139, 92, 246, 0.1);
-  }
-  50% {
-    border-color: rgba(34, 211, 238, 0.4);
-    box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
+.telemetry-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: telemetry-particle var(--duration, 6s) ease-in-out infinite var(--delay, 0s);
+  box-shadow: 0 0 4px rgba(56, 189, 248, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .telemetry-particle {
+    animation: none !important;
+    transform: none !important;
+    opacity: 0.2 !important;
   }
 }
 
 /* Glassmorphic Backdrop Utility */
 .glass-effect {
-  background-color: rgba(248, 250, 252, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .dark .glass-effect {
-  background-color: rgba(13, 19, 34, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(8, 11, 18, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+}
+
+.dark .glass-panel {
+  background: rgba(16, 21, 31, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bg-radial-gradient {
+  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
 }
 
 /* Shimmer Loading State */
@@ -62,33 +88,42 @@
     var(--muted-background) 75%
   );
   background-size: 200% 100%;
-  animation: shimmer 1.8s infinite linear;
-}
-
-/* Gradient Text Helper */
-.gradient-text-pop {
-  background: linear-gradient(135deg, #8B5CF6 0%, #22D3EE 50%, #8B5CF6 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 6s linear infinite;
+  animation: shimmer 1.5s infinite linear;
 }
 
 /* Glow Card Effects */
 .glow-card {
   position: relative;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glow-card:hover {
-  border-color: rgba(139, 92, 246, 0.4);
-  box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.25);
+  border-color: var(--primary);
+  box-shadow: 0 10px 25px -10px var(--glow-color);
+}
+
+/* Terminal Scanline Overlay */
+.terminal-scanline {
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal-scanline::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+  background-size: 100% 4px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.2;
 }
 
 /* Custom Scrollbar Styling */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {

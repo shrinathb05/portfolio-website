@@ -8,6 +8,7 @@ import {
   Printer,
   Mail,
   ArrowRight,
+  ShieldCheck,
 } from 'lucide-react';
 import { ResponsiveHeader } from '@/components/layout/responsive-header';
 import { ResponsiveFooter } from '@/components/layout/responsive-footer';
@@ -18,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FadeUp, MagneticButton } from '@/components/animations/motion';
+import { ParticleBackground } from '@/components/ui/particle-background';
 
 export default function ResumePage() {
   const handlePrint = () => {
@@ -27,21 +29,26 @@ export default function ResumePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200 print:bg-white print:text-black">
+    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200 print:bg-white print:text-black relative overflow-x-hidden">
+      <div className="print:hidden">
+        <ParticleBackground density="sparse" />
+      </div>
       {/* Header - Hidden during print */}
       <div className="print:hidden">
         <ResponsiveHeader />
       </div>
 
       {/* Page Banner - Hidden during print */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background)] print:hidden">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient print:hidden">
         <Container size="xl">
           <FadeUp>
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
               <Badge variant="primary" icon={<FileText className="h-3.5 w-3.5" />}>
-                Curriculum Vitae
+                CURRICULUM VITAE
               </Badge>
-              <Badge variant="success">Verified Resume</Badge>
+              <Badge variant="success" icon={<ShieldCheck className="h-3.5 w-3.5 text-[var(--success)]" />}>
+                VERIFIED RELEASE ENGINEER
+              </Badge>
             </div>
 
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -62,16 +69,17 @@ export default function ResumePage() {
                     download="Shrinath_Bhosale_Release_Engineer.pdf"
                     size="md"
                     leftIcon={<Download className="h-4 w-4" />}
+                    className="shadow-xl shadow-[var(--primary)]/20 font-bold"
                   >
                     Download PDF
                   </Button>
                 </MagneticButton>
 
-                <Button variant="outline" size="md" onClick={handlePrint} leftIcon={<Printer className="h-4 w-4" />}>
+                <Button variant="outline" size="md" onClick={handlePrint} leftIcon={<Printer className="h-4 w-4" />} className="font-semibold border-[var(--border)]">
                   Print Resume
                 </Button>
 
-                <Button href="/contact" variant="secondary" size="md" leftIcon={<Mail className="h-4 w-4" />}>
+                <Button href="/contact" variant="secondary" size="md" leftIcon={<Mail className="h-4 w-4" />} className="font-semibold">
                   Contact Me
                 </Button>
               </div>
@@ -86,7 +94,7 @@ export default function ResumePage() {
           {/* Printable Document Paper Card */}
           <Card
             variant="default"
-            className="p-6 md:p-12 space-y-8 border-[var(--border)] print:border-none print:shadow-none print:p-0 print:m-0"
+            className="p-6 md:p-12 space-y-8 border-[var(--border)] print:bg-white print:border-none print:shadow-none print:p-0 print:m-0"
           >
             {/* Printable Header - Visible during print */}
             <div className="hidden print:block border-b pb-4 mb-6">
@@ -101,7 +109,7 @@ export default function ResumePage() {
 
             {/* 1. Professional Summary */}
             <section className="space-y-3">
-              <Heading level={2} size="h3" className="border-b border-[var(--border)] pb-2 print:text-black print:border-gray-300">
+              <Heading level={2} size="h3" className="border-b border-[var(--border)] pb-2 print:text-black print:border-gray-300 font-mono text-sm uppercase tracking-wider text-[var(--primary)]">
                 Professional Summary
               </Heading>
               <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed print:text-black">
@@ -112,10 +120,10 @@ export default function ResumePage() {
             {/* 2. Core Experience Summary */}
             <section className="space-y-6">
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-2 print:border-gray-300">
-                <Heading level={2} size="h3" className="print:text-black">
+                <Heading level={2} size="h3" className="print:text-black font-mono text-sm uppercase tracking-wider text-[var(--primary)]">
                   Work Experience
                 </Heading>
-                <Link href="/experience" className="text-xs font-semibold text-[var(--primary)] hover:underline print:hidden flex items-center gap-1">
+                <Link href="/experience" className="text-xs font-mono font-semibold text-[var(--primary)] hover:underline print:hidden flex items-center gap-1">
                   View Full Timeline <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
@@ -126,7 +134,7 @@ export default function ResumePage() {
                   <h3 className="font-bold text-base text-[var(--text)] print:text-black">
                     Release Engineer — Micropoint Computers Ltd (Client: L&T Finance)
                   </h3>
-                  <span className="text-xs text-[var(--muted)] font-mono print:text-gray-600">
+                  <span className="text-xs text-[var(--primary)] font-mono print:text-gray-600">
                     May 2024 – Present | Dombivli, Thane
                   </span>
                 </div>
@@ -144,7 +152,7 @@ export default function ResumePage() {
                   <h3 className="font-bold text-base text-[var(--text)] print:text-black">
                     Technical Support Engineer (L2) — Clover InfoTech (Client: YES Bank)
                   </h3>
-                  <span className="text-xs text-[var(--muted)] font-mono print:text-gray-600">
+                  <span className="text-xs text-[var(--primary)] font-mono print:text-gray-600">
                     March 2023 – May 2024 | Dombivli, Thane
                   </span>
                 </div>
@@ -161,7 +169,7 @@ export default function ResumePage() {
                   <h3 className="font-bold text-base text-[var(--text)] print:text-black">
                     Assistant System Analyst — C-edge Technologies
                   </h3>
-                  <span className="text-xs text-[var(--muted)] font-mono print:text-gray-600">
+                  <span className="text-xs text-[var(--primary)] font-mono print:text-gray-600">
                     March 2021 – February 2023 | Dombivli, Thane
                   </span>
                 </div>
@@ -176,10 +184,10 @@ export default function ResumePage() {
             {/* 3. Technical Skills Summary */}
             <section className="space-y-4">
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-2 print:border-gray-300">
-                <Heading level={2} size="h3" className="print:text-black">
+                <Heading level={2} size="h3" className="print:text-black font-mono text-sm uppercase tracking-wider text-[var(--primary)]">
                   Technical Matrix
                 </Heading>
-                <Link href="/skills" className="text-xs font-semibold text-[var(--primary)] hover:underline print:hidden flex items-center gap-1">
+                <Link href="/skills" className="text-xs font-mono font-semibold text-[var(--primary)] hover:underline print:hidden flex items-center gap-1">
                   View All Skills <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
@@ -187,29 +195,29 @@ export default function ResumePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm">
                 <div>
                   <span className="font-bold text-[var(--text)] block print:text-black">CI/CD & Release Tools:</span>
-                  <span className="text-[var(--muted)] print:text-gray-700">Jenkins, HCL DevOps, Git, GitHub, ITIL, CAB</span>
+                  <span className="text-[var(--muted)] font-mono text-xs print:text-gray-700">Jenkins, HCL DevOps, Git, GitHub, ITIL, CAB</span>
                 </div>
                 <div>
                   <span className="font-bold text-[var(--text)] block print:text-black">Databases & Querying:</span>
-                  <span className="text-[var(--muted)] print:text-gray-700">Oracle, PostgreSQL, MySQL, MSSQL, SQL</span>
+                  <span className="text-[var(--muted)] font-mono text-xs print:text-gray-700">Oracle, PostgreSQL, MySQL, MSSQL, SQL</span>
                 </div>
                 <div>
                   <span className="font-bold text-[var(--text)] block print:text-black">Operating Systems & Scripting:</span>
-                  <span className="text-[var(--muted)] print:text-gray-700">Linux (Ubuntu), Unix, Bash Shell Scripting</span>
+                  <span className="text-[var(--muted)] font-mono text-xs print:text-gray-700">Linux (Ubuntu), Unix, Bash Shell Scripting</span>
                 </div>
                 <div>
                   <span className="font-bold text-[var(--text)] block print:text-black">Operations & Access:</span>
-                  <span className="text-[var(--muted)] print:text-gray-700">CA Autosys, FTP/SFTP, ServiceDesk, WinSCP, Putty</span>
+                  <span className="text-[var(--muted)] font-mono text-xs print:text-gray-700">CA Autosys, FTP/SFTP, ServiceDesk, WinSCP, Putty</span>
                 </div>
               </div>
             </section>
 
             {/* 4. Education Summary */}
             <section className="space-y-3">
-              <Heading level={2} size="h3" className="border-b border-[var(--border)] pb-2 print:text-black print:border-gray-300">
+              <Heading level={2} size="h3" className="border-b border-[var(--border)] pb-2 print:text-black print:border-gray-300 font-mono text-sm uppercase tracking-wider text-[var(--primary)]">
                 Education
               </Heading>
-              <div className="space-y-2 text-xs md:text-sm">
+              <div className="space-y-2 text-xs md:text-sm font-mono">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-[var(--text)] print:text-black">Bachelor&apos;s of Computer Science</span>
                   <span className="text-[var(--primary)] font-bold print:text-black">80.04%</span>
@@ -226,18 +234,19 @@ export default function ResumePage() {
             </section>
 
             {/* Print Footer Action Bar - Hidden during print */}
-            <div className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4 print:hidden">
+            <div className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4 print:hidden font-mono">
               <Button
                 href="/DevOpsEngineer.pdf"
                 download="Shrinath_Bhosale_Release_Engineer.pdf"
                 size="md"
                 leftIcon={<Download className="h-4 w-4" />}
+                className="font-bold"
               >
                 Download Official PDF
               </Button>
 
               <div className="flex items-center gap-3">
-                <Button variant="outline" size="md" onClick={handlePrint} leftIcon={<Printer className="h-4 w-4" />}>
+                <Button variant="outline" size="md" onClick={handlePrint} leftIcon={<Printer className="h-4 w-4" />} className="border-[var(--border)]">
                   Print Layout
                 </Button>
                 <Button href="/" variant="ghost" size="md">

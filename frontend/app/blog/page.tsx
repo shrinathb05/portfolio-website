@@ -24,8 +24,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Pagination } from '@/components/ui/pagination';
 import {
   FadeUp,
-  StaggerContainer,
-  StaggerItem,
+  StaggerScrollContainer,
+  StaggerScrollItem,
 } from '@/components/animations/motion';
 import {
   getBlogPosts,
@@ -34,6 +34,8 @@ import {
   BlogPost,
   PaginatedBlogResponse,
 } from '@/services/blog';
+
+import { ParticleBackground } from '@/components/ui/particle-background';
 
 export default function BlogPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -100,37 +102,38 @@ export default function BlogPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200 relative overflow-x-hidden">
+      <ParticleBackground density="standard" />
       {/* Header */}
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient">
         <Container size="xl">
           <FadeUp>
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
               <Badge variant="primary" icon={<FileText className="h-3.5 w-3.5" />}>
-                Technical Publications
+                TECHNICAL PUBLICATIONS
               </Badge>
-              <Badge variant="secondary">Engineering Insights</Badge>
+              <Badge variant="secondary">ENGINEERING INSIGHTS</Badge>
             </div>
             <Heading level={1} size="display" gradient>
-              Engineering Blog
+              Engineering Blog & Articles
             </Heading>
             <p className="mt-3 text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
               Technical articles on release engineering lifecycle management, database deployment automation, L2 production operations, and shell scripting.
             </p>
 
             {/* Stats Bar */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm">
+            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-xl text-[var(--primary)]">{blogData.meta.total}</span>
-                <span className="text-[var(--muted)] font-medium">Articles</span>
+                <span className="text-[var(--muted)]">Articles</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-emerald-500">Shrinath Bhosale</span>
-                <span className="text-[var(--muted)] font-medium">Author</span>
+                <span className="font-extrabold text-xl text-[var(--success)]">Shrinath Bhosale</span>
+                <span className="text-[var(--muted)]">Author</span>
               </div>
             </div>
           </FadeUp>
@@ -141,16 +144,16 @@ export default function BlogPage() {
       <main className="flex-1">
         {/* Featured Article Banner */}
         {featuredPost && !searchTerm && selectedCategory === 'All' && (
-          <Section spacing="md" className="border-b border-[var(--border)] bg-[var(--surface)]">
+          <Section spacing="md" className="border-b border-[var(--border)] bg-[var(--surface-elevated)]">
             <Container size="xl">
-              <Card variant="glass" className="p-6 md:p-10 border-[var(--primary)]/30">
+              <Card variant="glass" className="p-6 md:p-10 border-[var(--border)]">
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                   <div className="flex flex-col gap-3 max-w-3xl">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 font-mono text-xs">
                       <Badge variant="primary" size="sm">Featured Article</Badge>
-                      <Badge variant="outline" size="sm">{featuredPost.category}</Badge>
+                      <Badge variant="outline" size="sm" className="border-[var(--border)]">{featuredPost.category}</Badge>
                       <span className="text-xs text-[var(--muted)] flex items-center gap-1">
-                        <Clock className="h-3 w-3" /> {featuredPost.readingTime}
+                        <Clock className="h-3 w-3 text-[var(--primary)]" /> {featuredPost.readingTime}
                       </span>
                     </div>
 
@@ -162,14 +165,14 @@ export default function BlogPage() {
                       {featuredPost.excerpt}
                     </p>
 
-                    <div className="flex items-center gap-4 pt-2">
+                    <div className="flex items-center gap-4 pt-2 font-mono text-xs">
                       <Link href={`/blog/${featuredPost.slug}`}>
-                        <Button rightIcon={<ArrowRight className="h-4 w-4" />}>
+                        <Button rightIcon={<ArrowRight className="h-4 w-4" />} className="font-bold">
                           Read Full Article
                         </Button>
                       </Link>
                       <span className="text-xs text-[var(--muted)] flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5" /> {featuredPost.publishedAt}
+                        <Calendar className="h-3.5 w-3.5 text-[var(--primary)]" /> {featuredPost.publishedAt}
                       </span>
                     </div>
                   </div>
@@ -188,7 +191,7 @@ export default function BlogPage() {
                   placeholder="Search articles, tags, or categories..."
                   value={searchTerm}
                   onChange={handleSearchChange}
-                  leftIcon={<Search className="h-4 w-4" />}
+                  leftIcon={<Search className="h-4 w-4 text-[var(--primary)]" />}
                   rightIcon={
                     searchTerm ? (
                       <button
@@ -200,20 +203,20 @@ export default function BlogPage() {
                       </button>
                     ) : undefined
                   }
-                  className="w-full"
+                  className="w-full bg-[var(--surface-elevated)] border-[var(--border)] font-mono text-xs"
                 />
               </div>
 
               {/* Category Filter Chips */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-                <span className="text-xs text-[var(--muted)] font-semibold shrink-0 mr-1">
-                  Category:
+                <span className="text-xs text-[var(--muted)] font-mono font-semibold shrink-0 mr-1">
+                  CATEGORY:
                 </span>
                 {categories.map((cat) => (
                   <button key={cat} onClick={() => handleCategorySelect(cat)} className="shrink-0">
                     <Badge
                       variant={selectedCategory === cat ? 'primary' : 'outline'}
-                      className="cursor-pointer transition-all hover:scale-105"
+                      className="cursor-pointer transition-all font-mono text-xs border-[var(--border)]"
                     >
                       {cat}
                     </Badge>
@@ -226,7 +229,7 @@ export default function BlogPage() {
             {isLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[1, 2, 3].map((idx) => (
-                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4">
+                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4 border-[var(--border)]">
                     <Skeleton shape="text" className="w-1/3 h-4" />
                     <Skeleton shape="text" className="w-full h-6" />
                     <Skeleton shape="text" className="w-full h-4" />
@@ -234,9 +237,9 @@ export default function BlogPage() {
                 ))}
               </div>
             ) : blogData.data.length === 0 ? (
-              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-12">
-                <div className="h-16 w-16 rounded-2xl bg-[var(--muted-background)] border border-[var(--border)] text-[var(--muted)] flex items-center justify-center">
-                  <Search className="h-8 w-8" />
+              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-12 border-[var(--border)]">
+                <div className="h-16 w-16 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--primary)] flex items-center justify-center">
+                  <Search className="h-8 w-8 text-[var(--primary)]" />
                 </div>
                 <Heading level={3} size="h3">
                   No Articles Found
@@ -246,25 +249,25 @@ export default function BlogPage() {
                 </p>
                 <Button
                   variant="outline"
-                  leftIcon={<RotateCcw className="h-4 w-4" />}
+                  leftIcon={<RotateCcw className="h-4 w-4 text-[var(--primary)]" />}
                   onClick={handleResetFilters}
-                  className="mt-2"
+                  className="mt-2 font-mono"
                 >
                   Reset All Filters
                 </Button>
               </Card>
             ) : (
-              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {blogData.data.map((post) => (
-                  <StaggerItem key={post.id}>
-                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full">
+                  <StaggerScrollItem key={post.id}>
+                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full border-[var(--border)] transition-all duration-200">
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3">
-                          <Badge variant="outline" size="sm">
+                          <Badge variant="outline" size="sm" className="font-mono text-xs border-[var(--border)]">
                             {post.category}
                           </Badge>
-                          <span className="text-xs text-[var(--muted)] flex items-center gap-1">
-                            <Clock className="h-3 w-3" /> {post.readingTime}
+                          <span className="text-xs text-[var(--muted)] font-mono flex items-center gap-1">
+                            <Clock className="h-3 w-3 text-[var(--primary)]" /> {post.readingTime}
                           </span>
                         </div>
 
@@ -278,25 +281,25 @@ export default function BlogPage() {
 
                         <div className="flex flex-wrap gap-1.5 mt-4">
                           {post.tags.slice(0, 3).map((tag, idx) => (
-                            <Badge key={idx} variant="secondary" size="sm">
+                            <Badge key={idx} variant="secondary" size="sm" className="font-mono text-xs">
                               #{tag}
                             </Badge>
                           ))}
                         </div>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted)]">
+                      <div className="mt-6 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted)] font-mono">
                         <span>{post.publishedAt}</span>
                         <Link href={`/blog/${post.slug}`}>
-                          <span className="text-[var(--primary)] font-semibold flex items-center gap-1 hover:underline cursor-pointer">
+                          <span className="text-[var(--primary)] font-bold flex items-center gap-1 hover:underline cursor-pointer">
                             Read Post <ArrowRight className="h-3.5 w-3.5" />
                           </span>
                         </Link>
                       </div>
                     </Card>
-                  </StaggerItem>
+                  </StaggerScrollItem>
                 ))}
-              </StaggerContainer>
+              </StaggerScrollContainer>
             )}
 
             {/* Pagination */}

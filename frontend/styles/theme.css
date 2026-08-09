@@ -1,58 +1,76 @@
 :root {
-  /* Light Theme Color Tokens */
+  /* Light Theme Color System */
   --background: #F8FAFC;
   --surface: #FFFFFF;
+  --surface-elevated: #F1F5F9;
   --card: #FFFFFF;
   --card-border: #E2E8F0;
   --border: #E2E8F0;
-  --primary: #7C3AED;
-  --primary-hover: #6D28D9;
+  
+  --primary: #0284C7;
+  --primary-hover: #0369A1;
   --primary-foreground: #FFFFFF;
-  --accent: #0891B2;
-  --accent-hover: #0E7490;
+  
+  --secondary: #4F46E5;
+  --secondary-hover: #4338CA;
+  --secondary-foreground: #FFFFFF;
+  
+  --accent: #0284C7;
+  --accent-hover: #0369A1;
   --accent-foreground: #FFFFFF;
+  
   --text: #0F172A;
+  --text-secondary: #334155;
   --muted: #64748B;
   --muted-background: #F1F5F9;
-
-  /* Status Colors */
-  --success: #10B981;
+  
+  /* Status Indicators */
+  --success: #16A34A;
   --success-foreground: #FFFFFF;
-  --warning: #F59E0B;
+  --warning: #EA580C;
   --warning-foreground: #FFFFFF;
-  --danger: #EF4444;
+  --danger: #DC2626;
   --danger-foreground: #FFFFFF;
 
-  /* Shadows & Alpha */
+  /* Shadows & Subtle Glows */
   --shadow-color: 220 3% 15%;
-  --glow-color: rgba(124, 58, 237, 0.15);
-  --cyan-glow: rgba(8, 145, 178, 0.15);
+  --glow-color: rgba(2, 132, 199, 0.12);
+  --indigo-glow: rgba(79, 70, 229, 0.12);
+  --emerald-glow: rgba(22, 163, 74, 0.12);
 }
 
 .dark {
-  /* Dark Theme Color Tokens - Modern Energetic Pop Palette */
-  --background: #070B14;
-  --surface: #0D1322;
-  --card: #0F172A;
-  --card-border: #1E293B;
-  --border: #1E293B;
-  --primary: #8B5CF6;
-  --primary-hover: #7C3AED;
-  --primary-foreground: #FFFFFF;
-  --accent: #22D3EE;
-  --accent-hover: #06B6D4;
-  --accent-foreground: #070B14;
+  /* Dark DevOps Command Center Color System */
+  --background: #080B12;
+  --surface: #10151F;
+  --surface-elevated: #151C29;
+  --card: #10151F;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.08);
+  
+  --primary: #38BDF8;
+  --primary-hover: #0284C7;
+  --primary-foreground: #080B12;
+  
+  --secondary: #6366F1;
+  --secondary-hover: #4F46E5;
+  --secondary-foreground: #FFFFFF;
+  
+  --accent: #38BDF8;
+  --accent-hover: #0284C7;
+  --accent-foreground: #080B12;
+  
   --text: #F8FAFC;
+  --text-secondary: #CBD5E1;
   --muted: #94A3B8;
-  --muted-background: #1E293B;
+  --muted-background: rgba(255, 255, 255, 0.04);
+  
+  --success: #22C55E;
+  --warning: #F97316;
+  --danger: #EF4444;
 
-  /* Status Colors */
-  --success: #34D399;
-  --warning: #FBBF24;
-  --danger: #F87171;
-
-  /* Shadows & Alpha */
   --shadow-color: 0 0% 0%;
-  --glow-color: rgba(139, 92, 246, 0.25);
-  --cyan-glow: rgba(34, 211, 238, 0.2);
+  --glow-color: rgba(56, 189, 248, 0.2);
+  --indigo-glow: rgba(99, 102, 241, 0.2);
+  --emerald-glow: rgba(34, 197, 94, 0.2);
 }

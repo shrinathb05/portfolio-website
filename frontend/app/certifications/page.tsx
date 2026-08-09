@@ -18,9 +18,10 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
   FadeUp,
-  StaggerContainer,
-  StaggerItem,
+  StaggerScrollContainer,
+  StaggerScrollItem,
 } from '@/components/animations/motion';
+import { ParticleBackground } from '@/components/ui/particle-background';
 import rawCertificationsData from '@content/profile/certifications.json';
 
 export interface CertificationItem {
@@ -39,19 +40,22 @@ export default function CertificationsPage() {
   const certifications: CertificationItem[] = rawCertificationsData as CertificationItem[];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200 relative overflow-x-hidden">
+      <ParticleBackground density="standard" />
       {/* Header */}
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient">
         <Container size="xl">
           <FadeUp>
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
               <Badge variant="primary" icon={<Award className="h-3.5 w-3.5" />}>
-                Professional Credentials
+                PROFESSIONAL CREDENTIALS
               </Badge>
-              <Badge variant="success">Verified Expertise</Badge>
+              <Badge variant="success" icon={<ShieldCheck className="h-3.5 w-3.5 text-[var(--success)]" />}>
+                VERIFIED EXPERTISE
+              </Badge>
             </div>
             <Heading level={1} size="display" gradient>
               Certifications & Credentials
@@ -61,20 +65,20 @@ export default function CertificationsPage() {
             </p>
 
             {/* Metrics Bar */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm">
+            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-xl text-[var(--primary)]">{certifications.length}</span>
-                <span className="text-[var(--muted)] font-medium">Formal Certifications</span>
+                <span className="text-[var(--muted)]">Formal Certifications</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-emerald-500">5 Yrs</span>
-                <span className="text-[var(--muted)] font-medium">IT Industry Experience</span>
+                <span className="font-extrabold text-xl text-[var(--success)]">5 Yrs</span>
+                <span className="text-[var(--muted)]">IT Industry Experience</span>
               </div>
               <div className="h-4 w-px bg-[var(--border)]" />
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--accent)]">100%</span>
-                <span className="text-[var(--muted)] font-medium">ITIL & CAB Compliance</span>
+                <span className="font-extrabold text-xl text-[var(--secondary)]">100%</span>
+                <span className="text-[var(--muted)]">ITIL & CAB Compliance</span>
               </div>
             </div>
           </FadeUp>
@@ -86,9 +90,9 @@ export default function CertificationsPage() {
         <Section spacing="lg">
           <Container size="xl">
             {certifications.length === 0 ? (
-              <Card variant="glass" className="p-8 md:p-12 border-[var(--primary)]/20 text-center flex flex-col items-center gap-6 max-w-3xl mx-auto my-6">
-                <div className="h-16 w-16 rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)] flex items-center justify-center border border-[var(--primary)]/20">
-                  <ShieldCheck className="h-8 w-8" />
+              <Card variant="glass" className="p-8 md:p-12 border-[var(--border)] text-center flex flex-col items-center gap-6 max-w-3xl mx-auto my-6">
+                <div className="h-16 w-16 rounded-2xl bg-[var(--surface-elevated)] text-[var(--primary)] flex items-center justify-center border border-[var(--border)]">
+                  <ShieldCheck className="h-8 w-8 text-[var(--primary)]" />
                 </div>
 
                 <div className="space-y-2">
@@ -100,42 +104,42 @@ export default function CertificationsPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full text-left pt-4 border-t border-[var(--border)]">
-                  <Card variant="default" className="p-4 flex flex-col gap-1">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full text-left pt-4 border-t border-[var(--border)] font-mono text-xs">
+                  <Card variant="default" className="p-4 flex flex-col gap-1 border-[var(--border)]">
                     <span className="text-xs text-[var(--primary)] font-bold uppercase">Release Pipeline</span>
-                    <span className="text-xs text-[var(--muted)] font-medium">Jenkins & HCL DevOps</span>
+                    <span className="text-xs text-[var(--text-secondary)]">Jenkins & HCL DevOps</span>
                   </Card>
-                  <Card variant="default" className="p-4 flex flex-col gap-1">
-                    <span className="text-xs text-emerald-500 font-bold uppercase">Governance</span>
-                    <span className="text-xs text-[var(--muted)] font-medium">ITIL RFC & CAB Checkpoints</span>
+                  <Card variant="default" className="p-4 flex flex-col gap-1 border-[var(--border)]">
+                    <span className="text-xs text-[var(--success)] font-bold uppercase">Governance</span>
+                    <span className="text-xs text-[var(--text-secondary)]">ITIL RFC & CAB Checkpoints</span>
                   </Card>
-                  <Card variant="default" className="p-4 flex flex-col gap-1">
-                    <span className="text-xs text-[var(--accent)] font-bold uppercase">Multi-Database</span>
-                    <span className="text-xs text-[var(--muted)] font-medium">Oracle, Postgres, MSSQL, MySQL</span>
+                  <Card variant="default" className="p-4 flex flex-col gap-1 border-[var(--border)]">
+                    <span className="text-xs text-[var(--secondary)] font-bold uppercase">Multi-Database</span>
+                    <span className="text-xs text-[var(--text-secondary)]">Oracle, Postgres, MSSQL, MySQL</span>
                   </Card>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-                  <Button href="/skills" variant="primary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                <div className="flex flex-wrap items-center justify-center gap-4 pt-2 font-mono text-xs">
+                  <Button href="/skills" variant="primary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />} className="font-bold">
                     Explore Technical Skills Matrix
                   </Button>
-                  <Button href="/experience" variant="outline" size="md">
+                  <Button href="/experience" variant="outline" size="md" className="font-semibold border-[var(--border)]">
                     View Experience Timeline
                   </Button>
                 </div>
               </Card>
             ) : (
-              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {certifications.map((cert, idx) => (
-                  <StaggerItem key={cert.id || idx}>
-                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full">
+                  <StaggerScrollItem key={cert.id || idx}>
+                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full border-[var(--border)] transition-all duration-200">
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3">
-                          <Badge variant="primary" size="sm">
+                          <Badge variant="primary" size="sm" className="font-mono text-xs">
                             {cert.category || 'Certification'}
                           </Badge>
                           {cert.issueDate && (
-                            <span className="text-xs text-[var(--muted)] flex items-center gap-1">
+                            <span className="text-xs text-[var(--muted)] font-mono flex items-center gap-1">
                               <Calendar className="h-3 w-3" /> {cert.issueDate}
                             </span>
                           )}
@@ -146,7 +150,7 @@ export default function CertificationsPage() {
                         </h3>
 
                         {cert.issuer && (
-                          <p className="text-xs font-semibold text-[var(--primary)] mt-1">
+                          <p className="text-xs font-semibold text-[var(--primary)] mt-1 font-mono">
                             Issued by {cert.issuer}
                           </p>
                         )}
@@ -170,7 +174,7 @@ export default function CertificationsPage() {
                             <Button
                               variant="outline"
                               size="sm"
-                              className="w-full"
+                              className="w-full font-mono border-[var(--border)]"
                               rightIcon={<ExternalLink className="h-3.5 w-3.5" />}
                             >
                               Verify Credential
@@ -179,9 +183,9 @@ export default function CertificationsPage() {
                         </div>
                       )}
                     </Card>
-                  </StaggerItem>
+                  </StaggerScrollItem>
                 ))}
-              </StaggerContainer>
+              </StaggerScrollContainer>
             )}
           </Container>
         </Section>

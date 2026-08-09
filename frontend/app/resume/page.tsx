@@ -41,24 +41,30 @@ export default function ResumePage() {
       {/* Page Banner - Hidden during print */}
       <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient print:hidden">
         <Container size="xl">
-          <FadeUp>
-            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
-              <Badge variant="primary" icon={<FileText className="h-3.5 w-3.5" />}>
-                CURRICULUM VITAE
-              </Badge>
-              <Badge variant="success" icon={<ShieldCheck className="h-3.5 w-3.5 text-[var(--success)]" />}>
-                VERIFIED RELEASE ENGINEER
-              </Badge>
-            </div>
+          <div className="flex flex-col gap-3">
+            <FadeUp delay={0.1}>
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <Badge variant="primary" icon={<FileText className="h-3.5 w-3.5" />}>
+                  CURRICULUM VITAE
+                </Badge>
+                <Badge variant="success" icon={<ShieldCheck className="h-3.5 w-3.5 text-[var(--success)]" />}>
+                  VERIFIED RELEASE ENGINEER
+                </Badge>
+              </div>
+            </FadeUp>
 
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
-                <Heading level={1} size="display" gradient>
-                  Shrinath Bhosale
-                </Heading>
-                <p className="mt-2 text-base md:text-lg text-[var(--muted)] max-w-2xl leading-relaxed">
-                  Release Engineer | DevOps & Production Support Specialist (5 Years IT Experience)
-                </p>
+                <FadeUp delay={0.2}>
+                  <Heading level={1} size="display" gradient>
+                    Shrinath Bhosale
+                  </Heading>
+                </FadeUp>
+                <FadeUp delay={0.3}>
+                  <p className="mt-2 text-base md:text-lg text-[var(--muted)] max-w-2xl leading-relaxed">
+                    Release Engineer | DevOps & Production Support Specialist (5 Years IT Experience)
+                  </p>
+                </FadeUp>
               </div>
 
               {/* Action Triggers */}
@@ -84,7 +90,7 @@ export default function ResumePage() {
                 </Button>
               </div>
             </div>
-          </FadeUp>
+          </div>
         </Container>
       </Section>
 

@@ -68,43 +68,53 @@ export default function ExperiencePage() {
       {/* Page Banner */}
       <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient">
         <Container size="xl">
-          <FadeUp>
-            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
-              <Badge variant="primary" icon={<Briefcase className="h-3.5 w-3.5" />}>
-                CAREER HISTORY
-              </Badge>
-              <Badge variant="success">5 YEARS TOTAL EXPERIENCE</Badge>
-            </div>
-            <Heading level={1} size="display" gradient>
-              Professional Experience Timeline
-            </Heading>
-            <p className="mt-3 text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
-              Detailed career breakdown spanning Enterprise Release Engineering, DevOps CI/CD Automation, and L2 Production Operations across BFSI clients.
-            </p>
+          <div className="flex flex-col gap-3">
+            <FadeUp delay={0.1}>
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <Badge variant="primary" icon={<Briefcase className="h-3.5 w-3.5" />}>
+                  CAREER HISTORY
+                </Badge>
+                <Badge variant="success">5 YEARS TOTAL EXPERIENCE</Badge>
+              </div>
+            </FadeUp>
+
+            <FadeUp delay={0.2}>
+              <Heading level={1} size="display" gradient>
+                Professional Experience Timeline
+              </Heading>
+            </FadeUp>
+
+            <FadeUp delay={0.3}>
+              <p className="text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
+                Detailed career breakdown spanning Enterprise Release Engineering, DevOps CI/CD Automation, and L2 Production Operations across BFSI clients.
+              </p>
+            </FadeUp>
 
             {/* Statistics Bar */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--primary)]">5 Yrs</span>
-                <span className="text-[var(--muted)]">IT Experience</span>
+            <FadeUp delay={0.4}>
+              <div className="mt-6 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl text-[var(--primary)]">5 Yrs</span>
+                  <span className="text-[var(--muted)]">IT Experience</span>
+                </div>
+                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl text-[var(--success)]">2 Yrs</span>
+                  <span className="text-[var(--muted)]">Release Engineering & DevOps</span>
+                </div>
+                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl text-[var(--secondary)]">3 Yrs</span>
+                  <span className="text-[var(--muted)]">Production Support</span>
+                </div>
+                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl text-amber-500">0 Failure</span>
+                  <span className="text-[var(--muted)]">Critical Release Failures</span>
+                </div>
               </div>
-              <div className="h-4 w-px bg-[var(--border)]" />
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--success)]">2 Yrs</span>
-                <span className="text-[var(--muted)]">Release Engineering & DevOps</span>
-              </div>
-              <div className="h-4 w-px bg-[var(--border)]" />
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--secondary)]">3 Yrs</span>
-                <span className="text-[var(--muted)]">Production Support</span>
-              </div>
-              <div className="h-4 w-px bg-[var(--border)]" />
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-amber-500">0 Failure</span>
-                <span className="text-[var(--muted)]">Critical Release Failures</span>
-              </div>
-            </div>
-          </FadeUp>
+            </FadeUp>
+          </div>
         </Container>
       </Section>
 

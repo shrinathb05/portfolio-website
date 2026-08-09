@@ -23,16 +23,16 @@ export function ParticleBackground({
   density = 'standard',
   className = '',
 }: ParticleBackgroundProps) {
-  const count = density === 'hero' ? 48 : density === 'standard' ? 28 : 16;
+  const count = density === 'hero' ? 40 : density === 'standard' ? 24 : 14;
 
   const particles = useMemo(() => {
     const list: Particle[] = [];
     const colors = [
-      'bg-[#38BDF8]', // muted sky blue
-      'bg-white', // soft white
-      'bg-[#6366F1]', // subtle indigo
-      'bg-[#22D3EE]', // subtle cyan
-      'bg-[#38BDF8]', // muted sky (repeated for weight)
+      'bg-[#8B5CF6] dark:bg-[#8B5CF6]', // Violet Primary Accent
+      'bg-[#2DD4BF] dark:bg-[#2DD4BF]', // Mint / Teal Secondary Accent
+      'bg-[#94A3B8] dark:bg-[#94A3B8]', // Muted Slate
+      'bg-[#CBD5E1] dark:bg-[#CBD5E1]', // Secondary Text Slate
+      'bg-[#8B5CF6] dark:bg-[#8B5CF6]', // Violet Primary Accent
     ];
 
     // Seed pseudo-random placement to be deterministic across renders
@@ -44,10 +44,10 @@ export function ParticleBackground({
 
       const randomLeft = Math.abs(seed1 % 1) * 98 + 1; // 1% to 99%
       const randomTop = Math.abs(seed2 % 1) * 98 + 1; // 1% to 99%
-      const randomSize = Math.abs(seed3 % 1) > 0.7 ? 3 : Math.abs(seed3 % 1) > 0.35 ? 2 : 1;
-      const baseOpacity = 0.1 + Math.abs(seed4 % 1) * 0.25;
-      const peakOpacity = baseOpacity + 0.3 + Math.abs(seed1 % 1) * 0.3;
-      const duration = 4.5 + Math.abs(seed2 % 1) * 5; // 4.5s to 9.5s
+      const randomSize = Math.abs(seed3 % 1) > 0.75 ? 3 : Math.abs(seed3 % 1) > 0.4 ? 2 : 1;
+      const baseOpacity = 0.12 + Math.abs(seed4 % 1) * 0.2;
+      const peakOpacity = baseOpacity + 0.25 + Math.abs(seed1 % 1) * 0.25;
+      const duration = 5 + Math.abs(seed2 % 1) * 5; // 5s to 10s
       const delay = Math.abs(seed3 % 1) * 6; // 0s to 6s
       const colorClass = colors[i % colors.length];
 

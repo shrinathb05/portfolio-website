@@ -48,40 +48,50 @@ export default function CertificationsPage() {
       {/* Page Banner */}
       <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient">
         <Container size="xl">
-          <FadeUp>
-            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
-              <Badge variant="primary" icon={<Award className="h-3.5 w-3.5" />}>
-                PROFESSIONAL CREDENTIALS
-              </Badge>
-              <Badge variant="success" icon={<ShieldCheck className="h-3.5 w-3.5 text-[var(--success)]" />}>
-                VERIFIED EXPERTISE
-              </Badge>
-            </div>
-            <Heading level={1} size="display" gradient>
-              Certifications & Credentials
-            </Heading>
-            <p className="mt-3 text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
-              Technical qualifications, enterprise domain training, and ongoing professional development in release engineering, DevOps, and database operations.
-            </p>
+          <div className="flex flex-col gap-3">
+            <FadeUp delay={0.1}>
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <Badge variant="primary" icon={<Award className="h-3.5 w-3.5" />}>
+                  PROFESSIONAL CREDENTIALS
+                </Badge>
+                <Badge variant="success" icon={<ShieldCheck className="h-3.5 w-3.5 text-[var(--success)]" />}>
+                  VERIFIED EXPERTISE
+                </Badge>
+              </div>
+            </FadeUp>
+
+            <FadeUp delay={0.2}>
+              <Heading level={1} size="display" gradient>
+                Certifications & Credentials
+              </Heading>
+            </FadeUp>
+
+            <FadeUp delay={0.3}>
+              <p className="text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
+                Technical qualifications, enterprise domain training, and ongoing professional development in release engineering, DevOps, and database operations.
+              </p>
+            </FadeUp>
 
             {/* Metrics Bar */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--primary)]">{certifications.length}</span>
-                <span className="text-[var(--muted)]">Formal Certifications</span>
+            <FadeUp delay={0.4}>
+              <div className="mt-6 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl text-[var(--primary)]">{certifications.length}</span>
+                  <span className="text-[var(--muted)]">Formal Certifications</span>
+                </div>
+                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl text-[var(--success)]">5 Yrs</span>
+                  <span className="text-[var(--muted)]">IT Industry Experience</span>
+                </div>
+                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl text-[var(--secondary)]">100%</span>
+                  <span className="text-[var(--muted)]">ITIL & CAB Compliance</span>
+                </div>
               </div>
-              <div className="h-4 w-px bg-[var(--border)]" />
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--success)]">5 Yrs</span>
-                <span className="text-[var(--muted)]">IT Industry Experience</span>
-              </div>
-              <div className="h-4 w-px bg-[var(--border)]" />
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--secondary)]">100%</span>
-                <span className="text-[var(--muted)]">ITIL & CAB Compliance</span>
-              </div>
-            </div>
-          </FadeUp>
+            </FadeUp>
+          </div>
         </Container>
       </Section>
 

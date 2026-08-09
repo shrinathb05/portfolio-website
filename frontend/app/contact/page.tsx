@@ -127,22 +127,30 @@ export default function ContactPage() {
       {/* Page Banner */}
       <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient relative overflow-hidden">
         <Container size="xl">
-          <FadeUp>
-            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
-              <Badge variant="accent" icon={<Mail className="h-3.5 w-3.5" />}>
-                DIRECT COMMUNICATION
-              </Badge>
-              <Badge variant="success" icon={<span className="h-2 w-2 rounded-full bg-[var(--success)] animate-pulse" />}>
-                AVAILABLE FOR OPPORTUNITIES
-              </Badge>
-            </div>
-            <Heading level={1} size="display" gradient>
-              Get In Touch
-            </Heading>
-            <p className="mt-3 text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
-              Open for Release Engineering, DevOps Automation, and L2 Production Support opportunities. Send a message or connect directly through professional channels.
-            </p>
-          </FadeUp>
+          <div className="flex flex-col gap-3">
+            <FadeUp delay={0.1}>
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <Badge variant="accent" icon={<Mail className="h-3.5 w-3.5" />}>
+                  DIRECT COMMUNICATION
+                </Badge>
+                <Badge variant="success" icon={<span className="h-2 w-2 rounded-full bg-[var(--success)] animate-pulse" />}>
+                  AVAILABLE FOR OPPORTUNITIES
+                </Badge>
+              </div>
+            </FadeUp>
+
+            <FadeUp delay={0.2}>
+              <Heading level={1} size="display" gradient>
+                Get In Touch
+              </Heading>
+            </FadeUp>
+
+            <FadeUp delay={0.3}>
+              <p className="text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
+                Open for Release Engineering, DevOps Automation, and L2 Production Support opportunities. Send a message or connect directly through professional channels.
+              </p>
+            </FadeUp>
+          </div>
         </Container>
       </Section>
 

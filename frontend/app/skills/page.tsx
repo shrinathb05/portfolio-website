@@ -107,38 +107,48 @@ export default function SkillsPage() {
       {/* Page Banner */}
       <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient">
         <Container size="xl">
-          <FadeUp>
-            <div className="flex items-center gap-2 mb-3 font-mono text-xs">
-              <Badge variant="primary" icon={<Code2 className="h-3.5 w-3.5" />}>
-                TECHNICAL COMPETENCIES
-              </Badge>
-              <Badge variant="secondary">VERIFIED STACK</Badge>
-            </div>
-            <Heading level={1} size="display" gradient>
-              Technical Skills & Tooling
-            </Heading>
-            <p className="mt-3 text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
-              Comprehensive technical capabilities across release engineering, CI/CD automation, cloud platforms, database deployments, and operations scripting.
-            </p>
+          <div className="flex flex-col gap-3">
+            <FadeUp delay={0.1}>
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <Badge variant="primary" icon={<Code2 className="h-3.5 w-3.5" />}>
+                  TECHNICAL COMPETENCIES
+                </Badge>
+                <Badge variant="secondary">VERIFIED STACK</Badge>
+              </div>
+            </FadeUp>
+
+            <FadeUp delay={0.2}>
+              <Heading level={1} size="display" gradient>
+                Technical Skills & Tooling
+              </Heading>
+            </FadeUp>
+
+            <FadeUp delay={0.3}>
+              <p className="text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
+                Comprehensive technical capabilities across release engineering, CI/CD automation, cloud platforms, database deployments, and operations scripting.
+              </p>
+            </FadeUp>
 
             {/* Metrics Bar */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--primary)]">10</span>
-                <span className="text-[var(--muted)]">Technical Domains</span>
+            <FadeUp delay={0.4}>
+              <div className="mt-6 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl text-[var(--primary)]">10</span>
+                  <span className="text-[var(--muted)]">Technical Domains</span>
+                </div>
+                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl text-[var(--success)]">4 DBs</span>
+                  <span className="text-[var(--muted)]">Oracle, Postgres, MySQL, MSSQL</span>
+                </div>
+                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-xl text-[var(--secondary)]">2 CI/CD</span>
+                  <span className="text-[var(--muted)]">Jenkins & HCL DevOps</span>
+                </div>
               </div>
-              <div className="h-4 w-px bg-[var(--border)]" />
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--success)]">4 DBs</span>
-                <span className="text-[var(--muted)]">Oracle, Postgres, MySQL, MSSQL</span>
-              </div>
-              <div className="h-4 w-px bg-[var(--border)]" />
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl text-[var(--secondary)]">2 CI/CD</span>
-                <span className="text-[var(--muted)]">Jenkins & HCL DevOps</span>
-              </div>
-            </div>
-          </FadeUp>
+            </FadeUp>
+          </div>
         </Container>
       </Section>
 

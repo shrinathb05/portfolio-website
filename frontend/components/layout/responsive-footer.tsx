@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Terminal, Code2, Globe, Share2, Heart } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { Badge } from '@/components/ui/badge';
-import { ScrollToTop } from '@/components/ui/scroll-to-top';
 
 export function ResponsiveFooter() {
   return (
@@ -82,9 +81,6 @@ export function ResponsiveFooter() {
           </div>
         </div>
       </Container>
-
-      {/* Floating Scroll to Top Action Button */}
-      <ScrollToTop />
     </footer>
   );
 }

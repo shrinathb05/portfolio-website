@@ -19,7 +19,7 @@ export function ScrollToTop() {
         setScrollProgress(progress);
       }
 
-      if (currentScrollY > 300) {
+      if (currentScrollY > 250) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
@@ -39,16 +39,16 @@ export function ScrollToTop() {
       behavior: 'smooth',
     });
 
-    // Reset scrolling animation indicator after reaching top
     const checkTop = setInterval(() => {
       if (window.scrollY <= 10) {
         setIsScrollingUp(false);
         clearInterval(checkTop);
       }
-    }, 100);
+    }, 80);
   };
 
-  const radius = 18;
+  // Math for 52px viewBox circle ring around 48px button
+  const radius = 22;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (scrollProgress / 100) * circumference;
 
@@ -56,45 +56,57 @@ export function ScrollToTop() {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: 20 }}
+          initial={{ opacity: 0, scale: 0.85, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 20 }}
+          exit={{ opacity: 0, scale: 0.85, y: 20 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-6 right-6 z-[1300]"
+          className="fixed bottom-6 right-6 z-[9999]"
         >
-          <button
-            onClick={scrollToTop}
-            aria-label="Scroll back to top"
-            className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface-elevated)] text-[var(--text)] border border-[var(--border)] shadow-xl hover:bg-[var(--surface)] hover:border-[var(--primary)] hover:shadow-2xl hover:shadow-[var(--primary)]/20 transition-all duration-200 cursor-pointer focus-ring"
-          >
-            {/* Circular Scroll Progress Ring */}
-            <svg className="absolute inset-0 h-12 w-12 -rotate-90 pointer-events-none" viewBox="0 0 44 44">
+          <div className="relative flex items-center justify-center group">
+            {/* SVG Circular Scroll Progress Ring */}
+            <svg
+              className="absolute h-[54px] w-[54px] -rotate-90 pointer-events-none drop-shadow-md"
+              viewBox="0 0 52 52"
+            >
+              {/* Outer Track Ring */}
               <circle
-                cx="22"
-                cy="22"
+                cx="26"
+                cy="26"
                 r={radius}
-                className="stroke-[var(--border)] fill-none"
+                className="stroke-[var(--border)] fill-none opacity-40"
                 strokeWidth="2.5"
               />
+              {/* Animated Progress Circle */}
               <circle
-                cx="22"
-                cy="22"
+                cx="26"
+                cy="26"
                 r={radius}
                 className="stroke-[var(--primary)] fill-none transition-all duration-150"
-                strokeWidth="2.5"
+                strokeWidth="3"
                 strokeDasharray={circumference}
                 strokeDashoffset={strokeDashoffset}
                 strokeLinecap="round"
               />
             </svg>
 
-            {/* Icon State: Spinning Loader when scrolling up, ArrowUp when idle */}
-            {isScrollingUp ? (
-              <Loader2 className="h-5 w-5 animate-spin text-[var(--primary)] z-10" />
-            ) : (
-              <ArrowUp className="h-5 w-5 text-[var(--text)] group-hover:text-[var(--primary)] group-hover:-translate-y-0.5 transition-all z-10" />
-            )}
-          </button>
+            {/* Core Action Button */}
+            <button
+              onClick={scrollToTop}
+              aria-label="Scroll back to top"
+              className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface-elevated)] text-[var(--text)] border border-[var(--border)] shadow-2xl shadow-black/70 hover:bg-[var(--surface)] hover:border-[var(--primary)] hover:shadow-[var(--primary)]/30 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer focus-ring z-10"
+            >
+              {isScrollingUp ? (
+                <Loader2 className="h-5 w-5 animate-spin text-[var(--primary)] shrink-0" />
+              ) : (
+                <ArrowUp className="h-5 w-5 text-[var(--text)] group-hover:text-[var(--primary)] group-hover:-translate-y-0.5 transition-all shrink-0" />
+              )}
+            </button>
+
+            {/* Floating Tooltip Banner */}
+            <span className="absolute right-14 px-2.5 py-1 rounded-md bg-[var(--surface-elevated)] text-[var(--text)] text-[11px] font-mono font-semibold border border-[var(--border)] shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+              Back to top
+            </span>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

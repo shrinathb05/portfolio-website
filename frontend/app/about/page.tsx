@@ -34,6 +34,7 @@ import { getProfile, getSummary, Profile, Summary } from '@/services/profile';
 import { getEducation, EducationItem } from '@/services/experience';
 
 import { ParticleBackground } from '@/components/ui/particle-background';
+import { FloatingTerminal } from '@/components/ui/floating-terminal';
 
 export default function AboutPage() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -101,8 +102,9 @@ export default function AboutPage() {
       {/* SECTION 1: HERO */}
       <Section spacing="lg" className="border-b border-[var(--border)] bg-radial-gradient py-16 md:py-24">
         <Container size="xl">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div className="flex flex-col items-start gap-5 max-w-3xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Column (7 Cols): About Content */}
+            <div className="lg:col-span-7 flex flex-col items-start gap-5">
               <FadeUp delay={0.1}>
                 <div className="flex items-center gap-2 font-mono text-xs">
                   <Badge variant="primary" icon={<User className="h-3.5 w-3.5" />}>
@@ -147,38 +149,10 @@ export default function AboutPage() {
               </FadeUp>
             </div>
 
-            {/* Quick Profile Fact Card */}
-            <FadeUp delay={0.5} className="w-full md:w-80 shrink-0">
-              <Card variant="glass" className="p-6 flex flex-col gap-4 border-[var(--border)] shadow-xl">
-                <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-[var(--secondary)] text-white flex items-center justify-center font-bold text-lg">
-                    SB
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-base text-[var(--text)]">Shrinath Bhosale</h3>
-                    <p className="text-xs text-[var(--muted)] font-mono">Dombivli, Thane, India</p>
-                  </div>
-                </div>
-                <div className="space-y-2 pt-2 text-xs font-mono border-t border-[var(--border)]">
-                  <div className="flex justify-between">
-                    <span className="text-[var(--muted)]">Total Experience:</span>
-                    <span className="font-semibold text-[var(--text)]">5 Years IT</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[var(--muted)]">DevOps & Release:</span>
-                    <span className="font-semibold text-[var(--primary)]">2 Years</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[var(--muted)]">Production Support:</span>
-                    <span className="font-semibold text-[var(--secondary)]">3 Years</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[var(--muted)]">Domain Focus:</span>
-                    <span className="font-semibold text-[var(--success)]">BFSI Applications</span>
-                  </div>
-                </div>
-              </Card>
-            </FadeUp>
+            {/* Right Column (5 Cols): Floating Developer Terminal Window */}
+            <div className="lg:col-span-5 w-full flex justify-center">
+              <FloatingTerminal />
+            </div>
           </div>
         </Container>
       </Section>

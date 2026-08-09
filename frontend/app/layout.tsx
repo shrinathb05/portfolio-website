@@ -4,6 +4,7 @@ import './globals.css';
 import { ThemeProvider } from '@/providers/theme-provider';
 import { ToastProvider } from '@/providers/toast-provider';
 import { AuthProvider } from '@/contexts/auth-context';
+import { ScrollToTop } from '@/components/ui/scroll-to-top';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-sans',
@@ -156,7 +157,10 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <ToastProvider>
-            <AuthProvider>{children}</AuthProvider>
+            <AuthProvider>
+              {children}
+              <ScrollToTop />
+            </AuthProvider>
           </ToastProvider>
         </ThemeProvider>
       </body>

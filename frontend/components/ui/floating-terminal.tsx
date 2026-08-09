@@ -1,0 +1,191 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+
+export function FloatingTerminal() {
+  const shouldReduceMotion = useReducedMotion();
+  const fullCommand = 'whoami';
+  const [typedCommand, setTypedCommand] = useState(() => (shouldReduceMotion ? 'whoami' : ''));
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    let currentIndex = 0;
+    const interval = setInterval(() => {
+      if (currentIndex <= fullCommand.length) {
+        setTypedCommand(fullCommand.slice(0, currentIndex));
+        currentIndex++;
+      } else {
+        clearInterval(interval);
+      }
+    }, 90);
+
+    return () => clearInterval(interval);
+  }, [shouldReduceMotion]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      className="w-full max-w-lg mx-auto"
+    >
+      <motion.div
+        animate={
+          shouldReduceMotion
+            ? {}
+            : {
+                y: [0, -6, 0],
+              }
+        }
+        transition={{
+          duration: 5,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+        whileHover={{
+          y: -4,
+          scale: 1.01,
+        }}
+        className="rounded-2xl bg-[#0F1420] border border-[var(--border)] hover:border-[#8B5CF6]/40 shadow-2xl shadow-black/50 hover:shadow-[#8B5CF6]/10 transition-all duration-300 overflow-hidden font-mono text-xs"
+      >
+        {/* Terminal Header Bar */}
+        <div className="bg-[#151B29] px-4 py-3 border-b border-[var(--border)] flex items-center justify-between select-none">
+          <div className="flex items-center gap-2">
+            <span className="h-3 w-3 rounded-full bg-[#FB7185] inline-block shadow-sm" />
+            <span className="h-3 w-3 rounded-full bg-[#FBBF24] inline-block shadow-sm" />
+            <span className="h-3 w-3 rounded-full bg-[#4ADE80] inline-block shadow-sm" />
+          </div>
+          <div className="text-[11px] text-[#94A3B8] font-semibold tracking-wide flex items-center gap-1.5">
+            <span className="text-[#8B5CF6]">~</span>
+            <span>/release-engineering</span>
+          </div>
+          <div className="w-12" /> {/* Spacer for centering */}
+        </div>
+
+        {/* Terminal Body */}
+        <div className="p-5 md:p-6 space-y-4 text-[#F8FAFC] leading-relaxed">
+          {/* Command 1: whoami */}
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="text-[#2DD4BF] font-bold">$</span>
+              <span className="text-[#F8FAFC] font-semibold">{typedCommand}</span>
+              {typedCommand.length < fullCommand.length && (
+                <span className="h-4 w-2 bg-[#8B5CF6] animate-pulse inline-block" />
+              )}
+            </div>
+            {typedCommand.length >= fullCommand.length && (
+              <motion.p
+                initial={{ opacity: 0, x: -4 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.2 }}
+                className="text-[#94A3B8] pl-4 font-semibold"
+              >
+                shrinath@production
+              </motion.p>
+            )}
+          </div>
+
+          {/* Command 2: role */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4, duration: 0.3 }}
+            className="space-y-1 pt-1"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-[#2DD4BF] font-bold">$</span>
+              <span className="text-[#F8FAFC] font-semibold">role</span>
+            </div>
+            <p className="text-[#8B5CF6] pl-4 font-bold">
+              Release Engineer / DevOps Specialist
+            </p>
+          </motion.div>
+
+          {/* Command 3: skills */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.6, duration: 0.3 }}
+            className="space-y-1 pt-1"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-[#2DD4BF] font-bold">$</span>
+              <span className="text-[#F8FAFC] font-semibold">skills</span>
+            </div>
+            <div className="flex flex-wrap gap-2 pl-4 pt-1">
+              {['CI/CD', 'Cloud', 'Automation', 'Database Ops', 'SRE'].map((skill) => (
+                <span
+                  key={skill}
+                  className="px-2 py-0.5 rounded-md bg-[#151B29] border border-[#8B5CF6]/20 text-[11px] text-[#2DD4BF] font-medium"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Command 4: status */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.8, duration: 0.3 }}
+            className="space-y-1 pt-1"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-[#2DD4BF] font-bold">$</span>
+              <span className="text-[#F8FAFC] font-semibold">status</span>
+            </div>
+            <div className="pl-4 flex items-center gap-2 text-[#4ADE80] font-bold">
+              <span className="h-2 w-2 rounded-full bg-[#4ADE80] animate-pulse" />
+              <span>SYSTEMS OPERATIONAL</span>
+            </div>
+          </motion.div>
+
+          {/* Command 5: uptime */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 1.0, duration: 0.3 }}
+            className="space-y-1 pt-1"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-[#2DD4BF] font-bold">$</span>
+              <span className="text-[#F8FAFC] font-semibold">uptime</span>
+            </div>
+            <p className="text-[#CBD5E1] pl-4 font-bold">99.9% Production Availability</p>
+          </motion.div>
+
+          {/* Command 6: echo */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 1.2, duration: 0.3 }}
+            className="space-y-1 pt-1"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-[#2DD4BF] font-bold">$</span>
+              <span className="text-[#F8FAFC] font-semibold">echo &quot;Ship. Monitor. Improve.&quot;</span>
+            </div>
+            <p className="text-[#2DD4BF] pl-4 italic font-semibold">
+              &quot;Ship. Monitor. Improve.&quot;
+            </p>
+          </motion.div>
+
+          {/* Active Prompt Line with Blinking Cursor */}
+          <div className="flex items-center gap-2 pt-2 text-[#94A3B8]">
+            <span className="text-[#8B5CF6] font-bold">release-engineer@shrinath:~$</span>
+            <span className="h-4 w-2 bg-[#2DD4BF] animate-pulse inline-block" />
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}

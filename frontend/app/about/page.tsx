@@ -158,7 +158,7 @@ export default function AboutPage() {
       </Section>
 
       {/* SECTION 2: PROFESSIONAL STORY */}
-      <Section id="story" spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06]">
+      <Section id="story" spacing="md" className="border-b border-[var(--border)]">
         <Container size="xl">
           <ScrollReveal>
             <div className="flex flex-col gap-3 mb-10">
@@ -179,7 +179,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Left 2 Cols: Story Paragraphs */}
               <div className="lg:col-span-2 space-y-6 text-base text-[var(--muted)] leading-relaxed">
-                <p className="p-6 rounded-3xl bg-[#0f1420]/65 border border-white/[0.12] text-[var(--text)] font-medium backdrop-blur-2xl shadow-lg">
+                <p className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--card-border)] text-[var(--text)] font-medium backdrop-blur-2xl shadow-[var(--glass-shadow)]">
                   {summary?.fullSummary}
                 </p>
                 <p>
@@ -192,7 +192,7 @@ export default function AboutPage() {
 
               {/* Right Col: Key Highlights List */}
               <div className="space-y-4">
-                <h3 className="font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
+                <h3 className="font-bold text-xs uppercase tracking-wider text-[#6F5AE8] dark:text-slate-400 font-mono">
                   Core Highlights
                 </h3>
                 <div className="flex flex-col gap-3">
@@ -214,7 +214,7 @@ export default function AboutPage() {
       </Section>
 
       {/* SECTION 3: PROFESSIONAL FOCUS AREAS */}
-      <Section id="focus" spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-slate-50/50 dark:bg-white/[0.01]">
+      <Section id="focus" spacing="md" className="border-b border-[var(--border)]">
         <Container size="xl">
           <ScrollReveal>
             <div className="flex flex-col gap-3 mb-12">
@@ -234,7 +234,7 @@ export default function AboutPage() {
                 <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full transition-all duration-200">
                   <div className="flex flex-col gap-4">
                     <div className="flex items-center justify-between gap-4">
-                      <div className="p-3 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08]">
+                      <div className="p-3 rounded-2xl bg-white/60 dark:bg-white/[0.04] border border-[var(--border)] text-[#8B78FA] dark:text-blue-400">
                         {area.icon}
                       </div>
                       <Badge variant="outline" className="font-mono text-xs">{area.badge}</Badge>
@@ -252,7 +252,7 @@ export default function AboutPage() {
       </Section>
 
       {/* SECTION 4: EDUCATION & LANGUAGES */}
-      <Section id="education" spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06]">
+      <Section id="education" spacing="md" className="border-b border-[var(--border)]">
         <Container size="xl">
           <ScrollReveal>
             <div className="flex flex-col gap-3 mb-10">
@@ -276,8 +276,8 @@ export default function AboutPage() {
                     <p className="text-xs text-[var(--muted)]">{edu.institution}</p>
                   </div>
                 </div>
-                <div className="mt-2 pt-3 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between text-xs font-mono">
-                  <span className="text-[var(--muted)]">{edu.location}</span>
+                <div className="mt-2 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono">
+                  <span className="text-[var(--muted)] font-medium">{edu.location}</span>
                   <Badge variant="success">{edu.score}</Badge>
                 </div>
               </Card>

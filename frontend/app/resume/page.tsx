@@ -115,7 +115,7 @@ export default function ResumePage() {
 
             {/* 1. Professional Summary */}
             <section className="space-y-3">
-              <Heading level={2} size="h3" className="border-b border-slate-200/80 dark:border-white/[0.08] pb-2 print:text-black print:border-gray-300 font-mono text-sm uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              <Heading level={2} size="h3" className="border-b border-[var(--border)] pb-2 print:text-black print:border-gray-300 font-mono text-sm uppercase tracking-wider text-[#6F5AE8] dark:text-blue-400">
                 Professional Summary
               </Heading>
               <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed print:text-black">
@@ -125,11 +125,11 @@ export default function ResumePage() {
 
             {/* 2. Core Experience Summary */}
             <section className="space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-2 print:border-gray-300">
-                <Heading level={2} size="h3" className="print:text-black font-mono text-sm uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              <div className="flex items-center justify-between border-b border-[var(--border)] pb-2 print:border-gray-300">
+                <Heading level={2} size="h3" className="print:text-black font-mono text-sm uppercase tracking-wider text-[#6F5AE8] dark:text-blue-400">
                   Work Experience
                 </Heading>
-                <Link href="/experience" className="text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 hover:underline print:hidden flex items-center gap-1">
+                <Link href="/experience" className="text-xs font-mono font-semibold text-[#6F5AE8] dark:text-blue-400 hover:underline print:hidden flex items-center gap-1">
                   View Full Timeline <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
@@ -140,7 +140,7 @@ export default function ResumePage() {
                   <h3 className="font-bold text-base text-[var(--text)] print:text-black">
                     Release Engineer — Micropoint Computers Ltd (Client: L&T Finance)
                   </h3>
-                  <span className="text-xs text-blue-600 dark:text-blue-400 font-mono print:text-gray-600">
+                  <span className="text-xs text-[#8B78FA] dark:text-blue-400 font-mono print:text-gray-600">
                     May 2024 – Present | Dombivli, Thane
                   </span>
                 </div>
@@ -158,7 +158,7 @@ export default function ResumePage() {
                   <h3 className="font-bold text-base text-[var(--text)] print:text-black">
                     Technical Support Engineer (L2) — Clover InfoTech (Client: YES Bank)
                   </h3>
-                  <span className="text-xs text-blue-600 dark:text-blue-400 font-mono print:text-gray-600">
+                  <span className="text-xs text-[#8B78FA] dark:text-blue-400 font-mono print:text-gray-600">
                     March 2023 – May 2024 | Dombivli, Thane
                   </span>
                 </div>
@@ -175,7 +175,7 @@ export default function ResumePage() {
                   <h3 className="font-bold text-base text-[var(--text)] print:text-black">
                     Assistant System Analyst — C-edge Technologies
                   </h3>
-                  <span className="text-xs text-blue-600 dark:text-blue-400 font-mono print:text-gray-600">
+                  <span className="text-xs text-[#8B78FA] dark:text-blue-400 font-mono print:text-gray-600">
                     March 2021 – February 2023 | Dombivli, Thane
                   </span>
                 </div>
@@ -189,11 +189,11 @@ export default function ResumePage() {
 
             {/* 3. Technical Skills Summary */}
             <section className="space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-2 print:border-gray-300">
-                <Heading level={2} size="h3" className="print:text-black font-mono text-sm uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              <div className="flex items-center justify-between border-b border-[var(--border)] pb-2 print:border-gray-300">
+                <Heading level={2} size="h3" className="print:text-black font-mono text-sm uppercase tracking-wider text-[#6F5AE8] dark:text-blue-400">
                   Technical Matrix
                 </Heading>
-                <Link href="/skills" className="text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 hover:underline print:hidden flex items-center gap-1">
+                <Link href="/skills" className="text-xs font-mono font-semibold text-[#6F5AE8] dark:text-blue-400 hover:underline print:hidden flex items-center gap-1">
                   View All Skills <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
@@ -201,26 +201,26 @@ export default function ResumePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm">
                 <div>
                   <span className="font-bold text-[var(--text)] block print:text-black">CI/CD & Release Tools:</span>
-                  <span className="text-slate-600 dark:text-slate-400 font-mono text-xs print:text-gray-700">Jenkins, HCL DevOps, Git, GitHub, ITIL, CAB</span>
+                  <span className="text-[var(--muted)] font-mono text-xs print:text-gray-700">Jenkins, HCL DevOps, Git, GitHub, ITIL, CAB</span>
                 </div>
                 <div>
                   <span className="font-bold text-[var(--text)] block print:text-black">Databases & Querying:</span>
-                  <span className="text-slate-600 dark:text-slate-400 font-mono text-xs print:text-gray-700">Oracle, PostgreSQL, MySQL, MSSQL, SQL</span>
+                  <span className="text-[var(--muted)] font-mono text-xs print:text-gray-700">Oracle, PostgreSQL, MySQL, MSSQL, SQL</span>
                 </div>
                 <div>
                   <span className="font-bold text-[var(--text)] block print:text-black">Operating Systems & Scripting:</span>
-                  <span className="text-slate-600 dark:text-slate-400 font-mono text-xs print:text-gray-700">Linux (Ubuntu), Unix, Bash Shell Scripting</span>
+                  <span className="text-[var(--muted)] font-mono text-xs print:text-gray-700">Linux (Ubuntu), Unix, Bash Shell Scripting</span>
                 </div>
                 <div>
                   <span className="font-bold text-[var(--text)] block print:text-black">Operations & Access:</span>
-                  <span className="text-slate-600 dark:text-slate-400 font-mono text-xs print:text-gray-700">CA Autosys, FTP/SFTP, ServiceDesk, WinSCP, Putty</span>
+                  <span className="text-[var(--muted)] font-mono text-xs print:text-gray-700">CA Autosys, FTP/SFTP, ServiceDesk, WinSCP, Putty</span>
                 </div>
               </div>
             </section>
 
             {/* 4. Education Summary */}
             <section className="space-y-3">
-              <Heading level={2} size="h3" className="border-b border-slate-200/80 dark:border-white/[0.08] pb-2 print:text-black print:border-gray-300 font-mono text-sm uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              <Heading level={2} size="h3" className="border-b border-[var(--border)] pb-2 print:text-black print:border-gray-300 font-mono text-sm uppercase tracking-wider text-[#6F5AE8] dark:text-blue-400">
                 Education
               </Heading>
               <div className="space-y-2 text-xs md:text-sm font-mono">
@@ -229,18 +229,18 @@ export default function ResumePage() {
                   <span className="text-emerald-600 dark:text-emerald-400 font-bold print:text-black">80.04%</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-600 dark:text-slate-400 print:text-gray-700">12th HSC (Maharashtra State Board)</span>
-                  <span className="text-slate-600 dark:text-slate-400 font-semibold print:text-gray-700">65.00%</span>
+                  <span className="text-[var(--muted)] print:text-gray-700">12th HSC (Maharashtra State Board)</span>
+                  <span className="text-[var(--muted)] font-semibold print:text-gray-700">65.00%</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-600 dark:text-slate-400 print:text-gray-700">10th SSC (Maharashtra State Board)</span>
-                  <span className="text-slate-600 dark:text-slate-400 font-semibold print:text-gray-700">79.00%</span>
+                  <span className="text-[var(--muted)] print:text-gray-700">10th SSC (Maharashtra State Board)</span>
+                  <span className="text-[var(--muted)] font-semibold print:text-gray-700">79.00%</span>
                 </div>
               </div>
             </section>
 
             {/* Print Footer Action Bar - Hidden during print */}
-            <div className="pt-6 border-t border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-4 print:hidden font-mono">
+            <div className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4 print:hidden font-mono">
               <Button
                 href="/DevOpsEngineer.pdf"
                 download="Shrinath_Bhosale_Release_Engineer.pdf"

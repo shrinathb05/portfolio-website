@@ -49,21 +49,22 @@ export function FloatingTerminal() {
           y: -4,
           scale: 1.01,
         }}
-        className="rounded-3xl bg-[#080b1f]/75 backdrop-blur-3xl border border-white/[0.14] hover:border-[#8B5CF6]/50 shadow-[0_24px_60px_rgba(0,0,0,0.6)] hover:shadow-[0_0_32px_rgba(139,92,246,0.3)] ring-1 ring-inset ring-white/[0.08] transition-all duration-300 overflow-hidden font-mono text-xs relative"
+        className="rounded-3xl bg-white/75 dark:bg-[#080b1f]/75 backdrop-blur-3xl border border-[rgba(139,120,250,0.25)] dark:border-white/[0.14] hover:border-[#8B78FA]/60 shadow-[0_24px_60px_rgba(139,120,250,0.15)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.6)] hover:shadow-[0_0_32px_rgba(139,120,250,0.35)] ring-1 ring-inset ring-white/80 dark:ring-white/[0.08] transition-all duration-300 overflow-hidden font-mono text-xs relative p-2"
       >
-        {/* Terminal Header Bar */}
-        <div className="bg-[#0f1420]/80 px-4 py-3 border-b border-white/[0.1] flex items-center justify-between select-none backdrop-blur-md">
-          <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-rose-500/90 inline-block shadow-[0_0_6px_rgba(244,63,94,0.6)]" />
-            <span className="h-3 w-3 rounded-full bg-amber-400/90 inline-block shadow-[0_0_6px_rgba(251,191,36,0.6)]" />
-            <span className="h-3 w-3 rounded-full bg-emerald-400/90 inline-block shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
+        <div className="rounded-2xl bg-[#0f121d] border border-white/10 overflow-hidden">
+          {/* Terminal Header Bar */}
+          <div className="bg-[#171b2b] px-4 py-3 border-b border-white/[0.1] flex items-center justify-between select-none backdrop-blur-md">
+            <div className="flex items-center gap-2">
+              <span className="h-3 w-3 rounded-full bg-rose-500/90 inline-block shadow-[0_0_6px_rgba(244,63,94,0.6)]" />
+              <span className="h-3 w-3 rounded-full bg-amber-400/90 inline-block shadow-[0_0_6px_rgba(251,191,36,0.6)]" />
+              <span className="h-3 w-3 rounded-full bg-emerald-400/90 inline-block shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
+            </div>
+            <div className="text-[11px] text-slate-400 font-semibold tracking-wide flex items-center gap-1.5">
+              <span className="text-[#8B78FA]">~</span>
+              <span>/release-engineering</span>
+            </div>
+            <div className="w-12" /> {/* Spacer for centering */}
           </div>
-          <div className="text-[11px] text-slate-400 font-semibold tracking-wide flex items-center gap-1.5">
-            <span className="text-blue-400">~</span>
-            <span>/release-engineering</span>
-          </div>
-          <div className="w-12" /> {/* Spacer for centering */}
-        </div>
 
         {/* Terminal Body */}
         <div className="p-5 md:p-6 space-y-4 text-[#F8FAFC] leading-relaxed">
@@ -185,7 +186,8 @@ export function FloatingTerminal() {
             <span className="h-4 w-2 bg-cyan-400 animate-pulse inline-block shrink-0" />
           </div>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
+  </motion.div>
   );
 }

@@ -1,15 +1,17 @@
 'use client';
 
-/**
- * Custom hook with permanent dark-mode configuration.
- */
+import { useTheme as useNextTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
+
 export function useTheme() {
+  const { theme, setTheme } = useNextTheme();
+
   return {
     theme: 'dark',
-    setTheme: () => {},
+    setTheme,
     resolvedTheme: 'dark',
-    systemTheme: 'dark',
     isDark: true,
     toggleTheme: () => {},
+    mounted: true,
   };
 }

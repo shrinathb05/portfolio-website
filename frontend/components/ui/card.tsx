@@ -27,15 +27,15 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 
     const variants = {
       default:
-        'bg-[#0f1420]/65 backdrop-blur-2xl border border-white/[0.1] shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] ring-1 ring-inset ring-white/[0.06] text-[var(--text)]',
+        'bg-[var(--surface)] backdrop-blur-2xl border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] ring-1 ring-inset ring-white/[0.06] text-[var(--text)]',
       outline:
-        'bg-white/[0.03] backdrop-blur-xl border border-white/[0.12] text-[var(--text)]',
+        'bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] text-[var(--text)]',
       glass:
-        'bg-white/[0.06] backdrop-blur-3xl border border-white/[0.15] shadow-[0_16px_48px_0_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/[0.1] text-[var(--text)]',
+        'bg-[var(--surface-elevated)] backdrop-blur-3xl border border-white/[0.1] shadow-[0_16px_48px_0_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/[0.1] text-[var(--text)]',
       floating:
-        'bg-[#151b29]/75 backdrop-blur-3xl border border-white/[0.16] shadow-[0_20px_60px_0_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/[0.08] text-[var(--text)]',
+        'bg-[var(--surface-elevated)] backdrop-blur-3xl border border-white/[0.1] shadow-[0_20px_60px_0_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/[0.08] text-[var(--text)]',
       subtle:
-        'bg-white/[0.03] backdrop-blur-md border border-white/[0.08] text-[var(--text)]',
+        'bg-white/[0.03] backdrop-blur-md border border-white/[0.06] text-[var(--text)]',
     };
 
     const hoverMotion = isHoverable

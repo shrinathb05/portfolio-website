@@ -4,30 +4,16 @@
  */
 
 export const colors = {
-  dark: {
-    background: '#050816',
-    surface: '#080B1F',
-    card: '#0F1420',
-    border: 'rgba(255, 255, 255, 0.1)',
-    primary: '#4F7CFF',
-    primaryHover: '#3B66EB',
-    secondary: '#8B5CF6',
-    accent: '#20D4BF',
-    text: '#F8FAFC',
-    muted: '#94A3B8',
-  },
-  light: {
-    background: '#050816',
-    surface: '#080B1F',
-    card: '#0F1420',
-    border: 'rgba(255, 255, 255, 0.1)',
-    primary: '#4F7CFF',
-    primaryHover: '#3B66EB',
-    secondary: '#8B5CF6',
-    accent: '#20D4BF',
-    text: '#F8FAFC',
-    muted: '#94A3B8',
-  },
+  background: '#050816',
+  surface: '#080B1F',
+  card: '#0F1420',
+  border: 'rgba(255, 255, 255, 0.1)',
+  primary: '#4F7CFF',
+  primaryHover: '#3B66EB',
+  secondary: '#8B5CF6',
+  accent: '#20D4BF',
+  text: '#F8FAFC',
+  muted: '#94A3B8',
 } as const;
 
 export const spacing = {

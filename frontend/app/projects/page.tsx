@@ -100,7 +100,7 @@ export default function ProjectsPage() {
       <ResponsiveHeader />
 
       {/* Header Banner */}
-      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero relative overflow-hidden">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-hero relative overflow-hidden">
         <Container size="xl">
           <div className="flex flex-col gap-3">
             <FadeUp delay={0.1}>
@@ -126,7 +126,7 @@ export default function ProjectsPage() {
 
             {/* Statistics Row */}
             <FadeUp delay={0.4}>
-              <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-white/[0.08] text-xs sm:text-sm font-mono">
+              <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-[var(--border)] text-xs sm:text-sm font-mono">
                 <div className="flex items-center gap-2">
                   <span className="font-extrabold text-lg sm:text-xl text-blue-400">{projectData.meta.total}</span>
                   <span className="text-[var(--muted)]">Projects & Systems</span>
@@ -270,10 +270,10 @@ export default function ProjectsPage() {
                     <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full transition-all duration-200">
                       <div>
                         {/* Cover Image Illustration */}
-                        <div className="h-44 w-full rounded-2xl bg-slate-100/70 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.08] flex items-center justify-center relative overflow-hidden mb-5 group backdrop-blur-sm">
-                          <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/10 to-violet-600/10 opacity-50 group-hover:opacity-100 transition-opacity" />
-                          <div className="flex flex-col items-center gap-2 text-slate-500 dark:text-slate-400 z-10 font-mono">
-                            <Code2 className="h-8 w-8 text-blue-500 dark:text-blue-400 group-hover:scale-110 transition-transform" />
+                        <div className="h-44 w-full rounded-2xl bg-[#EDE9FE]/50 dark:bg-white/[0.02] border border-[var(--border)] flex items-center justify-center relative overflow-hidden mb-5 group backdrop-blur-sm">
+                          <div className="absolute inset-0 bg-gradient-to-tr from-[#6F5AE8]/10 to-[#8B78FA]/10 dark:from-blue-600/10 dark:to-violet-600/10 opacity-50 group-hover:opacity-100 transition-opacity" />
+                          <div className="flex flex-col items-center gap-2 text-[var(--text)] z-10 font-mono">
+                            <Code2 className="h-8 w-8 text-[#4F39F6] dark:text-blue-400 group-hover:scale-110 transition-transform" />
                             <span className="text-xs font-bold text-[var(--text)]">{project.category}</span>
                           </div>
                           {project.isFeatured && (
@@ -284,7 +284,7 @@ export default function ProjectsPage() {
                         </div>
 
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <h3 className="font-extrabold text-lg text-[var(--text)] tracking-tight hover:text-blue-500 transition-colors">
+                          <h3 className="font-extrabold text-lg text-[var(--text)] tracking-tight hover:text-[#4F39F6] dark:hover:text-blue-400 transition-colors">
                             {project.title}
                           </h3>
                         </div>
@@ -303,10 +303,10 @@ export default function ProjectsPage() {
                       </div>
 
                       {/* Card Footer Action Buttons */}
-                      <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                        <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                      <div className="mt-6 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                        <div className="flex items-center gap-3 text-[var(--muted)] font-medium">
                           <span className="flex items-center gap-1"><Star className="h-3.5 w-3.5 text-amber-500" /> {project.starsCount}</span>
-                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5 text-blue-500 dark:text-blue-400" /> {project.forksCount}</span>
+                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5 text-[#4F39F6] dark:text-blue-400" /> {project.forksCount}</span>
                         </div>
 
                         <div className="flex items-center gap-1.5">
@@ -335,8 +335,8 @@ export default function ProjectsPage() {
                   <StaggerScrollItem key={project.id}>
                     <Card variant="default" isHoverable className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all duration-200">
                       <div className="flex flex-col md:flex-row items-start md:items-center gap-4 flex-1">
-                        <div className="h-16 w-16 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] shrink-0 flex items-center justify-center text-blue-500 dark:text-blue-400 font-bold">
-                          <Code2 className="h-8 w-8 text-blue-500 dark:text-blue-400" />
+                        <div className="h-16 w-16 rounded-2xl bg-[#EDE9FE] dark:bg-white/[0.04] border border-[#C4B8FD]/60 dark:border-white/[0.08] shrink-0 flex items-center justify-center text-[#4F39F6] dark:text-blue-400 font-bold">
+                          <Code2 className="h-8 w-8 text-[#4F39F6] dark:text-blue-400" />
                         </div>
                         <div className="flex flex-col gap-1">
                           <div className="flex items-center gap-2">
@@ -354,10 +354,10 @@ export default function ProjectsPage() {
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap md:flex-col items-end justify-between gap-3 shrink-0 pt-4 md:pt-0 border-t md:border-t-0 border-slate-200/80 dark:border-white/[0.08] font-mono text-xs">
-                        <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                      <div className="flex flex-wrap md:flex-col items-end justify-between gap-3 shrink-0 pt-4 md:pt-0 border-t md:border-t-0 border-[var(--border)] font-mono text-xs">
+                        <div className="flex items-center gap-3 text-[var(--muted)] font-medium">
                           <span className="flex items-center gap-1"><Star className="h-3.5 w-3.5 text-amber-500" /> {project.starsCount}</span>
-                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5 text-blue-500 dark:text-blue-400" /> {project.forksCount}</span>
+                          <span className="flex items-center gap-1"><GitFork className="h-3.5 w-3.5 text-[#4F39F6] dark:text-blue-400" /> {project.forksCount}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <a href={project.githubUrl} target="_blank" rel="noreferrer">

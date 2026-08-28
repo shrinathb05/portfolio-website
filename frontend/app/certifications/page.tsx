@@ -46,7 +46,7 @@ export default function CertificationsPage() {
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-hero">
         <Container size="xl">
           <div className="flex flex-col gap-3">
             <FadeUp delay={0.1}>
@@ -74,7 +74,7 @@ export default function CertificationsPage() {
 
             {/* Metrics Bar */}
             <FadeUp delay={0.4}>
-              <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-white/[0.08] text-xs sm:text-sm font-mono">
+              <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-[var(--border)] text-xs sm:text-sm font-mono">
                 <div className="flex items-center gap-2">
                   <span className="font-extrabold text-lg sm:text-xl text-blue-400">{certifications.length}</span>
                   <span className="text-[var(--muted)]">Formal Certifications</span>
@@ -115,18 +115,18 @@ export default function CertificationsPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full text-left pt-4 border-t border-slate-200/80 dark:border-white/[0.08] font-mono text-xs relative z-10">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full text-left pt-4 border-t border-[var(--border)] font-mono text-xs relative z-10">
                   <Card variant="default" className="p-4 flex flex-col gap-1">
-                    <span className="text-xs text-blue-600 dark:text-blue-400 font-bold uppercase">Release Pipeline</span>
-                    <span className="text-xs text-slate-700 dark:text-slate-300">Jenkins & HCL DevOps</span>
+                    <span className="text-xs text-[#4F39F6] dark:text-blue-400 font-bold uppercase">Release Pipeline</span>
+                    <span className="text-xs text-[var(--text)] font-semibold">Jenkins & HCL DevOps</span>
                   </Card>
                   <Card variant="default" className="p-4 flex flex-col gap-1">
                     <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold uppercase">Governance</span>
-                    <span className="text-xs text-slate-700 dark:text-slate-300">ITIL RFC & CAB Checkpoints</span>
+                    <span className="text-xs text-[var(--text)] font-semibold">ITIL RFC & CAB Checkpoints</span>
                   </Card>
                   <Card variant="default" className="p-4 flex flex-col gap-1">
-                    <span className="text-xs text-purple-600 dark:text-purple-400 font-bold uppercase">Multi-Database</span>
-                    <span className="text-xs text-slate-700 dark:text-slate-300">Oracle, Postgres, MSSQL, MySQL</span>
+                    <span className="text-xs text-[#6F5AE8] dark:text-purple-400 font-bold uppercase">Multi-Database</span>
+                    <span className="text-xs text-[var(--text)] font-semibold">Oracle, Postgres, MSSQL, MySQL</span>
                   </Card>
                 </div>
 
@@ -150,8 +150,8 @@ export default function CertificationsPage() {
                             {cert.category || 'Certification'}
                           </Badge>
                           {cert.issueDate && (
-                            <span className="text-xs text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1">
-                              <Calendar className="h-3 w-3 text-blue-500 dark:text-blue-400" /> {cert.issueDate}
+                            <span className="text-xs text-[var(--muted)] font-mono font-medium flex items-center gap-1">
+                              <Calendar className="h-3 w-3 text-[#4F39F6] dark:text-blue-400" /> {cert.issueDate}
                             </span>
                           )}
                         </div>
@@ -161,7 +161,7 @@ export default function CertificationsPage() {
                         </h3>
 
                         {cert.issuer && (
-                          <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 mt-1 font-mono">
+                          <p className="text-xs font-semibold text-[#4F39F6] dark:text-blue-400 mt-1 font-mono">
                             Issued by {cert.issuer}
                           </p>
                         )}
@@ -173,14 +173,14 @@ export default function CertificationsPage() {
                         )}
 
                         {cert.credentialId && (
-                          <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-3">
+                          <p className="text-xs font-mono text-[var(--muted)] font-medium mt-3">
                             ID: {cert.credentialId}
                           </p>
                         )}
                       </div>
 
                       {cert.credentialUrl && (
-                        <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/[0.08]">
+                        <div className="mt-6 pt-4 border-t border-[var(--border)]">
                           <a href={cert.credentialUrl} target="_blank" rel="noreferrer">
                             <Button
                               variant="outline"

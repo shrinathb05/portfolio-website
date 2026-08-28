@@ -125,7 +125,7 @@ export default function ContactPage() {
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero relative overflow-hidden">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-hero relative overflow-hidden">
         <Container size="xl">
           <div className="flex flex-col gap-3">
             <FadeUp delay={0.1}>
@@ -178,14 +178,14 @@ export default function ContactPage() {
                   <StaggerScrollItem>
                     <Card variant="default" isHoverable className="p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 transition-all duration-200">
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <div className="p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] text-blue-400 shrink-0 border border-white/[0.08]">
+                        <div className="p-2.5 sm:p-3 rounded-2xl bg-[#F3F0FF] dark:bg-white/[0.04] text-[#6F5AE8] dark:text-blue-400 shrink-0 border border-[#C4B8FD]/50 dark:border-white/[0.08]">
                           <Mail className="h-5 w-5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs text-slate-400 font-mono font-medium truncate">Direct Email</p>
+                          <p className="text-xs text-[var(--muted)] font-mono font-bold truncate">Direct Email</p>
                           <a
                             href={`mailto:${contactData?.email || 'bhosaleshri05@gmail.com'}`}
-                            className="font-bold text-xs sm:text-sm text-[var(--text)] hover:text-blue-400 transition-colors font-mono truncate block"
+                            className="font-bold text-xs sm:text-sm text-[var(--text)] hover:text-[#4F39F6] dark:hover:text-blue-400 transition-colors font-mono truncate block"
                           >
                             {contactData?.email || 'bhosaleshri05@gmail.com'}
                           </a>
@@ -198,7 +198,7 @@ export default function ContactPage() {
                         aria-label="Copy email address"
                         className="shrink-0 h-9 w-9"
                       >
-                        {copiedEmail ? <CheckCircle2 className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4 text-blue-400" />}
+                        {copiedEmail ? <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-4 w-4 text-[#4F39F6] dark:text-blue-400" />}
                       </Button>
                     </Card>
                   </StaggerScrollItem>
@@ -206,11 +206,11 @@ export default function ContactPage() {
                   {/* Location Card */}
                   <StaggerScrollItem>
                     <Card variant="default" isHoverable className="p-4 sm:p-5 flex items-center gap-3 transition-all duration-200">
-                      <div className="p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] text-emerald-400 shrink-0 border border-white/[0.08]">
+                      <div className="p-2.5 sm:p-3 rounded-2xl bg-[#EDE9FE] dark:bg-white/[0.04] text-emerald-600 dark:text-emerald-400 shrink-0 border border-[#C4B8FD]/50 dark:border-white/[0.08]">
                         <MapPin className="h-5 w-5" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs text-slate-400 font-mono font-medium truncate">Location</p>
+                        <p className="text-xs text-[var(--muted)] font-mono font-bold truncate">Location</p>
                         <p className="font-bold text-xs sm:text-sm text-[var(--text)] truncate">
                           {contactData?.location || 'Dombivli, Thane, India'}
                         </p>
@@ -222,11 +222,11 @@ export default function ContactPage() {
                   <StaggerScrollItem>
                     <Card variant="default" isHoverable className="p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 transition-all duration-200">
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <div className="p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] text-blue-400 shrink-0 border border-white/[0.08]">
+                        <div className="p-2.5 sm:p-3 rounded-2xl bg-[#EDE9FE] dark:bg-white/[0.04] text-[#4F39F6] dark:text-blue-400 shrink-0 border border-[#C4B8FD]/50 dark:border-white/[0.08]">
                           <Share2 className="h-5 w-5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs text-slate-400 font-mono font-medium truncate">LinkedIn Network</p>
+                          <p className="text-xs text-[var(--muted)] font-mono font-bold truncate">LinkedIn Network</p>
                           <p className="font-bold text-xs sm:text-sm text-[var(--text)] font-mono truncate">shrinathbhosale05</p>
                         </div>
                       </div>
@@ -245,11 +245,11 @@ export default function ContactPage() {
                   <StaggerScrollItem>
                     <Card variant="default" isHoverable className="p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 transition-all duration-200">
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <div className="p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] text-purple-400 shrink-0 border border-white/[0.08]">
+                        <div className="p-2.5 sm:p-3 rounded-2xl bg-[#EDE9FE] dark:bg-white/[0.04] text-[#4F39F6] dark:text-purple-400 shrink-0 border border-[#C4B8FD]/50 dark:border-white/[0.08]">
                           <Code2 className="h-5 w-5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs text-slate-400 font-mono font-medium truncate">GitHub Repository</p>
+                          <p className="text-xs text-[var(--muted)] font-mono font-bold truncate">GitHub Repository</p>
                           <p className="font-bold text-xs sm:text-sm text-[var(--text)] font-mono truncate">shrinathb05</p>
                         </div>
                       </div>

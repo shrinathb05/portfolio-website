@@ -103,7 +103,7 @@ export default function ProblemsPage() {
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-hero">
         <Container size="xl">
           <div className="flex flex-col gap-3">
             <FadeUp delay={0.1}>
@@ -131,7 +131,7 @@ export default function ProblemsPage() {
 
             {/* Statistics Bar */}
             <FadeUp delay={0.4}>
-              <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-white/[0.08] text-xs sm:text-sm font-mono">
+              <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-[var(--border)] text-xs sm:text-sm font-mono">
                 <div className="flex items-center gap-2">
                   <span className="font-extrabold text-lg sm:text-xl text-blue-400">{problemData.meta.total}</span>
                   <span className="text-[var(--muted)]">RCA Case Studies</span>
@@ -241,7 +241,7 @@ export default function ProblemsPage() {
                           </span>
                         </div>
 
-                        <h3 className="font-bold text-base md:text-lg text-[var(--text)] tracking-tight leading-snug hover:text-blue-500 transition-colors">
+                        <h3 className="font-bold text-base md:text-lg text-[var(--text)] tracking-tight leading-snug hover:text-[#4F39F6] dark:hover:text-blue-500 transition-colors">
                           {problem.title}
                         </h3>
 
@@ -249,16 +249,16 @@ export default function ProblemsPage() {
                           {problem.shortDescription}
                         </p>
 
-                        <div className="mt-4 p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] font-mono text-xs">
-                          <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block mb-1">Root Cause:</span>
-                          <p className="text-slate-700 dark:text-slate-300 line-clamp-2">{problem.rootCause}</p>
+                        <div className="mt-4 p-3.5 rounded-2xl bg-white/70 dark:bg-white/[0.03] border border-[var(--border)] font-mono text-xs">
+                          <span className="text-[#6F5AE8] dark:text-slate-400 font-bold uppercase tracking-wider block mb-1">Root Cause:</span>
+                          <p className="text-[var(--text)] font-medium line-clamp-2 leading-relaxed">{problem.rootCause}</p>
                         </div>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between text-xs text-[var(--muted)] font-mono">
-                        <span className="flex items-center gap-1"><Code2 className="h-3.5 w-3.5 text-blue-500 dark:text-blue-400" /> {problem.category}</span>
+                      <div className="mt-6 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted)] font-mono">
+                        <span className="flex items-center gap-1 font-medium"><Code2 className="h-3.5 w-3.5 text-[#4F39F6] dark:text-blue-400" /> {problem.category}</span>
                         <Link href={`/problems/${problem.slug}`}>
-                          <span className="text-blue-600 dark:text-blue-400 font-bold flex items-center gap-1 hover:underline cursor-pointer">
+                          <span className="text-[#4F39F6] dark:text-blue-400 font-bold flex items-center gap-1 hover:underline cursor-pointer">
                             View RCA Details <ArrowRight className="h-3.5 w-3.5" />
                           </span>
                         </Link>

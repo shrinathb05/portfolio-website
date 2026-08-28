@@ -112,7 +112,7 @@ export default function BlogPostDetailPage({ params }: BlogPostPageProps) {
       <ResponsiveHeader />
 
       {/* Header Banner */}
-      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-hero">
         <Container size="xl">
           <div className="flex flex-col gap-4 max-w-4xl">
             <Link href="/blog" className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-colors w-fit">
@@ -121,11 +121,11 @@ export default function BlogPostDetailPage({ params }: BlogPostPageProps) {
 
             <div className="flex items-center gap-2 flex-wrap mt-2">
               <Badge variant="primary">{post.category}</Badge>
-              <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 font-mono">
-                <Clock className="h-3.5 w-3.5 text-blue-500 dark:text-blue-400" /> {post.readingTime}
+              <span className="text-xs text-[var(--muted)] font-medium flex items-center gap-1 font-mono">
+                <Clock className="h-3.5 w-3.5 text-[#4F39F6] dark:text-blue-400" /> {post.readingTime}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 font-mono">
-                <Calendar className="h-3.5 w-3.5 text-purple-500 dark:text-purple-400" /> Published {post.publishedAt}
+              <span className="text-xs text-[var(--muted)] font-medium flex items-center gap-1 font-mono">
+                <Calendar className="h-3.5 w-3.5 text-[#6F5AE8] dark:text-purple-400" /> Published {post.publishedAt}
               </span>
             </div>
 
@@ -137,13 +137,13 @@ export default function BlogPostDetailPage({ params }: BlogPostPageProps) {
               {post.excerpt}
             </p>
 
-            <div className="flex items-center gap-3 pt-4 border-t border-slate-200/80 dark:border-white/[0.08] mt-2">
-              <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-blue-600 to-violet-600 text-white font-bold text-xs flex items-center justify-center shrink-0 border border-white/20 shadow-md">
+            <div className="flex items-center gap-3 pt-4 border-t border-[var(--border)] mt-2">
+              <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#6F5AE8] to-[#8B78FA] dark:from-blue-600 dark:to-violet-600 text-white font-bold text-xs flex items-center justify-center shrink-0 border border-white/20 shadow-md">
                 SB
               </div>
               <div className="flex flex-col font-mono text-xs">
                 <span className="font-bold text-[var(--text)]">{post.author?.name || 'Shrinath Bhosale'}</span>
-                <span className="text-[10px] text-blue-600 dark:text-blue-400">{post.author?.role || 'Release Engineer & DevOps Specialist'}</span>
+                <span className="text-[10px] text-[#4F39F6] dark:text-blue-400 font-semibold">{post.author?.role || 'Release Engineer & DevOps Specialist'}</span>
               </div>
             </div>
           </div>
@@ -158,15 +158,15 @@ export default function BlogPostDetailPage({ params }: BlogPostPageProps) {
               {/* Main Article Body (8 Cols) */}
               <div className="lg:col-span-8 space-y-6">
                 <Card variant="default" className="p-6 md:p-10 space-y-6">
-                  <div className="prose dark:prose-invert max-w-none text-xs md:text-sm leading-relaxed text-[var(--text)] whitespace-pre-line">
+                  <div className="prose dark:prose-invert max-w-none text-xs md:text-sm leading-relaxed text-[var(--text)] whitespace-pre-line font-medium">
                     {post.content}
                   </div>
                 </Card>
 
                 {post.tags && post.tags.length > 0 && (
                   <div className="flex items-center gap-2 flex-wrap pt-4">
-                    <Tag className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono">Tags:</span>
+                    <Tag className="h-4 w-4 text-[#4F39F6] dark:text-slate-400" />
+                    <span className="text-xs font-bold text-[var(--text)] font-mono">Tags:</span>
                     {post.tags.map((t, idx) => (
                       <Badge key={idx} variant="outline" size="sm" className="font-mono text-xs">
                         #{t}
@@ -182,25 +182,25 @@ export default function BlogPostDetailPage({ params }: BlogPostPageProps) {
               {/* Sidebar (4 Cols) */}
               <div className="lg:col-span-4 flex flex-col gap-6">
                 <Card variant="default" className="p-6 flex flex-col gap-4 sticky top-24">
-                  <h3 className="font-bold text-base text-[var(--text)] border-b border-slate-200/80 dark:border-white/[0.08] pb-3 font-mono">
+                  <h3 className="font-bold text-base text-[var(--text)] border-b border-[var(--border)] pb-3 font-mono">
                     Article Overview
                   </h3>
                   <div className="space-y-3 text-xs font-mono">
                     <div>
-                      <span className="text-slate-500 dark:text-slate-400 block">Category</span>
-                      <span className="font-semibold text-[var(--text)]">{post.category}</span>
+                      <span className="text-[var(--muted)] font-medium block">Category</span>
+                      <span className="font-bold text-[var(--text)]">{post.category}</span>
                     </div>
                     <div>
-                      <span className="text-slate-500 dark:text-slate-400 block">Published Date</span>
-                      <span className="font-semibold text-[var(--text)]">{post.publishedAt}</span>
+                      <span className="text-[var(--muted)] font-medium block">Published Date</span>
+                      <span className="font-bold text-[var(--text)]">{post.publishedAt}</span>
                     </div>
                     <div>
-                      <span className="text-slate-500 dark:text-slate-400 block">Reading Time</span>
-                      <span className="font-semibold text-[var(--text)]">{post.readingTime}</span>
+                      <span className="text-[var(--muted)] font-medium block">Reading Time</span>
+                      <span className="font-bold text-[var(--text)]">{post.readingTime}</span>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-200/80 dark:border-white/[0.08]">
+                  <div className="pt-4 border-t border-[var(--border)]">
                     <Link href="/blog">
                       <Button variant="outline" size="sm" className="w-full" leftIcon={<ArrowLeft className="h-4 w-4" />}>
                         All Articles

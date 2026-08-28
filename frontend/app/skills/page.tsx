@@ -105,7 +105,7 @@ export default function SkillsPage() {
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-hero">
         <Container size="xl">
           <div className="flex flex-col gap-3">
             <FadeUp delay={0.1}>
@@ -181,7 +181,7 @@ export default function SkillsPage() {
 
               {/* Category Filter Chips */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-semibold shrink-0 mr-1">
+                <span className="text-xs text-[var(--muted)] font-mono font-bold shrink-0 mr-1">
                   CATEGORY:
                 </span>
                 {categoriesList.map((cat) => (
@@ -214,8 +214,8 @@ export default function SkillsPage() {
             ) : filteredCategories.length === 0 ? (
               /* Empty Search State */
               <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-8">
-                <div className="h-16 w-16 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] text-blue-500 dark:text-blue-400 flex items-center justify-center">
-                  <Search className="h-8 w-8 text-blue-500 dark:text-blue-400" />
+                <div className="h-16 w-16 rounded-2xl bg-[#EDE9FE] dark:bg-white/[0.04] border border-[#C4B8FD]/50 dark:border-white/[0.1] text-[#4F39F6] dark:text-blue-400 flex items-center justify-center">
+                  <Search className="h-8 w-8 text-[#4F39F6] dark:text-blue-400" />
                 </div>
                 <Heading level={3} size="h3">
                   No Matching Skills Found
@@ -225,7 +225,7 @@ export default function SkillsPage() {
                 </p>
                 <Button
                   variant="outline"
-                  leftIcon={<RotateCcw className="h-4 w-4 text-blue-500 dark:text-blue-400" />}
+                  leftIcon={<RotateCcw className="h-4 w-4 text-[#4F39F6] dark:text-blue-400" />}
                   onClick={handleResetFilters}
                   className="mt-2 font-mono"
                 >
@@ -239,7 +239,7 @@ export default function SkillsPage() {
                     <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full transition-all duration-200">
                       <div className="flex flex-col gap-4">
                         <div className="flex items-center gap-3">
-                          <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] shrink-0">
+                          <div className="p-2.5 rounded-2xl bg-[#EDE9FE] dark:bg-white/[0.04] border border-[#C4B8FD]/60 dark:border-white/[0.08] shrink-0">
                             {getCategoryIcon(cat.id)}
                           </div>
                           <h3 className="font-bold text-lg text-[var(--text)]">{cat.category}</h3>
@@ -260,7 +260,7 @@ export default function SkillsPage() {
 
             {/* Detailed Technical Skill Matrix */}
             <ScrollReveal>
-              <div className="mt-8 border-t border-slate-200/80 dark:border-white/[0.08] pt-12">
+              <div className="mt-8 border-t border-[var(--border)] pt-12">
                 <div className="flex flex-col gap-2 mb-8">
                   <Badge variant="primary" className="w-fit font-mono">DETAILED BREAKDOWN</Badge>
                   <Heading level={2} size="h2" gradient>
@@ -274,7 +274,7 @@ export default function SkillsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 font-mono text-xs">
                   {detailedDomains.map((domain, idx) => (
                     <Card key={idx} variant="default" className="p-5 flex flex-col gap-3">
-                      <div className="flex items-center gap-2 font-bold text-sm text-[var(--text)] pb-2 border-b border-slate-200/80 dark:border-white/[0.08] font-sans">
+                      <div className="flex items-center gap-2 font-bold text-sm text-[var(--text)] pb-2 border-b border-[var(--border)] font-sans">
                         {domain.icon}
                         <span>{domain.title}</span>
                       </div>

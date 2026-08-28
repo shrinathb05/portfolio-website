@@ -61,7 +61,7 @@ export function MobileNavigation({
                     <Terminal className="h-4 w-4 text-white" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-bold text-sm text-[var(--text)]">Shrinath Bhosale</span>
+                    <span className="font-bold text-sm text-white">Shrinath Bhosale</span>
                     <span className="text-[10px] text-blue-400 font-semibold font-mono uppercase">
                       Release Engineer & DevOps
                     </span>
@@ -72,7 +72,7 @@ export function MobileNavigation({
                   size="icon"
                   onClick={onClose}
                   aria-label="Close mobile menu"
-                  className="rounded-full text-slate-300 hover:text-white"
+                  className="rounded-full text-white hover:bg-white/[0.08]"
                 >
                   <X className="h-5 w-5" />
                 </Button>
@@ -107,8 +107,8 @@ export function MobileNavigation({
             </div>
 
             {/* Footer */}
-            <div className="pt-6 border-t border-white/[0.08] text-xs text-slate-400 flex flex-col gap-1 font-mono">
-              <p className="font-bold text-white">Shrinath Bhosale Portfolio</p>
+            <div className="pt-6 border-t border-[var(--border)] text-xs text-[var(--muted)] flex flex-col gap-1 font-mono">
+              <p className="font-bold text-[var(--text)]">Shrinath Bhosale Portfolio</p>
               <p className="opacity-70">Release Engineering & 24/7 Support</p>
             </div>
           </motion.div>

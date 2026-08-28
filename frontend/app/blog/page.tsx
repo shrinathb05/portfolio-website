@@ -206,7 +206,7 @@ export default function BlogPage() {
                     setSearchTerm(e.target.value);
                     setCurrentPage(1);
                   }}
-                  leftIcon={<Search className="h-4 w-4 text-[#4F39F6] dark:text-blue-400" />}
+                  leftIcon={<Search className="h-4 w-4 text-blue-400 shrink-0" />}
                   rightIcon={
                     searchTerm ? (
                       <button
@@ -215,7 +215,7 @@ export default function BlogPage() {
                           setCurrentPage(1);
                         }}
                         aria-label="Clear search input"
-                        className="hover:text-blue-500 transition-colors p-0.5 rounded"
+                        className="hover:text-white text-slate-400 transition-colors p-0.5 rounded"
                       >
                         <X className="h-4 w-4" />
                       </button>

@@ -174,7 +174,7 @@ export default function AdminProjectsPage() {
             placeholder="Filter projects by title or category..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            leftIcon={<Search className="h-4 w-4" />}
+            leftIcon={<Search className="h-4 w-4 text-blue-400" />}
           />
         </div>
         <Badge variant="primary">{filtered.length} Projects</Badge>

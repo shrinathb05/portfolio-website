@@ -159,13 +159,13 @@ export default function ProjectsPage() {
                   placeholder="Search projects, technologies, or keywords..."
                   value={searchTerm}
                   onChange={handleSearchChange}
-                  leftIcon={<Search className="h-4 w-4 text-blue-500 dark:text-blue-400" />}
+                  leftIcon={<Search className="h-4 w-4 text-blue-400 shrink-0" />}
                   rightIcon={
                     searchTerm ? (
                       <button
                         onClick={() => setSearchTerm('')}
                         aria-label="Clear search input"
-                        className="hover:text-blue-500 transition-colors p-0.5 rounded"
+                        className="hover:text-white text-slate-400 transition-colors p-0.5 rounded"
                       >
                         <X className="h-4 w-4" />
                       </button>

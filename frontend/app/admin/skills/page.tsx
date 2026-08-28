@@ -85,41 +85,47 @@ export default function AdminSkillsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <Heading level={1} size="h2">Technical Skills Management</Heading>
-          <p className="text-xs md:text-sm text-[var(--muted)]">Manage 10 technical domain matrices and skill badges.</p>
+          <Heading level={1} size="h2" gradient>Technical Skills Management</Heading>
+          <p className="text-xs md:text-sm text-slate-400">Manage technical domain matrices and skill badges.</p>
         </div>
-        <Button onClick={handleOpenAdd} leftIcon={<Plus className="h-4 w-4" />}>Add Skill Domain</Button>
+        <Button onClick={handleOpenAdd} leftIcon={<Plus className="h-4 w-4" />} className="font-bold shadow-lg shadow-indigo-500/25">Add Skill Domain</Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {categories.map((catItem) => (
-          <Card key={catItem.id} variant="default" className="p-5 flex flex-col justify-between">
+          <Card key={catItem.id} variant="default" className="p-5 flex flex-col justify-between bg-[#0a0f24]/80 border-white/[0.08] hover:border-blue-500/30">
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
-                <h3 className="font-bold text-sm text-[var(--text)]">{catItem.category}</h3>
-                <Badge variant="outline" size="sm">{catItem.skills.length} Skills</Badge>
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
+                <h3 className="font-extrabold text-sm text-white">{catItem.category}</h3>
+                <Badge variant="outline" size="sm" className="font-mono text-xs text-blue-400 border-blue-500/30">{catItem.skills.length} Skills</Badge>
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5 pt-1">
                 {catItem.skills.map((skill: string, idx: number) => (
-                  <Badge key={idx} variant="secondary" size="sm">{skill}</Badge>
+                  <span
+                    key={idx}
+                    className="px-2.5 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.1] text-xs text-cyan-300 font-mono font-medium shadow-sm"
+                  >
+                    {skill}
+                  </span>
                 ))}
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[var(--border)] flex justify-end gap-2">
+            <div className="mt-5 pt-3 border-t border-white/[0.08] flex justify-end gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => handleOpenEdit(catItem)}
                 leftIcon={<Edit2 className="h-3.5 w-3.5" />}
+                className="border-white/[0.12] hover:bg-white/[0.08]"
               >
                 Edit Domain
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-rose-500 hover:bg-rose-500/10"
+                className="text-rose-400 hover:text-rose-300 hover:bg-rose-500/10"
                 onClick={() => handleDelete(catItem.id, catItem.category)}
                 leftIcon={<Trash2 className="h-3.5 w-3.5" />}
               >
@@ -132,14 +138,14 @@ export default function AdminSkillsPage() {
 
       {/* Edit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <Card variant="default" className="w-full max-w-lg p-6 space-y-6 shadow-2xl relative">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <Heading level={2} size="h3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+          <Card variant="default" className="w-full max-w-lg p-6 space-y-6 shadow-2xl relative bg-[#0a0f24]/95 border-white/[0.14]">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+              <Heading level={2} size="h3" gradient>
                 {editingCategory ? 'Edit Skill Domain' : 'Add Skill Domain'}
               </Heading>
               <Button variant="ghost" size="icon" onClick={() => setIsModalOpen(false)}>
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5 text-slate-400 hover:text-white" />
               </Button>
             </div>
 
@@ -161,11 +167,11 @@ export default function AdminSkillsPage() {
                 required
               />
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-[var(--border)]">
-                <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
+              <div className="flex justify-end gap-3 pt-4 border-t border-white/[0.08]">
+                <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)} className="border-white/[0.12]">
                   Cancel
                 </Button>
-                <Button type="submit" leftIcon={<Save className="h-4 w-4" />}>
+                <Button type="submit" leftIcon={<Save className="h-4 w-4" />} className="font-bold shadow-lg shadow-indigo-500/25">
                   Save Skill Domain
                 </Button>
               </div>

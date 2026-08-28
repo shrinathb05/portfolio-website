@@ -155,46 +155,46 @@ export default function AdminProjectsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <Heading level={1} size="h2">
+          <Heading level={1} size="h2" gradient>
             Projects Management
           </Heading>
-          <p className="text-xs md:text-sm text-[var(--muted)]">
+          <p className="text-xs md:text-sm text-slate-400">
             Create, edit, search, and manage portfolio project showcases.
           </p>
         </div>
 
-        <Button onClick={handleOpenAdd} leftIcon={<Plus className="h-4 w-4" />}>
+        <Button onClick={handleOpenAdd} leftIcon={<Plus className="h-4 w-4" />} className="font-bold shadow-lg shadow-indigo-500/25">
           Add New Project
         </Button>
       </div>
 
-      <Card variant="default" className="p-4 flex items-center justify-between gap-4">
+      <Card variant="default" className="p-4 flex items-center justify-between gap-4 bg-[#0a0f24]/80 border-white/[0.08]">
         <div className="relative flex-1 max-w-md">
           <Input
             placeholder="Filter projects by title or category..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            leftIcon={<Search className="h-4 w-4" />}
+            leftIcon={<Search className="h-4 w-4 text-blue-400" />}
           />
         </div>
-        <Badge variant="primary">{filtered.length} Projects</Badge>
+        <Badge variant="primary" className="font-mono">{filtered.length} Projects</Badge>
       </Card>
 
       <div className="space-y-3">
         {filtered.map((item) => (
-          <Card key={item.id} variant="default" className="p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div className="space-y-1 flex-1">
+          <Card key={item.id} variant="default" className="p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-[#0a0f24]/80 border-white/[0.08] hover:border-blue-500/30">
+            <div className="space-y-1.5 flex-1">
               <div className="flex items-center gap-2">
-                <Badge variant="primary" size="sm">{item.category}</Badge>
-                {item.isFeatured && <Badge variant="success" size="sm">Featured</Badge>}
+                <Badge variant="primary" size="sm" className="font-mono text-xs">{item.category}</Badge>
+                {item.isFeatured && <Badge variant="success" size="sm" className="font-mono text-xs">Featured</Badge>}
               </div>
-              <h3 className="font-bold text-base text-[var(--text)]">{item.title}</h3>
-              <p className="text-xs text-[var(--muted)] line-clamp-1">{item.summary}</p>
+              <h3 className="font-extrabold text-base text-white">{item.title}</h3>
+              <p className="text-xs text-slate-400 line-clamp-1">{item.summary}</p>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
               <Link href="/projects" target="_blank">
-                <Button variant="ghost" size="sm" leftIcon={<ExternalLink className="h-3.5 w-3.5" />}>
+                <Button variant="ghost" size="sm" leftIcon={<ExternalLink className="h-3.5 w-3.5" />} className="text-slate-300 hover:text-white">
                   View Public
                 </Button>
               </Link>
@@ -203,13 +203,14 @@ export default function AdminProjectsPage() {
                 size="sm"
                 onClick={() => handleOpenEdit(item)}
                 leftIcon={<Edit2 className="h-3.5 w-3.5" />}
+                className="border-white/[0.12] hover:bg-white/[0.08]"
               >
                 Edit
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-rose-500 hover:text-rose-600 hover:bg-rose-500/10"
+                className="text-rose-400 hover:text-rose-300 hover:bg-rose-500/10"
                 onClick={() => handleDelete(item.id, item.title)}
                 leftIcon={<Trash2 className="h-3.5 w-3.5" />}
               >
@@ -222,14 +223,14 @@ export default function AdminProjectsPage() {
 
       {/* Edit / Add Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <Card variant="default" className="w-full max-w-xl p-6 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <Heading level={2} size="h3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+          <Card variant="default" className="w-full max-w-xl p-6 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto bg-[#0a0f24]/95 border-white/[0.14]">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 sticky top-0 bg-[#0a0f24] z-10 pt-1">
+              <Heading level={2} size="h3" gradient>
                 {editingProject ? 'Edit Project' : 'Add New Project'}
               </Heading>
               <Button variant="ghost" size="icon" onClick={() => setIsModalOpen(false)}>
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5 text-slate-400 hover:text-white" />
               </Button>
             </div>
 
@@ -281,18 +282,18 @@ export default function AdminProjectsPage() {
                   id="isFeatured"
                   checked={Boolean(formData.isFeatured)}
                   onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
-                  className="rounded border-[var(--border)] text-[var(--primary)] focus:ring-[var(--primary)]"
+                  className="rounded border-white/20 bg-white/5 text-blue-500 focus:ring-blue-500"
                 />
-                <label htmlFor="isFeatured" className="text-xs font-semibold text-[var(--text)]">
+                <label htmlFor="isFeatured" className="text-xs font-semibold text-white">
                   Highlight as Featured Showcase
                 </label>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-[var(--border)]">
-                <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
+              <div className="flex justify-end gap-3 pt-4 border-t border-white/[0.08] sticky bottom-0 bg-[#0a0f24] py-2">
+                <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)} className="border-white/[0.12]">
                   Cancel
                 </Button>
-                <Button type="submit" leftIcon={<Save className="h-4 w-4" />}>
+                <Button type="submit" leftIcon={<Save className="h-4 w-4" />} className="font-bold shadow-lg shadow-indigo-500/25">
                   Save Project
                 </Button>
               </div>

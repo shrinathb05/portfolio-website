@@ -1,22 +1,17 @@
 'use client';
 
 import { useTheme as useNextTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
 
-/**
- * Custom hook wrapping next-themes with helper flags.
- */
 export function useTheme() {
-  const { theme, setTheme, resolvedTheme, systemTheme } = useNextTheme();
-
-  const isDark = resolvedTheme === 'dark';
-  const toggleTheme = () => setTheme(isDark ? 'light' : 'dark');
+  const { theme, setTheme } = useNextTheme();
 
   return {
-    theme,
+    theme: 'dark',
     setTheme,
-    resolvedTheme,
-    systemTheme,
-    isDark,
-    toggleTheme,
+    resolvedTheme: 'dark',
+    isDark: true,
+    toggleTheme: () => {},
+    mounted: true,
   };
 }

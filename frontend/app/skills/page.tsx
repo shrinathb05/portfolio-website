@@ -105,7 +105,7 @@ export default function SkillsPage() {
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient">
+      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-hero">
         <Container size="xl">
           <div className="flex flex-col gap-3">
             <FadeUp delay={0.1}>
@@ -131,19 +131,19 @@ export default function SkillsPage() {
 
             {/* Metrics Bar */}
             <FadeUp delay={0.4}>
-              <div className="mt-6 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
+              <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-white/[0.08] text-xs sm:text-sm font-mono">
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-xl text-[var(--primary)]">10</span>
+                  <span className="font-extrabold text-lg sm:text-xl text-blue-400">10</span>
                   <span className="text-[var(--muted)]">Technical Domains</span>
                 </div>
-                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="hidden sm:block h-4 w-px bg-white/[0.1]" />
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-xl text-[var(--success)]">4 DBs</span>
+                  <span className="font-extrabold text-lg sm:text-xl text-emerald-400">4 DBs</span>
                   <span className="text-[var(--muted)]">Oracle, Postgres, MySQL, MSSQL</span>
                 </div>
-                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="hidden sm:block h-4 w-px bg-white/[0.1]" />
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-xl text-[var(--secondary)]">2 CI/CD</span>
+                  <span className="font-extrabold text-lg sm:text-xl text-purple-400">2 CI/CD</span>
                   <span className="text-[var(--muted)]">Jenkins & HCL DevOps</span>
                 </div>
               </div>
@@ -163,32 +163,32 @@ export default function SkillsPage() {
                   placeholder="Search technologies, tools, or categories..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  leftIcon={<Search className="h-4 w-4 text-[var(--primary)]" />}
+                  leftIcon={<Search className="h-4 w-4 text-blue-400 shrink-0" />}
                   rightIcon={
                     searchTerm ? (
                       <button
                         onClick={() => setSearchTerm('')}
                         aria-label="Clear search input"
-                        className="hover:text-[var(--text)] transition-colors p-0.5 rounded"
+                        className="hover:text-white text-slate-400 transition-colors p-0.5 rounded"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     ) : undefined
                   }
-                  className="w-full bg-[var(--surface-elevated)] border-[var(--border)] font-mono text-xs"
+                  className="w-full font-mono text-xs"
                 />
               </div>
 
               {/* Category Filter Chips */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-                <span className="text-xs text-[var(--muted)] font-mono font-semibold shrink-0 mr-1">
+                <span className="text-xs text-[var(--muted)] font-mono font-bold shrink-0 mr-1">
                   CATEGORY:
                 </span>
                 {categoriesList.map((cat) => (
                   <button key={cat} onClick={() => setSelectedCategory(cat)} className="shrink-0">
                     <Badge
                       variant={selectedCategory === cat ? 'primary' : 'outline'}
-                      className="cursor-pointer transition-all font-mono text-xs border-[var(--border)]"
+                      className="cursor-pointer transition-all font-mono text-xs"
                     >
                       {cat}
                     </Badge>
@@ -201,7 +201,7 @@ export default function SkillsPage() {
             {isLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                 {[1, 2, 3, 4].map((idx) => (
-                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4 border-[var(--border)]">
+                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4">
                     <Skeleton shape="text" className="w-1/2 h-6" />
                     <Skeleton shape="text" className="w-full h-4" />
                     <div className="flex gap-2 pt-2">
@@ -213,9 +213,9 @@ export default function SkillsPage() {
               </div>
             ) : filteredCategories.length === 0 ? (
               /* Empty Search State */
-              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-8 border-[var(--border)]">
-                <div className="h-16 w-16 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--primary)] flex items-center justify-center">
-                  <Search className="h-8 w-8 text-[var(--primary)]" />
+              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-8">
+                <div className="h-16 w-16 rounded-2xl bg-[#EDE9FE] dark:bg-white/[0.04] border border-[#C4B8FD]/50 dark:border-white/[0.1] text-[#4F39F6] dark:text-blue-400 flex items-center justify-center">
+                  <Search className="h-8 w-8 text-[#4F39F6] dark:text-blue-400" />
                 </div>
                 <Heading level={3} size="h3">
                   No Matching Skills Found
@@ -225,7 +225,7 @@ export default function SkillsPage() {
                 </p>
                 <Button
                   variant="outline"
-                  leftIcon={<RotateCcw className="h-4 w-4 text-[var(--primary)]" />}
+                  leftIcon={<RotateCcw className="h-4 w-4 text-[#4F39F6] dark:text-blue-400" />}
                   onClick={handleResetFilters}
                   className="mt-2 font-mono"
                 >
@@ -236,10 +236,10 @@ export default function SkillsPage() {
               <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                 {filteredCategories.map((cat) => (
                   <StaggerScrollItem key={cat.id}>
-                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full border-[var(--border)] transition-all duration-200">
+                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full transition-all duration-200">
                       <div className="flex flex-col gap-4">
                         <div className="flex items-center gap-3">
-                          <div className="p-2.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] shrink-0">
+                          <div className="p-2.5 rounded-2xl bg-[#EDE9FE] dark:bg-white/[0.04] border border-[#C4B8FD]/60 dark:border-white/[0.08] shrink-0">
                             {getCategoryIcon(cat.id)}
                           </div>
                           <h3 className="font-bold text-lg text-[var(--text)]">{cat.category}</h3>
@@ -263,7 +263,7 @@ export default function SkillsPage() {
               <div className="mt-8 border-t border-[var(--border)] pt-12">
                 <div className="flex flex-col gap-2 mb-8">
                   <Badge variant="primary" className="w-fit font-mono">DETAILED BREAKDOWN</Badge>
-                  <Heading level={2} size="h2">
+                  <Heading level={2} size="h2" gradient>
                     Complete Technical Matrix
                   </Heading>
                   <p className="text-sm text-[var(--muted)]">
@@ -273,14 +273,14 @@ export default function SkillsPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 font-mono text-xs">
                   {detailedDomains.map((domain, idx) => (
-                    <Card key={idx} variant="default" className="p-5 flex flex-col gap-3 border-[var(--border)]">
+                    <Card key={idx} variant="default" className="p-5 flex flex-col gap-3">
                       <div className="flex items-center gap-2 font-bold text-sm text-[var(--text)] pb-2 border-b border-[var(--border)] font-sans">
                         {domain.icon}
                         <span>{domain.title}</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {domain.skills.map((item, i) => (
-                          <Badge key={i} variant="outline" size="sm" className="font-mono border-[var(--border)]">
+                          <Badge key={i} variant="outline" size="sm" className="font-mono">
                             {item}
                           </Badge>
                         ))}
@@ -294,20 +294,21 @@ export default function SkillsPage() {
         </Section>
 
         {/* Navigation CTA */}
-        <Section spacing="lg" className="bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
+        <Section spacing="lg" className="bg-gradient-to-b from-transparent to-[var(--background)]">
           <Container size="lg">
-            <Card variant="glass" className="p-8 md:p-12 text-center flex flex-col items-center gap-6 border-[var(--border)]">
-              <div className="h-12 w-12 rounded-2xl bg-[var(--primary)] text-white flex items-center justify-center font-bold shadow-xl">
-                <Sparkles className="h-6 w-6" />
+            <Card variant="glass" className="p-8 md:p-12 text-center flex flex-col items-center gap-6 relative overflow-hidden">
+              <div className="pointer-events-none absolute inset-0 bg-radial-hero" />
+              <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-violet-600 text-white flex items-center justify-center font-bold shadow-xl shadow-indigo-500/30 border border-white/20 relative z-10">
+                <Sparkles className="h-6 w-6 text-white" />
               </div>
-              <Heading level={2} size="h1" gradient>
+              <Heading level={2} size="h1" gradient className="relative z-10">
                 See Skills In Action
               </Heading>
-              <p className="text-base text-[var(--muted)] max-w-xl leading-relaxed">
+              <p className="text-base text-[var(--muted)] max-w-xl leading-relaxed relative z-10">
                 Review production projects built with these technologies or inspect the career timeline.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-2 font-mono text-xs">
-                <Button href="/projects" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />} className="font-bold">
+              <div className="flex flex-wrap items-center justify-center gap-4 mt-2 font-mono text-xs relative z-10">
+                <Button href="/projects" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />} className="font-bold shadow-xl shadow-indigo-500/25">
                   View Projects Showcase
                 </Button>
                 <Button href="/experience" variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4 text-white" />} className="font-bold">
@@ -319,8 +320,8 @@ export default function SkillsPage() {
                     download="Shrinath_Bhosale_Release_Engineer.pdf"
                     variant="outline"
                     size="lg"
-                    leftIcon={<Download className="h-4 w-4 text-[var(--primary)]" />}
-                    className="border-[var(--border)] font-bold"
+                    leftIcon={<Download className="h-4 w-4 text-blue-500 dark:text-blue-400" />}
+                    className="font-bold"
                   >
                     Download Resume
                   </Button>

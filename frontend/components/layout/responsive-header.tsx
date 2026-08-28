@@ -2,12 +2,12 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, Terminal } from 'lucide-react';
+import { Menu, Terminal, ArrowUpRight } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { Button } from '@/components/ui/button';
-import { ThemeToggle } from './theme-toggle';
 import { DesktopNavigation, NavItem } from './desktop-navigation';
 import { MobileNavigation } from './mobile-navigation';
+import { ThemeToggle } from './theme-toggle';
 
 const DEFAULT_NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/' },
@@ -48,38 +48,53 @@ export function ResponsiveHeader({
     <header
       className={`sticky top-0 z-[1200] w-full transition-all duration-300 ${
         isScrolled
-          ? 'py-2.5 bg-[var(--surface)]/90 backdrop-blur-xl border-b border-[var(--border)] shadow-lg shadow-black/10'
-          : 'py-4 bg-[var(--background)]/60 backdrop-blur-md border-b border-[var(--border)]/50'
+          ? 'py-2.5 bg-[#050816]/85 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.45)]'
+          : 'py-4 bg-[#050816]/40 backdrop-blur-xl border-b border-white/[0.05]'
       }`}
     >
-      <Container size="xl" className="flex items-center justify-between gap-4">
-        {/* Brand Logo */}
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 group focus-ring rounded-xl p-1 shrink-0"
-        >
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-[var(--secondary)] text-white flex items-center justify-center font-bold shadow-md shadow-[var(--primary)]/20 transition-transform group-hover:scale-105">
-            <Terminal className="h-4 w-4 text-white" />
-          </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-sm tracking-tight text-[var(--text)] leading-tight group-hover:text-[var(--primary)] transition-colors">
-                Shrinath Bhosale
-              </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)] animate-pulse" />
+      <Container size="xl" className="relative flex items-center justify-between gap-4">
+        {/* Brand Logo (Left) */}
+        <div className="flex items-center shrink-0">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 group focus-ring rounded-xl p-1 shrink-0"
+          >
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold shadow-md shadow-indigo-500/25 border border-white/30 transition-transform group-hover:scale-105">
+              <Terminal className="h-4 w-4 text-white" />
             </div>
-            <span className="text-[10px] text-[var(--primary)] font-mono font-semibold tracking-wider uppercase">
-              Release Engineer & DevOps
-            </span>
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center gap-1.5">
+                <span className="font-extrabold text-xs sm:text-sm tracking-tight text-white leading-tight group-hover:text-blue-400 transition-colors truncate">
+                  Shrinath Bhosale
+                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.8)] shrink-0" />
+              </div>
+              <span className="text-[9px] sm:text-[10px] text-blue-400 font-mono font-semibold tracking-wider uppercase truncate">
+                Release Engineer & DevOps
+              </span>
+            </div>
+          </Link>
+        </div>
+
+        {/* AccessGrid Inspired Desktop Navigation (Centered) */}
+        <div className="hidden lg:flex items-center justify-center flex-1 mx-2 xl:mx-4">
+          <DesktopNavigation items={navItems} />
+        </div>
+
+        {/* Action Controls & Mobile Trigger (Right) */}
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-2">
+            <Button
+              href="/contact"
+              variant="primary"
+              size="sm"
+              rightIcon={<ArrowUpRight className="h-3.5 w-3.5" />}
+              className="rounded-full text-xs font-semibold"
+            >
+              Get In Touch
+            </Button>
           </div>
-        </Link>
 
-        {/* AccessGrid Inspired Desktop Navigation */}
-        <DesktopNavigation items={navItems} />
-
-        {/* Action Controls & Mobile Trigger */}
-        <div className="flex items-center gap-2 shrink-0">
-          <ThemeToggle />
           <Button
             variant="ghost"
             size="icon"

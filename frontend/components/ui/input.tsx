@@ -41,7 +41,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
         <div className="relative flex items-center w-full">
           {leftIcon && (
-            <div className="absolute left-3 text-[var(--muted)] pointer-events-none flex items-center justify-center">
+            <div className="absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none flex items-center justify-center text-blue-400 shrink-0">
               {leftIcon}
             </div>
           )}
@@ -51,16 +51,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             disabled={disabled}
             className={cn(
-              'w-full h-10 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--muted)]/60 focus-ring transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
-              leftIcon && 'pl-9',
-              rightIcon && 'pr-9',
-              error && 'border-rose-500 focus-visible:ring-rose-500',
+              'w-full h-11 rounded-2xl border border-white/[0.12] bg-[#0a0d1a]/80 backdrop-blur-2xl px-4 py-2.5 text-sm text-white placeholder:text-slate-400 shadow-inner focus:border-blue-400 focus:ring-2 focus:ring-blue-500/25 focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed',
+              leftIcon && 'pl-11',
+              rightIcon && 'pr-11',
+              error && 'border-rose-500/80 focus-visible:ring-rose-500/30',
               className
             )}
             {...props}
           />
           {rightIcon && (
-            <div className="absolute right-3 text-[var(--muted)] flex items-center justify-center">
+            <div className="absolute right-3.5 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
               {rightIcon}
             </div>
           )}

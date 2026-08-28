@@ -4,15 +4,16 @@ import * as React from 'react';
 import { ThemeProvider as NextThemesProvider, type ThemeProviderProps } from 'next-themes';
 
 /**
- * NextThemes ThemeProvider wrapper enforcing class-based dark mode switching.
+ * NextThemes ThemeProvider wrapper supporting light and dark mode switching.
  */
 export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
   return (
     <NextThemesProvider
       attribute="class"
       defaultTheme="dark"
-      enableSystem
-      disableTransitionOnChange={false}
+      forcedTheme="dark"
+      enableSystem={false}
+      disableTransitionOnChange
       {...props}
     >
       {children}

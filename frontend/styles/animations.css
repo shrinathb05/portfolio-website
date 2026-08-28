@@ -11,12 +11,21 @@
 
 @keyframes pulse-glow {
   0%, 100% {
-    opacity: 0.4;
+    opacity: 0.35;
     transform: scale(1);
   }
   50% {
-    opacity: 0.8;
-    transform: scale(1.02);
+    opacity: 0.75;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
   }
 }
 
@@ -27,8 +36,8 @@
     transform: translateY(0px) scale(1);
   }
   50% {
-    opacity: var(--peak-opacity, 0.6);
-    transform: translateY(-3px) scale(1.2);
+    opacity: var(--peak-opacity, 0.65);
+    transform: translateY(-4px) scale(1.25);
   }
 }
 
@@ -37,46 +46,83 @@
   border-radius: 50%;
   pointer-events: none;
   animation: telemetry-particle var(--duration, 6s) ease-in-out infinite var(--delay, 0s);
-  box-shadow: 0 0 4px rgba(56, 189, 248, 0.2);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.25);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .telemetry-particle {
+  .telemetry-particle,
+  .animate-pulse-glow,
+  .animate-float-slow {
     animation: none !important;
     transform: none !important;
     opacity: 0.2 !important;
   }
 }
 
-/* Glassmorphic Backdrop Utility */
+/* Glassmorphism Classes & Utilities */
 .glass-effect {
-  background-color: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
 }
 
-.dark .glass-effect {
-  background-color: rgba(8, 11, 18, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 16px 40px -10px var(--glow-color), var(--glass-highlight);
+  transform: translateY(-3px);
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
 }
 
-.dark .glass-panel {
-  background: rgba(16, 21, 31, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+.glass-navbar,
+.dark .glass-navbar {
+  background: rgba(5, 8, 22, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.bg-radial-gradient {
-  background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.10) 0%, transparent 70%);
+/* Atmospheric Multi-Point Radial Gradients */
+.bg-radial-gradient,
+.dark .bg-radial-gradient {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% -10%, rgba(59, 130, 246, 0.12) 0%, transparent 80%),
+    radial-gradient(ellipse 40% 30% at 85% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 15% 70%, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+}
+
+.bg-radial-hero,
+.dark .bg-radial-hero {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.14) 0%, rgba(139, 92, 246, 0.06) 45%, transparent 75%);
+}
+
+.bg-radial-card,
+.dark .bg-radial-card {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
 }
 
 /* Shimmer Loading State */
@@ -94,12 +140,12 @@
 /* Glow Card Effects */
 .glow-card {
   position: relative;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glow-card:hover {
   border-color: var(--primary);
-  box-shadow: 0 10px 25px -10px var(--glow-color);
+  box-shadow: 0 12px 30px -10px var(--glow-color);
 }
 
 /* Terminal Scanline Overlay */
@@ -113,11 +159,16 @@
   display: block;
   position: absolute;
   top: 0; left: 0; bottom: 0; right: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.08) 50%);
   background-size: 100% 4px;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.2;
+  opacity: 0.15;
+}
+
+.dark .terminal-scanline::after {
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.12) 50%);
+  opacity: 0.18;
 }
 
 /* Custom Scrollbar Styling */
@@ -131,10 +182,15 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: rgba(100, 116, 139, 0.25);
   border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
 }
+

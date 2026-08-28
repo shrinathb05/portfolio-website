@@ -28,11 +28,11 @@ export default function AdminProfilePage() {
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <Heading level={1} size="h2">Profile Metadata Settings</Heading>
-        <p className="text-xs md:text-sm text-[var(--muted)]">Manage public title, headline, status availability, and location.</p>
+        <Heading level={1} size="h2" gradient>Profile Metadata Settings</Heading>
+        <p className="text-xs md:text-sm text-slate-400">Manage public title, headline, status availability, and location.</p>
       </div>
 
-      <Card variant="default" className="p-6 md:p-8">
+      <Card variant="default" className="p-6 md:p-8 bg-[#0a0f24]/80 border-white/[0.08]">
         <form onSubmit={handleSave} className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
@@ -78,8 +78,8 @@ export default function AdminProfilePage() {
             />
           </div>
 
-          <div className="pt-4 border-t border-[var(--border)]">
-            <Button type="submit" isLoading={isSaving} leftIcon={<Save className="h-4 w-4" />}>
+          <div className="pt-4 border-t border-white/[0.08] flex justify-end">
+            <Button type="submit" isLoading={isSaving} leftIcon={<Save className="h-4 w-4" />} className="font-bold shadow-lg shadow-indigo-500/25">
               Save Profile Changes
             </Button>
           </div>

@@ -1,34 +1,35 @@
 {
-  "operatingSystems": ["Linux (Ubuntu)", "Windows Server"],
+  "operatingSystems": ["Linux/Unix (Ubuntu)", "Windows Server"],
   "cloudAndInfrastructure": ["AWS (EC2, S3, IAM, VPC, ELB)"],
-  "releaseManagement": ["UAT", "Pre-Prod", "Prod & DR Deployments", "Bugfix", "Hotfix", "Datafix", "CR"],
+  "releaseManagement": ["UAT", "Pre-Prod", "Prod & DR Deployments", "Bugfix", "Hotfix", "Datafix", "CR", "ITIL", "CAB"],
   "containersAndOrchestration": ["Docker", "Kubernetes (Basic)"],
-  "versionControl": ["Git", "GitHub", "GitLab (Basic)"],
-  "cicdAutomation": ["Jenkins", "HCL DevOps"],
-  "scripting": ["Bash", "Python (Basic)", "YAML"],
-  "databases": ["Oracle", "PostgreSQL", "MySQL", "MSSQL"],
+  "versionControl": ["Git", "GitHub"],
+  "cicdAutomation": ["Jenkins", "HCL DevOps", "CI/CD Pipeline Design", "Pipeline Automation", "Deployment Automation", "Release Management"],
+  "scripting": ["Bash", "YAML"],
+  "databases": ["Oracle", "PostgreSQL", "MySQL", "MSSQL", "Database Deployment"],
   "securityAndQuality": ["SonarQube", "Snyk"],
-  "toolsAndAccess": ["PAM", "PuTTY", "Jira", "ServiceDesk", "Salesforce", "CA Autosys"],
+  "applicationServers": ["Apache Tomcat", "Nginx", "Java WAR", "ZIP Packages", "Properties/Configuration Files"],
+  "toolsAndAccess": ["PAM", "PuTTY", "Jira", "ServiceDesk", "CA Autosys"],
   "categories": [
     {
       "id": "release-devops",
-      "category": "Release Engineering & CI/CD",
-      "skills": ["Jenkins", "HCL DevOps", "Git", "GitHub", "GitLab", "UAT/Prod Deployments", "Salesforce Metadata"]
+      "category": "CI/CD & Release Engineering",
+      "skills": ["Jenkins", "HCL DevOps", "CI/CD Pipeline Design", "Pipeline Automation", "Deployment Automation", "Release Management", "Git", "GitHub", "ITIL / CAB Processes"]
     },
     {
       "id": "cloud-containers",
-      "category": "Cloud & Container Platforms",
-      "skills": ["AWS (EC2, S3, IAM, VPC, ELB)", "Docker", "Kubernetes (Basic)", "Linux (Ubuntu)", "Windows Server"]
+      "category": "Cloud & Container Orchestration",
+      "skills": ["AWS (EC2, S3, IAM, VPC, ELB)", "Docker", "Kubernetes (Basic)", "Linux/Unix (Ubuntu)", "Apache Tomcat", "Nginx"]
     },
     {
       "id": "databases-scripting",
       "category": "Databases & Automation Scripting",
-      "skills": ["Oracle", "PostgreSQL", "MySQL", "MSSQL", "Bash Shell Scripting", "Python", "YAML"]
+      "skills": ["Oracle", "PostgreSQL", "MySQL", "MSSQL", "Database Deployment", "Bash Shell Scripting", "YAML"]
     },
     {
       "id": "security-tools",
-      "category": "Security, Quality & Operations Tools",
-      "skills": ["SonarQube", "Snyk", "PAM", "PuTTY", "Jira", "ServiceDesk", "CA Autosys"]
+      "category": "DevSecOps & Operations Tools",
+      "skills": ["SonarQube", "Snyk", "CA Autosys", "PAM", "PuTTY", "Jira", "ServiceDesk"]
     }
   ]
 }

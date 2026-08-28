@@ -232,27 +232,27 @@ export default function AdminProblemsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <Heading level={1} size="h2">Problems Solved Management</Heading>
-          <p className="text-xs md:text-sm text-[var(--muted)]">Upload and manage complete engineering case studies, RCA investigations, solutions, and implementation steps.</p>
+          <Heading level={1} size="h2" gradient>Problems Solved Management</Heading>
+          <p className="text-xs md:text-sm text-slate-400">Upload and manage complete engineering case studies, RCA investigations, solutions, and implementation steps.</p>
         </div>
-        <Button onClick={handleOpenAdd} leftIcon={<Plus className="h-4 w-4" />}>Add Full Case Study</Button>
+        <Button onClick={handleOpenAdd} leftIcon={<Plus className="h-4 w-4" />} className="font-bold shadow-lg shadow-indigo-500/25">Add Full Case Study</Button>
       </div>
 
       <div className="space-y-4">
         {problems.map((prob) => (
-          <Card key={prob.id} variant="default" className="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div className="space-y-1 flex-1">
+          <Card key={prob.id} variant="default" className="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-[#0a0f24]/80 border-white/[0.08] hover:border-blue-500/30">
+            <div className="space-y-1.5 flex-1">
               <div className="flex items-center gap-2">
-                <Badge variant="primary" size="sm">{prob.category}</Badge>
-                <span className="text-xs text-[var(--muted)] font-mono">{prob.createdAt}</span>
+                <Badge variant="primary" size="sm" className="font-mono text-xs">{prob.category}</Badge>
+                <span className="text-xs text-slate-400 font-mono">{prob.createdAt}</span>
               </div>
-              <h3 className="font-bold text-base text-[var(--text)]">{prob.title}</h3>
-              <p className="text-xs text-[var(--muted)] line-clamp-1">{prob.shortDescription}</p>
+              <h3 className="font-extrabold text-base text-white">{prob.title}</h3>
+              <p className="text-xs text-slate-400 line-clamp-1">{prob.shortDescription}</p>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
               <Link href={`/problems/${prob.slug}`} target="_blank">
-                <Button variant="ghost" size="sm" leftIcon={<ExternalLink className="h-3.5 w-3.5" />}>
+                <Button variant="ghost" size="sm" leftIcon={<ExternalLink className="h-3.5 w-3.5" />} className="text-slate-300 hover:text-white">
                   View Live
                 </Button>
               </Link>
@@ -261,13 +261,14 @@ export default function AdminProblemsPage() {
                 size="sm"
                 onClick={() => handleOpenEdit(prob)}
                 leftIcon={<Edit2 className="h-3.5 w-3.5" />}
+                className="border-white/[0.12] hover:bg-white/[0.08]"
               >
                 Edit
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-rose-500 hover:bg-rose-500/10"
+                className="text-rose-400 hover:text-rose-300 hover:bg-rose-500/10"
                 onClick={() => handleDelete(prob.id, prob.title)}
                 leftIcon={<Trash2 className="h-3.5 w-3.5" />}
               >
@@ -280,24 +281,24 @@ export default function AdminProblemsPage() {
 
       {/* Full Case Study Edit / Upload Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-          <Card variant="default" className="w-full max-w-3xl p-6 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 sticky top-0 bg-[var(--surface)] z-10 pt-1">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+          <Card variant="default" className="w-full max-w-3xl p-6 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto bg-[#0a0f24]/95 border-white/[0.14]">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 sticky top-0 bg-[#0a0f24] z-10 pt-1">
               <div className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-[var(--primary)]" />
-                <Heading level={2} size="h3">
+                <FileText className="h-5 w-5 text-blue-400" />
+                <Heading level={2} size="h3" gradient>
                   {editingProb ? 'Edit Full Case Study' : 'Upload Full Case Study'}
                 </Heading>
               </div>
               <Button variant="ghost" size="icon" onClick={() => setIsModalOpen(false)}>
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5 text-slate-400 hover:text-white" />
               </Button>
             </div>
 
             <form onSubmit={handleSave} className="space-y-6">
               {/* Section 1: Overview */}
               <div className="space-y-4">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--primary)] border-b border-[var(--border)] pb-1">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-blue-400 border-b border-white/[0.08] pb-1 font-mono">
                   1. Title & Overview
                 </h4>
                 
@@ -344,7 +345,7 @@ export default function AdminProblemsPage() {
 
               {/* Section 2: Problem & Context */}
               <div className="space-y-4">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--primary)] border-b border-[var(--border)] pb-1">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-blue-400 border-b border-white/[0.08] pb-1 font-mono">
                   2. Problem & Context
                 </h4>
 
@@ -369,7 +370,7 @@ export default function AdminProblemsPage() {
 
               {/* Section 3: Investigation & Root Cause */}
               <div className="space-y-4">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--primary)] border-b border-[var(--border)] pb-1">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-blue-400 border-b border-white/[0.08] pb-1 font-mono">
                   3. Investigation & Technical Root Cause
                 </h4>
 
@@ -394,7 +395,7 @@ export default function AdminProblemsPage() {
 
               {/* Section 4: Solution & Implementation */}
               <div className="space-y-4">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--primary)] border-b border-[var(--border)] pb-1">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-blue-400 border-b border-white/[0.08] pb-1 font-mono">
                   4. Solution & Implementation Steps
                 </h4>
 
@@ -419,7 +420,7 @@ export default function AdminProblemsPage() {
 
               {/* Section 5: Results & Lessons Learned */}
               <div className="space-y-4">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--primary)] border-b border-[var(--border)] pb-1">
+                <h4 className="font-bold text-xs uppercase tracking-wider text-blue-400 border-b border-white/[0.08] pb-1 font-mono">
                   5. Measurable Impact & Lessons Learned
                 </h4>
 
@@ -441,11 +442,11 @@ export default function AdminProblemsPage() {
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-[var(--border)] sticky bottom-0 bg-[var(--surface)] py-3">
-                <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
+              <div className="flex justify-end gap-3 pt-4 border-t border-white/[0.08] sticky bottom-0 bg-[#0a0f24] py-3">
+                <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)} className="border-white/[0.12]">
                   Cancel
                 </Button>
-                <Button type="submit" leftIcon={<Save className="h-4 w-4" />}>
+                <Button type="submit" leftIcon={<Save className="h-4 w-4" />} className="font-bold shadow-lg shadow-indigo-500/25">
                   Save Full Case Study
                 </Button>
               </div>

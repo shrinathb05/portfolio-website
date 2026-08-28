@@ -100,7 +100,7 @@ export default function ProjectsPage() {
       <ResponsiveHeader />
 
       {/* Header Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-hero relative overflow-hidden">
+      <Section spacing="md" className="border-b border-white/[0.06] bg-radial-hero relative">
         <Container size="xl">
           <div className="flex flex-col gap-3">
             <FadeUp delay={0.1}>
@@ -113,7 +113,7 @@ export default function ProjectsPage() {
             </FadeUp>
 
             <FadeUp delay={0.2}>
-              <Heading level={1} size="display" gradient>
+              <Heading level={1} size="display" gradient className="pb-1 tracking-tight">
                 Engineering Projects & Systems
               </Heading>
             </FadeUp>

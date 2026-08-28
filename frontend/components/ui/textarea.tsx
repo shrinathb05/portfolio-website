@@ -53,7 +53,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           maxLength={maxLength}
           disabled={disabled}
           className={cn(
-            'w-full min-h-[110px] rounded-xl border border-white/[0.1] bg-[#070b18]/70 backdrop-blur-xl px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-slate-500 shadow-inner focus:border-blue-400/60 focus:ring-2 focus:ring-blue-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed resize-y',
+            'w-full min-h-[120px] rounded-2xl border border-white/[0.12] bg-[#0f1420]/60 backdrop-blur-2xl px-4 py-3 text-sm text-[var(--text)] placeholder:text-slate-500 shadow-inner focus:border-[#8B5CF6]/60 focus:ring-2 focus:ring-[#8B5CF6]/20 focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed resize-y',
             error && 'border-rose-500/80 focus-visible:ring-rose-500/30',
             className
           )}

@@ -1,26 +1,25 @@
 :root,
 .dark {
-  /* Premium Dark Glassmorphism Experience (Permanent Theme) */
+  /* Premium Dark Glassmorphism Palette */
   --background: #050816;
-  --surface: rgba(13, 19, 36, 0.65);
-  --surface-elevated: rgba(20, 29, 52, 0.6);
-  --card: rgba(13, 19, 36, 0.55);
-  --card-border: rgba(255, 255, 255, 0.09);
-  --border: rgba(255, 255, 255, 0.09);
+  --background-secondary: #080B1F;
+  --surface: rgba(15, 20, 32, 0.55);
+  --surface-elevated: rgba(21, 27, 41, 0.65);
+  --card: rgba(15, 20, 32, 0.45);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.1);
   
-  /* Primary Accent: Electric Blue & Violet (#3B82F6 / #8B5CF6) */
-  --primary: #3B82F6;
-  --primary-hover: #2563EB;
+  /* Accents */
+  --primary: #4F7CFF;
+  --primary-hover: #3B66EB;
   --primary-foreground: #FFFFFF;
   
-  /* Secondary Accent: Violet / Purple (#8B5CF6) */
   --secondary: #8B5CF6;
   --secondary-hover: #7C3AED;
   --secondary-foreground: #FFFFFF;
   
-  /* Supporting Accent: Subtle Cyan (#38BDF8) */
-  --accent: #38BDF8;
-  --accent-hover: #0EA5E9;
+  --accent: #20D4BF;
+  --accent-hover: #14B8A6;
   --accent-foreground: #050816;
   
   /* Typography */
@@ -34,18 +33,17 @@
   --warning: #FBBF24;
   --danger: #FB7185;
 
-  /* Glassmorphism System Tokens */
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-bg-hover: rgba(255, 255, 255, 0.07);
+  /* Glassmorphism Design Tokens */
+  --glass-bg-default: rgba(255, 255, 255, 0.05);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.08);
+  --glass-bg-strong: rgba(255, 255, 255, 0.12);
   --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-border-hover: rgba(99, 102, 241, 0.45);
+  --glass-border-hover: rgba(139, 92, 246, 0.4);
   --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
 
   --shadow-color: 0 0% 0%;
-  --glow-color: rgba(99, 102, 241, 0.2);
-  --blue-glow: rgba(59, 130, 246, 0.22);
-  --purple-glow: rgba(139, 92, 246, 0.2);
-  --teal-glow: rgba(56, 189, 248, 0.18);
-  --emerald-glow: rgba(52, 211, 153, 0.18);
+  --glow-violet: rgba(139, 92, 246, 0.25);
+  --glow-blue: rgba(79, 124, 255, 0.25);
+  --glow-cyan: rgba(32, 212, 191, 0.2);
 }

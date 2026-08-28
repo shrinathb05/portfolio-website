@@ -23,25 +23,25 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     ref
   ) => {
     const baseStyles =
-      'rounded-2xl overflow-hidden transition-all duration-300 p-6 relative';
+      'rounded-3xl overflow-hidden transition-all duration-300 p-6 relative';
 
     const variants = {
       default:
-        'bg-[#0a0f1d]/75 backdrop-blur-xl border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] ring-1 ring-inset ring-white/[0.05] text-[var(--text)]',
+        'bg-[#0f1420]/65 backdrop-blur-2xl border border-white/[0.1] shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] ring-1 ring-inset ring-white/[0.06] text-[var(--text)]',
       outline:
-        'bg-white/[0.02] backdrop-blur-md border border-white/[0.09] text-[var(--text)]',
+        'bg-white/[0.03] backdrop-blur-xl border border-white/[0.12] text-[var(--text)]',
       glass:
-        'bg-white/[0.05] backdrop-blur-2xl border border-white/[0.14] shadow-[0_16px_40px_0_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/[0.08] text-[var(--text)]',
+        'bg-white/[0.06] backdrop-blur-3xl border border-white/[0.15] shadow-[0_16px_48px_0_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/[0.1] text-[var(--text)]',
       floating:
-        'bg-[#0c1120]/85 backdrop-blur-2xl border border-white/[0.12] shadow-[0_20px_50px_0_rgba(0,0,0,0.5)] ring-1 ring-inset ring-white/[0.06] text-[var(--text)]',
+        'bg-[#151b29]/75 backdrop-blur-3xl border border-white/[0.16] shadow-[0_20px_60px_0_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/[0.08] text-[var(--text)]',
       subtle:
-        'bg-white/[0.025] backdrop-blur-sm border border-white/[0.06] text-[var(--text)]',
+        'bg-white/[0.03] backdrop-blur-md border border-white/[0.08] text-[var(--text)]',
     };
 
     const hoverMotion = isHoverable
       ? {
-          y: -4,
-          scale: 1.008,
+          y: -5,
+          scale: 1.01,
           transition: { duration: 0.25, ease: 'easeOut' as const },
         }
       : undefined;
@@ -54,7 +54,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
           baseStyles,
           variants[variant],
           isHoverable &&
-            'cursor-pointer hover:border-blue-500/40 hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.2)] hover:ring-blue-500/20 transition-all duration-300',
+            'cursor-pointer hover:border-violet-500/45 hover:shadow-[0_20px_50px_-10px_rgba(139,92,246,0.3)] hover:ring-violet-500/20 transition-all duration-300',
           className
         )}
         {...props}

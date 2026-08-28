@@ -49,10 +49,10 @@ export function FloatingTerminal() {
           y: -4,
           scale: 1.01,
         }}
-        className="rounded-2xl bg-[#060a17]/85 backdrop-blur-2xl border border-white/[0.12] hover:border-blue-500/40 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)] hover:shadow-[0_24px_60px_-12px_rgba(59,130,246,0.25)] ring-1 ring-inset ring-white/[0.08] transition-all duration-300 overflow-hidden font-mono text-xs relative"
+        className="rounded-3xl bg-[#080b1f]/75 backdrop-blur-3xl border border-white/[0.14] hover:border-[#8B5CF6]/50 shadow-[0_24px_60px_rgba(0,0,0,0.6)] hover:shadow-[0_0_32px_rgba(139,92,246,0.3)] ring-1 ring-inset ring-white/[0.08] transition-all duration-300 overflow-hidden font-mono text-xs relative"
       >
         {/* Terminal Header Bar */}
-        <div className="bg-[#0b1022]/90 px-4 py-3 border-b border-white/[0.08] flex items-center justify-between select-none backdrop-blur-md">
+        <div className="bg-[#0f1420]/80 px-4 py-3 border-b border-white/[0.1] flex items-center justify-between select-none backdrop-blur-md">
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-rose-500/90 inline-block shadow-[0_0_6px_rgba(244,63,94,0.6)]" />
             <span className="h-3 w-3 rounded-full bg-amber-400/90 inline-block shadow-[0_0_6px_rgba(251,191,36,0.6)]" />

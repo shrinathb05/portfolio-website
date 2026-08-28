@@ -163,71 +163,71 @@ export default function HomePage() {
             {/* Right Column: PRODUCTION ENVIRONMENT Visual Panel */}
             <div className="lg:col-span-5">
               <FadeUp delay={0.3}>
-                <div className="rounded-2xl border border-slate-200/90 dark:border-white/[0.12] bg-white/90 dark:bg-[#070b18]/80 p-6 backdrop-blur-2xl shadow-xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] ring-1 ring-inset ring-slate-900/[0.04] dark:ring-white/[0.08] relative overflow-hidden">
+                <div className="rounded-3xl border border-white/[0.14] bg-[#0f1420]/75 p-6 backdrop-blur-3xl shadow-[0_20px_60px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/[0.08] relative overflow-hidden">
                   
                   {/* Decorative Scanline Header */}
-                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200/80 dark:border-white/[0.08]">
+                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/[0.1]">
                     <div className="flex items-center gap-2">
                       <div className="flex gap-1.5">
                         <span className="h-3 w-3 rounded-full bg-rose-500/90 shadow-[0_0_6px_rgba(244,63,94,0.6)]" />
                         <span className="h-3 w-3 rounded-full bg-amber-400/90 shadow-[0_0_6px_rgba(251,191,36,0.6)]" />
                         <span className="h-3 w-3 rounded-full bg-emerald-400/90 shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
                       </div>
-                      <span className="font-mono text-xs text-slate-600 dark:text-slate-400 ml-2">PROD-ENV-CONTROL</span>
+                      <span className="font-mono text-xs text-slate-400 ml-2">PROD-ENV-CONTROL</span>
                     </div>
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono text-emerald-700 dark:text-emerald-400 font-bold shadow-sm">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse shadow-[0_0_4px_rgba(52,211,153,0.8)]" />
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-mono text-emerald-400 font-bold shadow-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_4px_rgba(52,211,153,0.8)]" />
                       <span>● SYSTEM HEALTHY</span>
                     </div>
                   </div>
 
                   {/* Environment Metrics Grid */}
                   <div className="space-y-2.5 font-mono text-xs">
-                    <div className="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between hover:border-blue-500/30 transition-colors backdrop-blur-sm">
+                    <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between hover:border-[#4F7CFF]/40 transition-colors backdrop-blur-md">
                       <div className="flex items-center gap-2.5">
-                        <Zap className="h-4 w-4 text-blue-500 dark:text-blue-400" />
-                        <span className="text-slate-800 dark:text-slate-200 font-semibold">Deployment</span>
+                        <Zap className="h-4 w-4 text-[#4F7CFF]" />
+                        <span className="text-slate-200 font-semibold">Deployment</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold text-[11px]">SUCCESS</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[11px] border border-emerald-500/30">SUCCESS</span>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between hover:border-blue-500/30 transition-colors backdrop-blur-sm">
+                    <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between hover:border-[#4F7CFF]/40 transition-colors backdrop-blur-md">
                       <div className="flex items-center gap-2.5">
-                        <Server className="h-4 w-4 text-blue-500 dark:text-blue-400" />
-                        <span className="text-slate-800 dark:text-slate-200 font-semibold">API Gateways</span>
+                        <Server className="h-4 w-4 text-[#4F7CFF]" />
+                        <span className="text-slate-200 font-semibold">API Gateways</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold text-[11px]">HEALTHY</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[11px] border border-emerald-500/30">HEALTHY</span>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between hover:border-blue-500/30 transition-colors backdrop-blur-sm">
+                    <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between hover:border-[#8B5CF6]/40 transition-colors backdrop-blur-md">
                       <div className="flex items-center gap-2.5">
-                        <Database className="h-4 w-4 text-purple-500 dark:text-purple-400" />
-                        <span className="text-slate-800 dark:text-slate-200 font-semibold">Databases</span>
+                        <Database className="h-4 w-4 text-[#8B5CF6]" />
+                        <span className="text-slate-200 font-semibold">Databases</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold text-[11px]">CONNECTED</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[11px] border border-emerald-500/30">CONNECTED</span>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between hover:border-blue-500/30 transition-colors backdrop-blur-sm">
+                    <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between hover:border-[#20D4BF]/40 transition-colors backdrop-blur-md">
                       <div className="flex items-center gap-2.5">
-                        <GitBranch className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
-                        <span className="text-slate-800 dark:text-slate-200 font-semibold">CI/CD (Jenkins / HCL)</span>
+                        <GitBranch className="h-4 w-4 text-[#20D4BF]" />
+                        <span className="text-slate-200 font-semibold">CI/CD (Jenkins / HCL)</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold text-[11px]">ACTIVE</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[11px] border border-emerald-500/30">ACTIVE</span>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between hover:border-blue-500/30 transition-colors backdrop-blur-sm">
+                    <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between hover:border-[#6366F1]/40 transition-colors backdrop-blur-md">
                       <div className="flex items-center gap-2.5">
-                        <Activity className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
-                        <span className="text-slate-800 dark:text-slate-200 font-semibold">ITIL RFC / CAB</span>
+                        <Activity className="h-4 w-4 text-[#6366F1]" />
+                        <span className="text-slate-200 font-semibold">ITIL RFC / CAB</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold text-[11px]">VERIFIED</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[11px] border border-emerald-500/30">VERIFIED</span>
                     </div>
                   </div>
 
                   {/* Panel Footer */}
-                  <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <div className="mt-4 pt-3 border-t border-white/[0.1] flex items-center justify-between text-[11px] font-mono text-slate-400">
                     <span className="flex items-center gap-1">
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> 100% Release Success Rate
+                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" /> 100% Release Success Rate
                     </span>
                     <span>BFSI Compliant</span>
                   </div>

@@ -179,7 +179,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Left 2 Cols: Story Paragraphs */}
               <div className="lg:col-span-2 space-y-6 text-base text-[var(--muted)] leading-relaxed">
-                <p className="p-5 rounded-2xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] text-[var(--text)] font-medium backdrop-blur-md">
+                <p className="p-6 rounded-3xl bg-[#0f1420]/65 border border-white/[0.12] text-[var(--text)] font-medium backdrop-blur-2xl shadow-lg">
                   {summary?.fullSummary}
                 </p>
                 <p>

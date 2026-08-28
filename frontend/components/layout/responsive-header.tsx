@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, Terminal } from 'lucide-react';
+import { Menu, Terminal, ArrowUpRight } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { Button } from '@/components/ui/button';
 import { DesktopNavigation, NavItem } from './desktop-navigation';
@@ -87,7 +87,8 @@ export function ResponsiveHeader({
               href="/contact"
               variant="outline"
               size="sm"
-              className="text-xs font-mono font-semibold border-white/[0.12] hover:border-blue-400/50"
+              rightIcon={<ArrowUpRight className="h-3.5 w-3.5" />}
+              className="rounded-full text-xs font-semibold border-white/[0.18] bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/40 text-white px-4 py-2 transition-all shadow-sm"
             >
               Get In Touch
             </Button>

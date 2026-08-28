@@ -45,27 +45,27 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-semibold transition-all duration-200 focus-ring disabled:opacity-50 disabled:pointer-events-none select-none rounded-xl cursor-pointer';
+      'inline-flex items-center justify-center font-semibold transition-all duration-200 focus-ring disabled:opacity-50 disabled:pointer-events-none select-none rounded-full cursor-pointer';
 
     const variants = {
       primary:
-        'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white hover:brightness-110 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] border border-white/20',
+        'bg-gradient-to-r from-[#4F7CFF] via-[#6366F1] to-[#8B5CF6] text-white hover:brightness-110 shadow-lg shadow-indigo-500/30 hover:shadow-[0_0_24px_rgba(139,92,246,0.5)] active:scale-[0.98] border border-white/25',
       secondary:
-        'bg-white/[0.06] text-white hover:bg-white/[0.12] border border-white/[0.12] hover:border-white/[0.24] backdrop-blur-xl shadow-md shadow-black/25',
+        'bg-white/[0.08] text-white hover:bg-white/[0.14] border border-white/[0.14] hover:border-white/[0.28] backdrop-blur-2xl shadow-md shadow-black/30 hover:shadow-[0_0_20px_rgba(79,124,255,0.3)]',
       outline:
-        'border border-white/[0.14] bg-white/[0.02] text-white hover:bg-white/[0.08] hover:border-blue-400/50 backdrop-blur-md shadow-sm',
+        'border border-white/[0.16] bg-white/[0.03] text-white hover:bg-white/[0.1] hover:border-blue-400/60 backdrop-blur-xl shadow-sm hover:shadow-[0_0_18px_rgba(79,124,255,0.25)]',
       ghost:
-        'bg-transparent text-white/80 hover:text-white hover:bg-white/[0.07] backdrop-blur-sm',
+        'bg-transparent text-white/80 hover:text-white hover:bg-white/[0.08] backdrop-blur-sm',
       danger:
-        'bg-rose-500/90 text-white hover:bg-rose-600 shadow-md shadow-rose-600/25 border border-rose-400/30 active:scale-[0.98]',
-      link: 'bg-transparent text-blue-400 hover:text-blue-300 hover:underline p-0 h-auto underline-offset-4',
+        'bg-rose-500/90 text-white hover:bg-rose-600 shadow-md shadow-rose-600/30 border border-rose-400/30 active:scale-[0.98]',
+      link: 'bg-transparent text-[#4F7CFF] hover:text-blue-300 hover:underline p-0 h-auto underline-offset-4',
     };
 
     const sizes = {
-      sm: 'text-xs px-3.5 py-1.5 h-8 gap-1.5',
-      md: 'text-sm px-4 py-2.5 h-10 gap-2',
-      lg: 'text-base px-6 py-3.5 h-12 gap-2.5 font-bold',
-      icon: 'h-10 w-10 p-0 text-sm justify-center',
+      sm: 'text-xs px-4 py-1.5 h-8 gap-1.5',
+      md: 'text-sm px-5 py-2.5 h-10 gap-2',
+      lg: 'text-base px-7 py-3.5 h-12 gap-2.5 font-bold',
+      icon: 'h-10 w-10 p-0 text-sm justify-center rounded-full',
     };
 
     const hoverProps =

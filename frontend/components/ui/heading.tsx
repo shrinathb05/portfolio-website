@@ -34,7 +34,7 @@ export function Heading({
       className={cn(
         sizes[visualSize],
         gradient
-          ? 'bg-gradient-to-r from-white via-blue-200 to-indigo-300 dark:from-white dark:via-blue-200 dark:to-indigo-300 bg-clip-text text-transparent'
+          ? 'bg-gradient-to-r from-white via-[#CBD5E1] to-[#C4B5FD] bg-clip-text text-transparent'
           : 'text-[var(--text)]',
         className
       )}

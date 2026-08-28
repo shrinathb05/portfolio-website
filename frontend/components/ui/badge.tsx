@@ -20,21 +20,21 @@ export function Badge({
 
   const variants = {
     default:
-      'bg-blue-500/15 text-blue-300 border border-blue-500/30 shadow-sm shadow-blue-500/10 backdrop-blur-sm',
+      'bg-[#4F7CFF]/15 text-[#60A5FA] border border-[#4F7CFF]/30 shadow-sm backdrop-blur-md',
     primary:
-      'bg-gradient-to-r from-blue-500/20 to-indigo-500/20 text-blue-300 border border-blue-500/35 shadow-sm shadow-blue-500/15 backdrop-blur-md',
+      'bg-gradient-to-r from-[#4F7CFF]/20 to-[#8B5CF6]/20 text-[#C4B5FD] border border-[#8B5CF6]/35 shadow-sm backdrop-blur-md',
     secondary:
-      'bg-white/[0.05] text-slate-300 border border-white/[0.1] backdrop-blur-md shadow-sm',
+      'bg-white/[0.06] text-slate-200 border border-white/[0.12] backdrop-blur-md shadow-sm',
     accent:
-      'bg-purple-500/15 text-purple-300 border border-purple-500/30 shadow-sm shadow-purple-500/10 backdrop-blur-sm',
+      'bg-[#20D4BF]/15 text-[#5EEAD4] border border-[#20D4BF]/30 shadow-sm backdrop-blur-md',
     success:
-      'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-sm shadow-emerald-500/10 backdrop-blur-sm',
+      'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-sm backdrop-blur-md',
     warning:
-      'bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-sm shadow-amber-500/10 backdrop-blur-sm',
+      'bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-sm backdrop-blur-md',
     danger:
-      'bg-rose-500/15 text-rose-300 border border-rose-500/30 shadow-sm shadow-rose-500/10 backdrop-blur-sm',
+      'bg-rose-500/15 text-rose-300 border border-rose-500/30 shadow-sm backdrop-blur-md',
     outline:
-      'bg-white/[0.02] text-slate-300 border border-white/[0.12] hover:border-blue-400/40 backdrop-blur-sm transition-colors',
+      'bg-white/[0.03] text-slate-300 border border-white/[0.14] hover:border-[#4F7CFF]/50 backdrop-blur-sm transition-colors',
   };
 
   const sizes = {

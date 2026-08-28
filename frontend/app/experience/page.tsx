@@ -140,7 +140,7 @@ export default function ExperiencePage() {
                   <ScrollReveal key={item.id}>
                     <div className="relative flex flex-col gap-4 group">
                       {/* Timeline Dot */}
-                      <div className="absolute -left-[31px] md:-left-[39px] top-1.5 h-4 w-4 rounded-full border-2 border-blue-500 bg-white dark:bg-[#050816] shadow-[0_0_8px_rgba(59,130,246,0.8)] transition-transform group-hover:scale-125 group-hover:bg-blue-500" />
+                      <div className="absolute -left-[31px] md:-left-[39px] top-2 h-4 w-4 rounded-full border-2 border-[#8B5CF6] bg-[#050816] shadow-[0_0_12px_rgba(139,92,246,0.9)] transition-transform group-hover:scale-125 group-hover:bg-[#8B5CF6]" />
 
                       <Card variant="default" isHoverable className="p-6 md:p-8 flex flex-col gap-6 transition-all duration-200">
                         {/* Header Row */}

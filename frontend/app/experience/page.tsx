@@ -67,8 +67,8 @@ export default function ExperiencePage() {
 
       {/* Page Banner */}
       <Section spacing="md" className="border-b border-white/[0.06] bg-radial-hero">
-        <Container size="lg">
-          <div className="flex flex-col gap-3 max-w-3xl mx-auto">
+        <Container size="xl">
+          <div className="flex flex-col gap-3 w-full">
             <FadeUp delay={0.1}>
               <div className="flex items-center gap-2 font-mono text-xs">
                 <Badge variant="primary" icon={<Briefcase className="h-3.5 w-3.5" />}>
@@ -85,7 +85,7 @@ export default function ExperiencePage() {
             </FadeUp>
 
             <FadeUp delay={0.3}>
-              <p className="text-base md:text-lg text-[var(--muted)] leading-relaxed">
+              <p className="text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
                 Detailed career breakdown spanning Enterprise Release Engineering, DevOps CI/CD Automation, and L2 Production Operations across BFSI clients.
               </p>
             </FadeUp>
@@ -121,12 +121,12 @@ export default function ExperiencePage() {
       {/* Main Experience Timeline */}
       <main className="flex-1">
         <Section spacing="lg">
-          <Container size="lg">
+          <Container size="xl">
             {isLoading ? (
               /* Loading Skeletons */
-              <div className="space-y-8 max-w-3xl mx-auto">
+              <div className="space-y-8 w-full">
                 {[1, 2, 3].map((idx) => (
-                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4">
+                  <Card key={idx} variant="default" className="p-6 md:p-8 flex flex-col gap-4">
                     <Skeleton shape="text" className="w-1/3 h-6" />
                     <Skeleton shape="text" className="w-1/4 h-4" />
                     <Skeleton shape="text" className="w-full h-4" />
@@ -135,19 +135,19 @@ export default function ExperiencePage() {
                 ))}
               </div>
             ) : (
-              <div className="max-w-3xl mx-auto">
-                <div className="relative pl-6 md:pl-8 border-l-2 border-white/[0.12] flex flex-col gap-10">
+              <div className="w-full">
+                <div className="relative pl-6 md:pl-10 border-l-2 border-white/[0.12] flex flex-col gap-12 w-full">
                   {experience.map((item) => (
                     <ScrollReveal key={item.id}>
-                      <div className="relative flex flex-col gap-4 group">
+                      <div className="relative flex flex-col gap-4 group w-full">
                         {/* Timeline Dot */}
-                        <div className="absolute -left-[31px] md:-left-[39px] top-6 h-4 w-4 rounded-full border-2 border-blue-400 bg-[#050816] shadow-[0_0_12px_rgba(96,165,250,0.9)] transition-transform group-hover:scale-125 group-hover:bg-blue-400" />
+                        <div className="absolute -left-[31px] md:-left-[47px] top-6 h-4 w-4 rounded-full border-2 border-blue-400 bg-[#050816] shadow-[0_0_12px_rgba(96,165,250,0.9)] transition-transform group-hover:scale-125 group-hover:bg-blue-400" />
 
-                        <Card variant="default" isHoverable className="p-6 md:p-8 flex flex-col gap-6 transition-all duration-200">
+                        <Card variant="default" isHoverable className="p-6 md:p-8 lg:p-10 flex flex-col gap-6 transition-all duration-200 w-full">
                           {/* Header Row */}
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/[0.08]">
                             <div>
-                              <div className="flex items-center gap-2 flex-wrap">
+                              <div className="flex items-center gap-2.5 flex-wrap">
                                 <h2 className="font-extrabold text-xl md:text-2xl text-white tracking-tight">
                                   {item.role}
                                 </h2>
@@ -155,31 +155,31 @@ export default function ExperiencePage() {
                                   <Badge variant="success" size="sm" className="font-mono text-xs">Current Role</Badge>
                                 )}
                               </div>
-                              <h3 className="text-base font-bold text-blue-400 mt-1 font-mono">
+                              <h3 className="text-base md:text-lg font-bold text-blue-400 mt-1 font-mono">
                                 {item.company}
                               </h3>
                             </div>
 
-                            <div className="flex flex-col sm:items-end gap-1 shrink-0 text-xs font-mono">
+                            <div className="flex flex-col sm:items-end gap-1.5 shrink-0 text-xs md:text-sm font-mono">
                               <div className="flex items-center gap-1.5 text-blue-400 font-bold">
-                                <Calendar className="h-3.5 w-3.5" />
+                                <Calendar className="h-4 w-4" />
                                 <span>{item.period}</span>
                               </div>
                               <div className="flex items-center gap-1.5 text-[var(--muted)] font-medium">
-                                <MapPin className="h-3.5 w-3.5" />
+                                <MapPin className="h-4 w-4" />
                                 <span>{item.location}</span>
                               </div>
                             </div>
                           </div>
 
                           {/* Bullet Highlights */}
-                          <div className="space-y-3">
+                          <div className="space-y-3.5">
                             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#A78BFA]">
                               Key Responsibilities & Achievements:
                             </h4>
-                            <ul className="space-y-3 text-sm md:text-[15px] leading-relaxed">
+                            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm md:text-[15px] leading-relaxed">
                               {item.highlights.map((highlight, hIdx) => (
-                                <li key={hIdx} className="flex items-start gap-3">
+                                <li key={hIdx} className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.05]">
                                   <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-1" />
                                   <span className="text-slate-200 leading-relaxed font-normal">{highlight}</span>
                                 </li>
@@ -210,8 +210,8 @@ export default function ExperiencePage() {
 
         {/* Education & Academic Background */}
         <Section spacing="lg" className="border-t border-white/[0.08]">
-          <Container size="lg">
-            <div className="max-w-3xl mx-auto">
+          <Container size="xl">
+            <div className="w-full">
               <ScrollReveal>
                 <div className="flex flex-col gap-3 mb-10">
                   <Badge variant="secondary" className="w-fit font-mono">ACADEMIC FOUNDATION</Badge>
@@ -221,18 +221,18 @@ export default function ExperiencePage() {
                 </div>
               </ScrollReveal>
 
-              <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
                 {education.map((edu) => (
                   <StaggerScrollItem key={edu.id}>
-                    <Card variant="default" className="p-6 flex flex-col justify-between h-full">
+                    <Card variant="default" className="p-6 md:p-8 flex flex-col justify-between h-full w-full">
                       <div className="space-y-3">
                         <div className="p-3 rounded-2xl bg-white/[0.04] text-blue-400 w-fit border border-white/[0.08]">
                           <BookOpen className="h-5 w-5" />
                         </div>
-                        <h3 className="font-bold text-base text-white">{edu.degree}</h3>
-                        <p className="text-xs text-[var(--muted)] font-medium">{edu.institution}</p>
+                        <h3 className="font-bold text-lg text-white">{edu.degree}</h3>
+                        <p className="text-sm text-[var(--muted)] font-medium">{edu.institution}</p>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
+                      <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
                         <span className="text-[var(--muted)] font-medium">{edu.location}</span>
                         <Badge variant="success">{edu.score}</Badge>
                       </div>
@@ -246,8 +246,8 @@ export default function ExperiencePage() {
 
         {/* Career Navigation CTA */}
         <Section spacing="lg" className="bg-gradient-to-b from-transparent to-[var(--background)]">
-          <Container size="lg">
-            <Card variant="glass" className="p-8 md:p-12 text-center flex flex-col items-center gap-6 relative overflow-hidden">
+          <Container size="xl">
+            <Card variant="glass" className="p-8 md:p-14 text-center flex flex-col items-center gap-6 relative overflow-hidden w-full">
               <div className="pointer-events-none absolute inset-0 bg-radial-hero" />
               <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-violet-600 text-white flex items-center justify-center font-bold shadow-xl shadow-indigo-500/30 border border-white/20 relative z-10">
                 <Sparkles className="h-6 w-6" />

@@ -1,0 +1,34 @@
+{
+  "operatingSystems": ["Linux (Ubuntu)", "Windows Server"],
+  "cloudAndInfrastructure": ["AWS (EC2, S3, IAM, VPC, ELB)"],
+  "releaseManagement": ["UAT", "Pre-Prod", "Prod & DR Deployments", "Bugfix", "Hotfix", "Datafix", "CR"],
+  "containersAndOrchestration": ["Docker", "Kubernetes (Basic)"],
+  "versionControl": ["Git", "GitHub", "GitLab (Basic)"],
+  "cicdAutomation": ["Jenkins", "HCL DevOps"],
+  "scripting": ["Bash", "Python (Basic)", "YAML"],
+  "databases": ["Oracle", "PostgreSQL", "MySQL", "MSSQL"],
+  "securityAndQuality": ["SonarQube", "Snyk"],
+  "toolsAndAccess": ["PAM", "PuTTY", "Jira", "ServiceDesk", "Salesforce", "CA Autosys"],
+  "categories": [
+    {
+      "id": "release-devops",
+      "category": "Release Engineering & CI/CD",
+      "skills": ["Jenkins", "HCL DevOps", "Git", "GitHub", "GitLab", "UAT/Prod Deployments", "Salesforce Metadata"]
+    },
+    {
+      "id": "cloud-containers",
+      "category": "Cloud & Container Platforms",
+      "skills": ["AWS (EC2, S3, IAM, VPC, ELB)", "Docker", "Kubernetes (Basic)", "Linux (Ubuntu)", "Windows Server"]
+    },
+    {
+      "id": "databases-scripting",
+      "category": "Databases & Automation Scripting",
+      "skills": ["Oracle", "PostgreSQL", "MySQL", "MSSQL", "Bash Shell Scripting", "Python", "YAML"]
+    },
+    {
+      "id": "security-tools",
+      "category": "Security, Quality & Operations Tools",
+      "skills": ["SonarQube", "Snyk", "PAM", "PuTTY", "Jira", "ServiceDesk", "CA Autosys"]
+    }
+  ]
+}

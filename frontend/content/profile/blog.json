@@ -1,0 +1,65 @@
+[
+  {
+    "id": "blog-1",
+    "slug": "zero-failure-enterprise-releases",
+    "title": "Zero-Failure Enterprise Release Engineering Across UAT, Prod & DR",
+    "excerpt": "Key strategies for coordinating cross-functional teams, executing controlled ITIL RFC releases, and maintaining 100% SLA uptime across enterprise BFSI environments.",
+    "category": "Release Engineering",
+    "tags": ["Jenkins", "HCL DevOps", "ITIL", "Release Management", "Git"],
+    "author": {
+      "name": "Shrinath Bhosale",
+      "role": "Release Engineer & DevOps Specialist",
+      "avatar": "/images/avatar.png"
+    },
+    "publishedAt": "2026-08-04",
+    "updatedAt": "2026-08-07",
+    "readingTime": "6 min read",
+    "featuredImage": "/images/blog/release-engineering.png",
+    "content": "Enterprise release engineering in financial services requires zero-tolerance for downtime and strict adherence to change governance. Managing application releases across UAT, Pre-Prod, Production, and Disaster Recovery (DR) demands coordinated automation workflows.\n\n### 1. ITIL & CAB Compliance Controls\nBefore any change reaches a production cluster, a Request for Change (RFC) is submitted detailing technical impact, rollback procedures, database migration validation, and testing results. The Change Advisory Board (CAB) reviews and approves the release window.\n\n### 2. CI/CD Pipeline Automation\nUsing Jenkins and HCL DevOps coupled with version-controlled repositories in Git/GitHub, release artifacts are compiled and versioned deterministically. Post-release verification bridges validate service health and application logs prior to declaring go-live completion.\n\n### 3. Disaster Recovery (DR) Readiness\nConducting scheduled DR drills verifies that active-passive database replication (Oracle, PostgreSQL) and application queue state remain synchronized in case of emergency failovers.",
+    "technologies": ["Jenkins", "HCL DevOps", "Git", "GitHub", "Oracle", "PostgreSQL"],
+    "relatedPosts": ["blog-2", "blog-3"],
+    "isFeatured": true
+  },
+  {
+    "id": "blog-2",
+    "slug": "automating-database-deployments",
+    "title": "Automating Database Deployments Across Oracle, PostgreSQL, MySQL & MSSQL",
+    "excerpt": "Best practices for schema migrations, datafix validation, rollback strategies, and post-release database verification in enterprise applications.",
+    "category": "Database Ops",
+    "tags": ["PostgreSQL", "Oracle", "MSSQL", "MySQL", "Database", "DevOps"],
+    "author": {
+      "name": "Shrinath Bhosale",
+      "role": "Release Engineer & DevOps Specialist",
+      "avatar": "/images/avatar.png"
+    },
+    "publishedAt": "2026-07-28",
+    "updatedAt": "2026-08-07",
+    "readingTime": "8 min read",
+    "featuredImage": "/images/blog/database-ops.png",
+    "content": "Database changes represent one of the highest risk vectors during software releases. Whether updating tables in Oracle, PostgreSQL, MySQL, or MSSQL, strict release controls and pre-deployment validation gates are essential.\n\n### 1. Pre-Deployment Validation & Rollback Scripts\nEvery DDL and DML deployment script must be paired with an exact, tested rollback script. Datafixes and schema migrations are run against pre-production snapshots prior to production deployment.\n\n### 2. Multi-Engine Support\nHandling releases across heterogeneous database platforms requires standardized SQL linting, transactional isolation, and automated post-release verification queries.",
+    "technologies": ["Oracle", "PostgreSQL", "MySQL", "MSSQL", "SQL"],
+    "relatedPosts": ["blog-1", "blog-3"],
+    "isFeatured": false
+  },
+  {
+    "id": "blog-3",
+    "slug": "production-support-bash-automation",
+    "title": "L2 Production Support: RCA Analysis & Bash Scripting Automation",
+    "excerpt": "How shell scripting, FTP/SFTP report transfers, and cron job monitoring eliminate repetitive manual support tasks under strict SLAs.",
+    "category": "Production Operations",
+    "tags": ["Linux", "Bash", "Shell Scripting", "Cron Jobs", "Production Support"],
+    "author": {
+      "name": "Shrinath Bhosale",
+      "role": "Release Engineer & DevOps Specialist",
+      "avatar": "/images/avatar.png"
+    },
+    "publishedAt": "2026-07-15",
+    "updatedAt": "2026-08-07",
+    "readingTime": "5 min read",
+    "featuredImage": "/images/blog/bash-automation.png",
+    "content": "In high-pressure L2 production support environments, manual processes lead to SLA breaches and human error. Automating routine transfers and health monitoring with Bash scripts transforms support operations.\n\n### 1. Robust SFTP Report Transfers\nAutomating report delivery between Linux application servers using secure FTP/SFTP commands with automated retries and checksum verification ensures zero lost files.\n\n### 2. Root Cause Analysis (RCA)\nPerforming structured RCA on production incidents helps identify root causes, update cron monitoring triggers, and implement permanent preventive controls.",
+    "technologies": ["Linux (Ubuntu)", "Bash Shell Scripting", "SQL", "FTP/SFTP", "Cron Jobs"],
+    "relatedPosts": ["blog-1", "blog-2"],
+    "isFeatured": false
+  }
+]

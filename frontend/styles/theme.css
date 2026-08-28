@@ -1,0 +1,80 @@
+:root {
+  /* Light Theme System */
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-elevated: #F1F5F9;
+  --card: #FFFFFF;
+  --card-border: #E2E8F0;
+  --border: #E2E8F0;
+  
+  --primary: #7C3AED;
+  --primary-hover: #6D28D9;
+  --primary-foreground: #FFFFFF;
+  
+  --secondary: #0D9488;
+  --secondary-hover: #0F766E;
+  --secondary-foreground: #FFFFFF;
+  
+  --accent: #7C3AED;
+  --accent-hover: #6D28D9;
+  --accent-foreground: #FFFFFF;
+  
+  --text: #0F172A;
+  --text-secondary: #334155;
+  --muted: #64748B;
+  --muted-background: #F1F5F9;
+  
+  /* Status Indicators */
+  --success: #16A34A;
+  --success-foreground: #FFFFFF;
+  --warning: #F59E0B;
+  --warning-foreground: #FFFFFF;
+  --danger: #DC2626;
+  --danger-foreground: #FFFFFF;
+
+  /* Shadows & Subtle Glows */
+  --shadow-color: 220 3% 15%;
+  --glow-color: rgba(139, 92, 246, 0.12);
+  --teal-glow: rgba(45, 212, 191, 0.12);
+  --emerald-glow: rgba(74, 222, 128, 0.12);
+}
+
+.dark {
+  /* Dark Violet & Mint/Teal Command Center System */
+  --background: #070A12;
+  --surface: #0F1420;
+  --surface-elevated: #151B29;
+  --card: #0F1420;
+  --card-border: rgba(148, 163, 184, 0.12);
+  --border: rgba(148, 163, 184, 0.12);
+  
+  /* Primary Accent: Violet (#8B5CF6) */
+  --primary: #8B5CF6;
+  --primary-hover: #7C3AED;
+  --primary-foreground: #FFFFFF;
+  
+  /* Secondary Accent: Mint / Teal (#2DD4BF) */
+  --secondary: #2DD4BF;
+  --secondary-hover: #14B8A6;
+  --secondary-foreground: #070A12;
+  
+  --accent: #8B5CF6;
+  --accent-hover: #7C3AED;
+  --accent-foreground: #FFFFFF;
+  
+  /* Typography */
+  --text: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --muted: #94A3B8;
+  --muted-background: rgba(148, 163, 184, 0.05);
+  
+  /* Status Indicators */
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --danger: #FB7185;
+
+  --shadow-color: 0 0% 0%;
+  --glow-color: rgba(139, 92, 246, 0.16);
+  --teal-glow: rgba(45, 212, 191, 0.16);
+  --emerald-glow: rgba(74, 222, 128, 0.16);
+}

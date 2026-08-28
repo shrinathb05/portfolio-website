@@ -248,28 +248,28 @@ export function CommentSection({ targetId, targetTitle }: CommentSectionProps) {
   const totalComments = comments.reduce((acc, c) => acc + 1 + c.replies.length, 0);
 
   return (
-    <Card variant="default" className="p-6 md:p-8 space-y-6 mt-10">
+    <Card variant="glass" className="p-6 md:p-8 space-y-6 mt-10">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
+      <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-4">
         <div className="flex items-center gap-2">
-          <MessageSquare className="h-5 w-5 text-[var(--primary)]" />
-          <h3 className="font-bold text-lg text-[var(--text)]">
+          <MessageSquare className="h-5 w-5 text-blue-500 dark:text-blue-400" />
+          <h3 className="font-bold text-lg text-[var(--text)] font-mono">
             Discussion & Comments ({totalComments})
           </h3>
         </div>
         {targetTitle && <span className="sr-only">{targetTitle}</span>}
-        <Badge variant="outline" size="sm">YouTube Style Threading</Badge>
+        <Badge variant="primary" size="sm" className="font-mono text-xs">Community Thread</Badge>
       </div>
 
       {/* Main Comment Input Box (YouTube Style) */}
-      <form onSubmit={handleAddComment} className="space-y-3 bg-[var(--surface)] p-4 rounded-xl border border-[var(--border)]">
+      <form onSubmit={handleAddComment} className="space-y-3 bg-slate-50/80 dark:bg-white/[0.02] p-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] backdrop-blur-sm">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Input
             placeholder="Your Name *"
             value={authorName}
             onChange={(e) => setAuthorName(e.target.value)}
             required
-            className="text-xs"
+            className="text-xs font-mono"
           />
           <Input
             placeholder="Your Email *"
@@ -277,7 +277,7 @@ export function CommentSection({ targetId, targetTitle }: CommentSectionProps) {
             value={authorEmail}
             onChange={(e) => setAuthorEmail(e.target.value)}
             required
-            className="text-xs"
+            className="text-xs font-mono"
           />
         </div>
 
@@ -287,7 +287,7 @@ export function CommentSection({ targetId, targetTitle }: CommentSectionProps) {
           onChange={(e) => setNewCommentText(e.target.value)}
           rows={3}
           required
-          className="text-xs md:text-sm bg-[var(--background)]"
+          className="text-xs md:text-sm"
         />
 
         <div className="flex justify-end gap-2 pt-1">
@@ -297,7 +297,7 @@ export function CommentSection({ targetId, targetTitle }: CommentSectionProps) {
               variant="ghost"
               size="sm"
               onClick={() => setNewCommentText('')}
-              className="text-xs"
+              className="text-xs font-mono"
             >
               Cancel
             </Button>
@@ -307,7 +307,7 @@ export function CommentSection({ targetId, targetTitle }: CommentSectionProps) {
             size="sm"
             disabled={!newCommentText.trim()}
             leftIcon={<Send className="h-3.5 w-3.5" />}
-            className="text-xs rounded-full px-5"
+            className="text-xs rounded-full px-5 font-bold shadow-md shadow-indigo-500/25"
           >
             Comment
           </Button>

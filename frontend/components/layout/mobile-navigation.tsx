@@ -51,18 +51,18 @@ export function MobileNavigation({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 240 }}
-            className="relative z-10 w-4/5 max-w-sm h-full bg-[var(--surface)] border-l border-[var(--border)] p-6 flex flex-col justify-between shadow-2xl overflow-y-auto"
+            className="relative z-10 w-4/5 max-w-sm h-full bg-[#050816]/95 backdrop-blur-2xl border-l border-white/[0.1] p-6 flex flex-col justify-between shadow-2xl overflow-y-auto"
           >
             <div>
               {/* Header */}
-              <div className="flex items-center justify-between pb-6 border-b border-[var(--border)]">
+              <div className="flex items-center justify-between pb-6 border-b border-white/[0.08]">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-[var(--secondary)] text-white flex items-center justify-center font-bold shadow-md shadow-[var(--primary)]/30">
+                  <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold shadow-md shadow-indigo-500/30 border border-white/20">
                     <Terminal className="h-4 w-4 text-white" />
                   </div>
                   <div className="flex flex-col">
                     <span className="font-bold text-sm text-[var(--text)]">Shrinath Bhosale</span>
-                    <span className="text-[10px] text-[var(--primary)] font-semibold font-mono uppercase">
+                    <span className="text-[10px] text-blue-400 font-semibold font-mono uppercase">
                       Release Engineer & DevOps
                     </span>
                   </div>
@@ -72,14 +72,14 @@ export function MobileNavigation({
                   size="icon"
                   onClick={onClose}
                   aria-label="Close mobile menu"
-                  className="rounded-full text-[var(--text)]"
+                  className="rounded-full text-slate-300 hover:text-white"
                 >
                   <X className="h-5 w-5" />
                 </Button>
               </div>
 
               {/* Navigation Links */}
-              <nav aria-label="Mobile Navigation" className="mt-6 flex flex-col gap-1.5">
+              <nav aria-label="Mobile Navigation" className="mt-6 flex flex-col gap-2">
                 {items.map((item) => {
                   const isActive = pathname === item.href;
                   return (
@@ -90,13 +90,13 @@ export function MobileNavigation({
                       className={cn(
                         'px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-between',
                         isActive
-                          ? 'bg-gradient-to-r from-[var(--primary)]/20 to-[var(--secondary)]/10 text-[var(--primary)] border border-[var(--primary)]/30 font-extrabold'
-                          : 'text-[var(--text)] hover:bg-[var(--surface-elevated)] hover:text-[var(--primary)]'
+                          ? 'bg-gradient-to-r from-blue-600/25 to-violet-600/20 text-blue-300 border border-blue-500/30 font-bold shadow-sm'
+                          : 'text-slate-300 hover:bg-white/[0.06] hover:text-white border border-transparent'
                       )}
                     >
                       <span>{item.label}</span>
                       {isActive ? (
-                        <div className="h-2 w-2 rounded-full bg-[var(--primary)] shadow-sm shadow-[var(--primary)]" />
+                        <div className="h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_6px_rgba(96,165,250,0.8)]" />
                       ) : (
                         <ChevronRight className="h-4 w-4 opacity-40" />
                       )}
@@ -107,9 +107,9 @@ export function MobileNavigation({
             </div>
 
             {/* Footer */}
-            <div className="pt-6 border-t border-[var(--border)] text-xs text-[var(--muted)] flex flex-col gap-1 font-mono">
-              <p className="font-bold text-[var(--text)]">Shrinath Bhosale Portfolio</p>
-              <p className="opacity-80">Release Engineering & 24/7 Support</p>
+            <div className="pt-6 border-t border-white/[0.08] text-xs text-slate-400 flex flex-col gap-1 font-mono">
+              <p className="font-bold text-white">Shrinath Bhosale Portfolio</p>
+              <p className="opacity-70">Release Engineering & 24/7 Support</p>
             </div>
           </motion.div>
         </div>

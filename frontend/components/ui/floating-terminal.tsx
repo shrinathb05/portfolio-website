@@ -49,17 +49,17 @@ export function FloatingTerminal() {
           y: -4,
           scale: 1.01,
         }}
-        className="rounded-2xl bg-[#0F1420] border border-[var(--border)] hover:border-[#8B5CF6]/40 shadow-2xl shadow-black/50 hover:shadow-[#8B5CF6]/10 transition-all duration-300 overflow-hidden font-mono text-xs"
+        className="rounded-2xl bg-[#060a17]/85 backdrop-blur-2xl border border-white/[0.12] hover:border-blue-500/40 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)] hover:shadow-[0_24px_60px_-12px_rgba(59,130,246,0.25)] ring-1 ring-inset ring-white/[0.08] transition-all duration-300 overflow-hidden font-mono text-xs relative"
       >
         {/* Terminal Header Bar */}
-        <div className="bg-[#151B29] px-4 py-3 border-b border-[var(--border)] flex items-center justify-between select-none">
+        <div className="bg-[#0b1022]/90 px-4 py-3 border-b border-white/[0.08] flex items-center justify-between select-none backdrop-blur-md">
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-[#FB7185] inline-block shadow-sm" />
-            <span className="h-3 w-3 rounded-full bg-[#FBBF24] inline-block shadow-sm" />
-            <span className="h-3 w-3 rounded-full bg-[#4ADE80] inline-block shadow-sm" />
+            <span className="h-3 w-3 rounded-full bg-rose-500/90 inline-block shadow-[0_0_6px_rgba(244,63,94,0.6)]" />
+            <span className="h-3 w-3 rounded-full bg-amber-400/90 inline-block shadow-[0_0_6px_rgba(251,191,36,0.6)]" />
+            <span className="h-3 w-3 rounded-full bg-emerald-400/90 inline-block shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
           </div>
-          <div className="text-[11px] text-[#94A3B8] font-semibold tracking-wide flex items-center gap-1.5">
-            <span className="text-[#8B5CF6]">~</span>
+          <div className="text-[11px] text-slate-400 font-semibold tracking-wide flex items-center gap-1.5">
+            <span className="text-blue-400">~</span>
             <span>/release-engineering</span>
           </div>
           <div className="w-12" /> {/* Spacer for centering */}
@@ -70,10 +70,10 @@ export function FloatingTerminal() {
           {/* Command 1: whoami */}
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[#2DD4BF] font-bold">$</span>
-              <span className="text-[#F8FAFC] font-semibold">{typedCommand}</span>
+              <span className="text-cyan-400 font-bold">$</span>
+              <span className="text-white font-semibold">{typedCommand}</span>
               {typedCommand.length < fullCommand.length && (
-                <span className="h-4 w-2 bg-[#8B5CF6] animate-pulse inline-block" />
+                <span className="h-4 w-2 bg-blue-500 animate-pulse inline-block" />
               )}
             </div>
             {typedCommand.length >= fullCommand.length && (
@@ -81,7 +81,7 @@ export function FloatingTerminal() {
                 initial={{ opacity: 0, x: -4 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.2 }}
-                className="text-[#94A3B8] pl-4 font-semibold"
+                className="text-slate-400 pl-4 font-semibold"
               >
                 shrinath@production
               </motion.p>
@@ -97,10 +97,10 @@ export function FloatingTerminal() {
             className="space-y-1 pt-1"
           >
             <div className="flex items-center gap-2">
-              <span className="text-[#2DD4BF] font-bold">$</span>
-              <span className="text-[#F8FAFC] font-semibold">role</span>
+              <span className="text-cyan-400 font-bold">$</span>
+              <span className="text-white font-semibold">role</span>
             </div>
-            <p className="text-[#8B5CF6] pl-4 font-bold">
+            <p className="text-blue-400 pl-4 font-bold">
               Release Engineer / DevOps Specialist
             </p>
           </motion.div>
@@ -114,14 +114,14 @@ export function FloatingTerminal() {
             className="space-y-1 pt-1"
           >
             <div className="flex items-center gap-2">
-              <span className="text-[#2DD4BF] font-bold">$</span>
-              <span className="text-[#F8FAFC] font-semibold">skills</span>
+              <span className="text-cyan-400 font-bold">$</span>
+              <span className="text-white font-semibold">skills</span>
             </div>
             <div className="flex flex-wrap gap-2 pl-4 pt-1">
               {['CI/CD', 'Cloud', 'Automation', 'Database Ops', 'SRE'].map((skill) => (
                 <span
                   key={skill}
-                  className="px-2 py-0.5 rounded-md bg-[#151B29] border border-[#8B5CF6]/20 text-[11px] text-[#2DD4BF] font-medium"
+                  className="px-2.5 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.1] text-[11px] text-cyan-300 font-medium shadow-sm"
                 >
                   {skill}
                 </span>
@@ -138,11 +138,11 @@ export function FloatingTerminal() {
             className="space-y-1 pt-1"
           >
             <div className="flex items-center gap-2">
-              <span className="text-[#2DD4BF] font-bold">$</span>
-              <span className="text-[#F8FAFC] font-semibold">status</span>
+              <span className="text-cyan-400 font-bold">$</span>
+              <span className="text-white font-semibold">status</span>
             </div>
-            <div className="pl-4 flex items-center gap-2 text-[#4ADE80] font-bold">
-              <span className="h-2 w-2 rounded-full bg-[#4ADE80] animate-pulse" />
+            <div className="pl-4 flex items-center gap-2 text-emerald-400 font-bold">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
               <span>SYSTEMS OPERATIONAL</span>
             </div>
           </motion.div>
@@ -156,10 +156,10 @@ export function FloatingTerminal() {
             className="space-y-1 pt-1"
           >
             <div className="flex items-center gap-2">
-              <span className="text-[#2DD4BF] font-bold">$</span>
-              <span className="text-[#F8FAFC] font-semibold">uptime</span>
+              <span className="text-cyan-400 font-bold">$</span>
+              <span className="text-white font-semibold">uptime</span>
             </div>
-            <p className="text-[#CBD5E1] pl-4 font-bold">99.9% Production Availability</p>
+            <p className="text-slate-200 pl-4 font-bold">99.9% Production Availability</p>
           </motion.div>
 
           {/* Command 6: echo */}
@@ -171,18 +171,18 @@ export function FloatingTerminal() {
             className="space-y-1 pt-1"
           >
             <div className="flex items-center gap-2">
-              <span className="text-[#2DD4BF] font-bold">$</span>
-              <span className="text-[#F8FAFC] font-semibold">echo &quot;Ship. Monitor. Improve.&quot;</span>
+              <span className="text-cyan-400 font-bold">$</span>
+              <span className="text-white font-semibold">echo &quot;Ship. Monitor. Improve.&quot;</span>
             </div>
-            <p className="text-[#2DD4BF] pl-4 italic font-semibold">
+            <p className="text-cyan-300 pl-4 italic font-semibold">
               &quot;Ship. Monitor. Improve.&quot;
             </p>
           </motion.div>
 
           {/* Active Prompt Line with Blinking Cursor */}
-          <div className="flex items-center gap-2 pt-2 text-[#94A3B8]">
-            <span className="text-[#8B5CF6] font-bold">release-engineer@shrinath:~$</span>
-            <span className="h-4 w-2 bg-[#2DD4BF] animate-pulse inline-block" />
+          <div className="flex items-center gap-2 pt-2 text-slate-400 text-[10px] sm:text-xs min-w-0">
+            <span className="text-blue-400 font-bold truncate">release-engineer@shrinath:~$</span>
+            <span className="h-4 w-2 bg-cyan-400 animate-pulse inline-block shrink-0" />
           </div>
         </div>
       </motion.div>

@@ -49,16 +49,16 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 
     const variants = {
       primary:
-        'bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)] shadow-lg shadow-[var(--primary)]/30 hover:shadow-[var(--primary)]/50 active:scale-[0.98] border border-[var(--primary)]/40',
+        'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white hover:brightness-110 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 active:scale-[0.98] border border-white/20',
       secondary:
-        'bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)]/50 hover:bg-[var(--muted-background)] hover:shadow-md hover:shadow-[var(--accent)]/10',
+        'bg-white/[0.06] text-white hover:bg-white/[0.12] border border-white/[0.12] hover:border-white/[0.24] backdrop-blur-xl shadow-md shadow-black/25',
       outline:
-        'border border-[var(--border)] bg-transparent text-[var(--text)] hover:bg-[var(--muted-background)] hover:border-[var(--primary)] hover:text-[var(--primary)]',
+        'border border-white/[0.14] bg-white/[0.02] text-white hover:bg-white/[0.08] hover:border-blue-400/50 backdrop-blur-md shadow-sm',
       ghost:
-        'bg-transparent text-[var(--text)] hover:bg-[var(--muted-background)] hover:text-[var(--primary)]',
+        'bg-transparent text-white/80 hover:text-white hover:bg-white/[0.07] backdrop-blur-sm',
       danger:
-        'bg-rose-600 text-white hover:bg-rose-700 shadow-md shadow-rose-600/25 active:scale-[0.98]',
-      link: 'bg-transparent text-[var(--primary)] hover:underline p-0 h-auto underline-offset-4',
+        'bg-rose-500/90 text-white hover:bg-rose-600 shadow-md shadow-rose-600/25 border border-rose-400/30 active:scale-[0.98]',
+      link: 'bg-transparent text-blue-400 hover:text-blue-300 hover:underline p-0 h-auto underline-offset-4',
     };
 
     const sizes = {

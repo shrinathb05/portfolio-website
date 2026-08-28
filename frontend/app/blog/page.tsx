@@ -108,7 +108,7 @@ export default function BlogPage() {
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient">
+      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero">
         <Container size="xl">
           <div className="flex flex-col gap-3">
             <FadeUp delay={0.1}>
@@ -134,15 +134,15 @@ export default function BlogPage() {
 
             {/* Stats Bar */}
             <FadeUp delay={0.4}>
-              <div className="mt-6 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
+              <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-white/[0.08] text-xs sm:text-sm font-mono">
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-xl text-[var(--primary)]">{blogData.meta.total}</span>
-                  <span className="text-[var(--muted)]">Articles</span>
+                  <span className="font-extrabold text-lg sm:text-xl text-blue-400">{blogData.meta.total}</span>
+                  <span className="text-[var(--muted)]">Articles Published</span>
                 </div>
-                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="hidden sm:block h-4 w-px bg-white/[0.1]" />
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-xl text-[var(--success)]">Shrinath Bhosale</span>
-                  <span className="text-[var(--muted)]">Author</span>
+                  <span className="font-extrabold text-lg sm:text-xl text-emerald-400">Shrinath Bhosale</span>
+                  <span className="text-[var(--muted)]">Author & Engineer</span>
                 </div>
               </div>
             </FadeUp>
@@ -154,20 +154,21 @@ export default function BlogPage() {
       <main className="flex-1">
         {/* Featured Article Banner */}
         {featuredPost && !searchTerm && selectedCategory === 'All' && (
-          <Section spacing="md" className="border-b border-[var(--border)] bg-[var(--surface-elevated)]">
+          <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-slate-50/50 dark:bg-white/[0.01]">
             <Container size="xl">
-              <Card variant="glass" className="p-6 md:p-10 border-[var(--border)]">
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <Card variant="glass" className="p-6 md:p-10 relative overflow-hidden">
+                <div className="pointer-events-none absolute inset-0 bg-radial-hero" />
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
                   <div className="flex flex-col gap-3 max-w-3xl">
                     <div className="flex items-center gap-2 font-mono text-xs">
                       <Badge variant="primary" size="sm">Featured Article</Badge>
-                      <Badge variant="outline" size="sm" className="border-[var(--border)]">{featuredPost.category}</Badge>
-                      <span className="text-xs text-[var(--muted)] flex items-center gap-1">
-                        <Clock className="h-3 w-3 text-[var(--primary)]" /> {featuredPost.readingTime}
+                      <Badge variant="outline" size="sm">{featuredPost.category}</Badge>
+                      <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                        <Clock className="h-3 w-3 text-blue-500 dark:text-blue-400" /> {featuredPost.readingTime}
                       </span>
                     </div>
 
-                    <Heading level={2} size="h2" className="leading-snug">
+                    <Heading level={2} size="h2" gradient className="leading-snug">
                       {featuredPost.title}
                     </Heading>
 
@@ -177,12 +178,12 @@ export default function BlogPage() {
 
                     <div className="flex items-center gap-4 pt-2 font-mono text-xs">
                       <Link href={`/blog/${featuredPost.slug}`}>
-                        <Button rightIcon={<ArrowRight className="h-4 w-4" />} className="font-bold">
+                        <Button rightIcon={<ArrowRight className="h-4 w-4" />} className="font-bold shadow-lg shadow-indigo-500/25">
                           Read Full Article
                         </Button>
                       </Link>
-                      <span className="text-xs text-[var(--muted)] flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-[var(--primary)]" /> {featuredPost.publishedAt}
+                      <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                        <Calendar className="h-3.5 w-3.5 text-blue-500 dark:text-blue-400" /> {featuredPost.publishedAt}
                       </span>
                     </div>
                   </div>
@@ -201,32 +202,32 @@ export default function BlogPage() {
                   placeholder="Search articles, tags, or categories..."
                   value={searchTerm}
                   onChange={handleSearchChange}
-                  leftIcon={<Search className="h-4 w-4 text-[var(--primary)]" />}
+                  leftIcon={<Search className="h-4 w-4 text-blue-500 dark:text-blue-400" />}
                   rightIcon={
                     searchTerm ? (
                       <button
                         onClick={() => setSearchTerm('')}
                         aria-label="Clear search"
-                        className="hover:text-[var(--text)] transition-colors p-0.5 rounded"
+                        className="hover:text-blue-500 transition-colors p-0.5 rounded"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     ) : undefined
                   }
-                  className="w-full bg-[var(--surface-elevated)] border-[var(--border)] font-mono text-xs"
+                  className="w-full font-mono text-xs"
                 />
               </div>
 
               {/* Category Filter Chips */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-                <span className="text-xs text-[var(--muted)] font-mono font-semibold shrink-0 mr-1">
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-semibold shrink-0 mr-1">
                   CATEGORY:
                 </span>
                 {categories.map((cat) => (
                   <button key={cat} onClick={() => handleCategorySelect(cat)} className="shrink-0">
                     <Badge
                       variant={selectedCategory === cat ? 'primary' : 'outline'}
-                      className="cursor-pointer transition-all font-mono text-xs border-[var(--border)]"
+                      className="cursor-pointer transition-all font-mono text-xs"
                     >
                       {cat}
                     </Badge>
@@ -239,7 +240,7 @@ export default function BlogPage() {
             {isLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[1, 2, 3].map((idx) => (
-                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4 border-[var(--border)]">
+                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4">
                     <Skeleton shape="text" className="w-1/3 h-4" />
                     <Skeleton shape="text" className="w-full h-6" />
                     <Skeleton shape="text" className="w-full h-4" />
@@ -247,9 +248,9 @@ export default function BlogPage() {
                 ))}
               </div>
             ) : blogData.data.length === 0 ? (
-              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-12 border-[var(--border)]">
-                <div className="h-16 w-16 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--primary)] flex items-center justify-center">
-                  <Search className="h-8 w-8 text-[var(--primary)]" />
+              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-12">
+                <div className="h-16 w-16 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] text-blue-500 dark:text-blue-400 flex items-center justify-center">
+                  <Search className="h-8 w-8 text-blue-500 dark:text-blue-400" />
                 </div>
                 <Heading level={3} size="h3">
                   No Articles Found
@@ -259,7 +260,7 @@ export default function BlogPage() {
                 </p>
                 <Button
                   variant="outline"
-                  leftIcon={<RotateCcw className="h-4 w-4 text-[var(--primary)]" />}
+                  leftIcon={<RotateCcw className="h-4 w-4 text-blue-500 dark:text-blue-400" />}
                   onClick={handleResetFilters}
                   className="mt-2 font-mono"
                 >
@@ -270,18 +271,18 @@ export default function BlogPage() {
               <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {blogData.data.map((post) => (
                   <StaggerScrollItem key={post.id}>
-                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full border-[var(--border)] transition-all duration-200">
+                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full transition-all duration-200">
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3">
-                          <Badge variant="outline" size="sm" className="font-mono text-xs border-[var(--border)]">
+                          <Badge variant="outline" size="sm" className="font-mono text-xs">
                             {post.category}
                           </Badge>
-                          <span className="text-xs text-[var(--muted)] font-mono flex items-center gap-1">
-                            <Clock className="h-3 w-3 text-[var(--primary)]" /> {post.readingTime}
+                          <span className="text-xs text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1">
+                            <Clock className="h-3 w-3 text-blue-500 dark:text-blue-400" /> {post.readingTime}
                           </span>
                         </div>
 
-                        <h3 className="font-bold text-base md:text-lg text-[var(--text)] tracking-tight leading-snug hover:text-[var(--primary)] transition-colors">
+                        <h3 className="font-bold text-base md:text-lg text-[var(--text)] tracking-tight leading-snug hover:text-blue-500 transition-colors">
                           {post.title}
                         </h3>
 
@@ -298,10 +299,10 @@ export default function BlogPage() {
                         </div>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted)] font-mono">
+                      <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between text-xs text-[var(--muted)] font-mono">
                         <span>{post.publishedAt}</span>
                         <Link href={`/blog/${post.slug}`}>
-                          <span className="text-[var(--primary)] font-bold flex items-center gap-1 hover:underline cursor-pointer">
+                          <span className="text-blue-600 dark:text-blue-400 font-bold flex items-center gap-1 hover:underline cursor-pointer">
                             Read Post <ArrowRight className="h-3.5 w-3.5" />
                           </span>
                         </Link>

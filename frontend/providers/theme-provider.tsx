@@ -11,8 +11,9 @@ export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
     <NextThemesProvider
       attribute="class"
       defaultTheme="dark"
-      enableSystem
-      disableTransitionOnChange={false}
+      forcedTheme="dark"
+      enableSystem={false}
+      disableTransitionOnChange
       {...props}
     >
       {children}

@@ -112,10 +112,10 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
       <ResponsiveHeader />
 
       {/* Header Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-gradient-to-b from-[var(--surface)] to-[var(--background)]">
+      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero">
         <Container size="xl">
           <div className="flex flex-col gap-4 max-w-4xl">
-            <Link href="/problems" className="flex items-center gap-2 text-xs font-semibold text-[var(--muted)] hover:text-[var(--primary)] transition-colors w-fit">
+            <Link href="/problems" className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-colors w-fit">
               <ArrowLeft className="h-4 w-4" /> Back to All Case Studies
             </Link>
 
@@ -123,8 +123,8 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
               <Badge variant="primary" icon={<Wrench className="h-3.5 w-3.5" />}>
                 {problem.category}
               </Badge>
-              <span className="text-xs text-[var(--muted)] flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5" /> Published {problem.createdAt}
+              <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 font-mono">
+                <Calendar className="h-3.5 w-3.5 text-blue-500 dark:text-blue-400" /> Published {problem.createdAt}
               </span>
             </div>
 
@@ -138,7 +138,7 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
 
             <div className="flex flex-wrap gap-2 pt-2">
               {problem.technologies && problem.technologies.map((tech, idx) => (
-                <Badge key={idx} variant="outline">
+                <Badge key={idx} variant="outline" className="font-mono text-xs">
                   {tech}
                 </Badge>
               ))}
@@ -158,14 +158,14 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
                 {problem.problem && (
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
-                      <div className="p-2 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)]">
+                      <div className="p-2 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
                         <AlertTriangle className="h-5 w-5" />
                       </div>
-                      <Heading level={2} size="h3">
+                      <Heading level={2} size="h3" gradient>
                         Problem Statement
                       </Heading>
                     </div>
-                    <Card variant="default" className="p-6 border-l-4 border-l-[var(--primary)]">
+                    <Card variant="default" className="p-6 border-l-4 border-l-rose-500/80">
                       <p className="text-sm md:text-base text-[var(--text)] leading-relaxed">
                         {problem.problem}
                       </p>
@@ -176,7 +176,7 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
                 {/* 2. System Context */}
                 {problem.context && (
                   <div className="space-y-3">
-                    <Heading level={2} size="h3">
+                    <Heading level={2} size="h3" gradient>
                       Operational Context
                     </Heading>
                     <p className="text-sm md:text-base text-[var(--muted)] leading-relaxed">
@@ -188,7 +188,7 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
                 {/* 3. Investigation & Root Cause */}
                 {(problem.investigation || problem.rootCause) && (
                   <div className="space-y-4">
-                    <Heading level={2} size="h3">
+                    <Heading level={2} size="h3" gradient>
                       Investigation & Root Cause Analysis (RCA)
                     </Heading>
                     {problem.investigation && (
@@ -197,8 +197,8 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
                       </p>
                     )}
                     {problem.rootCause && (
-                      <Card variant="default" className="p-5 bg-[var(--surface)] border-[var(--border)]">
-                        <h4 className="font-bold text-sm text-[var(--text)] mb-1">Identified Root Cause:</h4>
+                      <Card variant="default" className="p-5 bg-slate-50/80 dark:bg-white/[0.03] border-slate-200/80 dark:border-white/[0.08]">
+                        <h4 className="font-bold text-sm text-blue-600 dark:text-blue-400 mb-1 font-mono">Identified Root Cause:</h4>
                         <p className="text-xs md:text-sm text-[var(--muted)] leading-relaxed">
                           {problem.rootCause}
                         </p>
@@ -210,7 +210,7 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
                 {/* 4. Solution & Implementation */}
                 {(problem.solution || (problem.implementation && problem.implementation.length > 0)) && (
                   <div className="space-y-4">
-                    <Heading level={2} size="h3">
+                    <Heading level={2} size="h3" gradient>
                       Solution & Execution Steps
                     </Heading>
                     {problem.solution && (
@@ -222,7 +222,7 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
                       <div className="space-y-3 pt-2">
                         {problem.implementation.map((step, idx) => (
                           <Card key={idx} variant="default" className="p-4 flex items-start gap-3">
-                            <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                            <div className="h-6 w-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold font-mono">
                               {idx + 1}
                             </div>
                             <p className="text-xs md:text-sm text-[var(--text)] font-medium leading-normal">
@@ -237,13 +237,13 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
 
                 {/* 5. Result & Lessons Learned */}
                 {(problem.result || (problem.lessonsLearned && problem.lessonsLearned.length > 0)) && (
-                  <div className="space-y-4 pt-4 border-t border-[var(--border)]">
-                    <Heading level={2} size="h3">
+                  <div className="space-y-4 pt-4 border-t border-slate-200/80 dark:border-white/[0.08]">
+                    <Heading level={2} size="h3" gradient>
                       Outcome & Operational Lessons Learned
                     </Heading>
                     {problem.result && (
-                      <Card variant="glass" className="p-6 border-emerald-500/30">
-                        <div className="flex items-center gap-2 mb-2 text-emerald-500 font-bold text-sm">
+                      <Card variant="glass" className="p-6 border-emerald-500/30 bg-emerald-500/[0.03]">
+                        <div className="flex items-center gap-2 mb-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm font-mono">
                           <CheckCircle2 className="h-5 w-5" /> Verifiable Operational Result
                         </div>
                         <p className="text-sm text-[var(--text)] font-medium leading-relaxed">
@@ -254,11 +254,11 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
 
                     {problem.lessonsLearned && problem.lessonsLearned.length > 0 && (
                       <div className="space-y-2 pt-2">
-                        <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--muted)]">Key Takeaways:</h4>
+                        <h4 className="font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">Key Takeaways:</h4>
                         <div className="space-y-2">
                           {problem.lessonsLearned.map((lesson, idx) => (
                             <div key={idx} className="flex items-start gap-2 text-xs md:text-sm text-[var(--muted)]">
-                              <span className="text-[var(--primary)] font-bold">•</span>
+                              <span className="text-blue-500 dark:text-blue-400 font-bold">•</span>
                               <span>{lesson}</span>
                             </div>
                           ))}
@@ -275,30 +275,30 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
               {/* Right Column (4 Cols): Sidebar Specs */}
               <div className="lg:col-span-4 flex flex-col gap-6">
                 <Card variant="default" className="p-6 flex flex-col gap-4 sticky top-24">
-                  <h3 className="font-bold text-base text-[var(--text)] border-b border-[var(--border)] pb-3">
+                  <h3 className="font-bold text-base text-[var(--text)] border-b border-slate-200/80 dark:border-white/[0.08] pb-3 font-mono">
                     Case Study Summary
                   </h3>
-                  <div className="space-y-3 text-xs">
+                  <div className="space-y-3 text-xs font-mono">
                     <div>
-                      <span className="text-[var(--muted)] block">Domain Category</span>
+                      <span className="text-slate-500 dark:text-slate-400 block">Domain Category</span>
                       <span className="font-semibold text-[var(--text)]">{problem.category}</span>
                     </div>
                     <div>
-                      <span className="text-[var(--muted)] block">Engineer & Author</span>
+                      <span className="text-slate-500 dark:text-slate-400 block">Engineer & Author</span>
                       <span className="font-semibold text-[var(--text)]">Shrinath Bhosale</span>
                     </div>
                     <div>
-                      <span className="text-[var(--muted)] block">Verification Date</span>
+                      <span className="text-slate-500 dark:text-slate-400 block">Verification Date</span>
                       <span className="font-semibold text-[var(--text)]">{problem.createdAt}</span>
                     </div>
                   </div>
 
                   {problem.technologies && problem.technologies.length > 0 && (
-                    <div className="pt-3 border-t border-[var(--border)]">
-                      <span className="text-xs text-[var(--muted)] font-semibold block mb-2">Technologies Used</span>
+                    <div className="pt-3 border-t border-slate-200/80 dark:border-white/[0.08]">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold block mb-2 font-mono">Technologies Used</span>
                       <div className="flex flex-wrap gap-1.5">
                         {problem.technologies.map((t, idx) => (
-                          <Badge key={idx} variant="outline" size="sm">
+                          <Badge key={idx} variant="outline" size="sm" className="font-mono">
                             {t}
                           </Badge>
                         ))}
@@ -306,7 +306,7 @@ export default function ProblemDetailPage({ params }: ProblemPageProps) {
                     </div>
                   )}
 
-                  <div className="pt-4 border-t border-[var(--border)]">
+                  <div className="pt-4 border-t border-slate-200/80 dark:border-white/[0.08]">
                     <Link href="/problems">
                       <Button variant="outline" size="sm" className="w-full" leftIcon={<ArrowLeft className="h-4 w-4" />}>
                         All Case Studies

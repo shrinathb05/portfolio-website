@@ -20,7 +20,6 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/auth-context';
-import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -76,19 +75,19 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
   return (
     <div className="min-h-screen flex bg-[var(--background)] text-[var(--text)] transition-colors duration-200">
       {/* Desktop Sidebar Navigation */}
-      <aside className="hidden lg:flex w-64 flex-col border-r border-[var(--border)] bg-[var(--surface)] shrink-0 sticky top-0 h-screen z-40">
+      <aside className="hidden lg:flex w-64 flex-col border-r border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#080d1a]/95 backdrop-blur-2xl shrink-0 sticky top-0 h-screen z-40">
         {/* Brand Logo Header */}
-        <div className="h-16 px-6 border-b border-[var(--border)] flex items-center justify-between">
+        <div className="h-16 px-6 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-[var(--primary)] text-white flex items-center justify-center font-bold shadow-md">
+            <div className="h-8 w-8 rounded-lg bg-gradient-to-tr from-blue-600 to-violet-600 text-white flex items-center justify-center font-bold shadow-md shadow-indigo-500/20 border border-white/20">
               <Layers className="h-4 w-4" />
             </div>
             <div className="flex flex-col">
               <span className="font-extrabold text-sm text-[var(--text)] leading-tight">Admin Portal</span>
-              <span className="text-[10px] text-[var(--muted)] uppercase font-semibold">Shrinath Bhosale</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold font-mono">Shrinath Bhosale</span>
             </div>
           </Link>
-          <Badge variant="primary" size="sm">v1.0</Badge>
+          <Badge variant="primary" size="sm" className="font-mono text-[10px]">v1.0</Badge>
         </div>
 
         {/* Navigation Items */}
@@ -100,8 +99,8 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
                 <div
                   className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-[var(--primary)] text-white shadow-md shadow-[var(--primary)]/20'
-                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--muted-background)]'
+                      ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-lg shadow-indigo-500/25 border border-white/20'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -116,16 +115,16 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
         </nav>
 
         {/* User Info & Footer Logout */}
-        <div className="p-4 border-t border-[var(--border)] flex flex-col gap-3">
+        <div className="p-4 border-t border-slate-200/80 dark:border-white/[0.08] flex flex-col gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-[var(--primary)]/20 text-[var(--primary)] font-bold text-xs flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-blue-600 to-violet-600 text-white font-bold text-xs flex items-center justify-center shrink-0 border border-white/20">
               SB
             </div>
             <div className="flex flex-col min-w-0 flex-1">
               <span className="text-xs font-bold text-[var(--text)] truncate">
                 {user?.firstName ? `${user.firstName} ${user.lastName || ''}` : 'Shrinath Bhosale'}
               </span>
-              <span className="text-[10px] text-[var(--muted)] truncate">{user?.email}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 truncate font-mono">{user?.email}</span>
             </div>
           </div>
 
@@ -134,7 +133,7 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
             size="sm"
             onClick={logout}
             leftIcon={<LogOut className="h-3.5 w-3.5" />}
-            className="w-full text-xs"
+            className="w-full text-xs font-mono"
           >
             Sign Out
           </Button>
@@ -142,9 +141,9 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
       </aside>
 
       {/* Main Container Area */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 bg-[var(--background)]">
         {/* Top Header Bar */}
-        <header className="h-16 px-4 md:px-8 border-b border-[var(--border)] bg-[var(--surface)] sticky top-0 z-30 flex items-center justify-between gap-4">
+        <header className="h-16 px-4 md:px-8 border-b border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-[#080d1a]/80 backdrop-blur-xl sticky top-0 z-30 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
@@ -162,11 +161,10 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
 
           <div className="flex items-center gap-3">
             <Link href="/" target="_blank">
-              <Button variant="ghost" size="sm" className="hidden sm:flex text-xs">
+              <Button variant="ghost" size="sm" className="hidden sm:flex text-xs font-mono">
                 View Public Site
               </Button>
             </Link>
-            <ThemeToggle />
           </div>
         </header>
 
@@ -177,10 +175,10 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
       {/* Mobile Drawer Navigation */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-md" onClick={() => setMobileOpen(false)} />
 
-          <div className="relative w-72 max-w-[80vw] bg-[var(--surface)] text-[var(--text)] flex flex-col h-full z-10 shadow-2xl">
-            <div className="h-16 px-6 border-b border-[var(--border)] flex items-center justify-between">
+          <div className="relative w-72 max-w-[80vw] bg-white dark:bg-[#080d1a] border-r border-slate-200 dark:border-white/[0.1] text-[var(--text)] flex flex-col h-full z-10 shadow-2xl">
+            <div className="h-16 px-6 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between">
               <span className="font-bold text-sm text-[var(--text)]">Admin Menu</span>
               <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)}>
                 <X className="h-5 w-5" />
@@ -193,8 +191,8 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
                   <div
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold ${
                       pathname === item.href
-                        ? 'bg-[var(--primary)] text-white'
-                        : 'text-[var(--muted)] hover:bg-[var(--muted-background)]'
+                        ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.04]'
                     }`}
                   >
                     {item.icon}
@@ -204,8 +202,8 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
               ))}
             </nav>
 
-            <div className="p-4 border-t border-[var(--border)]">
-              <Button variant="outline" size="sm" onClick={logout} leftIcon={<LogOut className="h-4 w-4" />} className="w-full">
+            <div className="p-4 border-t border-slate-200/80 dark:border-white/[0.08]">
+              <Button variant="outline" size="sm" onClick={logout} leftIcon={<LogOut className="h-4 w-4" />} className="w-full font-mono">
                 Sign Out
               </Button>
             </div>

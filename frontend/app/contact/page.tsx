@@ -125,15 +125,15 @@ export default function ContactPage() {
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient relative overflow-hidden">
+      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero relative overflow-hidden">
         <Container size="xl">
           <div className="flex flex-col gap-3">
             <FadeUp delay={0.1}>
               <div className="flex items-center gap-2 font-mono text-xs">
-                <Badge variant="accent" icon={<Mail className="h-3.5 w-3.5" />}>
+                <Badge variant="primary" icon={<Mail className="h-3.5 w-3.5" />}>
                   DIRECT COMMUNICATION
                 </Badge>
-                <Badge variant="success" icon={<span className="h-2 w-2 rounded-full bg-[var(--success)] animate-pulse" />}>
+                <Badge variant="success" icon={<span className="h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />}>
                   AVAILABLE FOR OPPORTUNITIES
                 </Badge>
               </div>
@@ -164,7 +164,7 @@ export default function ContactPage() {
                 <FadeUp>
                   <div className="flex flex-col gap-2 mb-2">
                     <Badge variant="secondary" className="w-fit font-mono">CONTACT DETAILS</Badge>
-                    <Heading level={2} size="h2">
+                    <Heading level={2} size="h2" gradient>
                       Reach Out Directly
                     </Heading>
                     <p className="text-sm text-[var(--muted)]">
@@ -176,16 +176,16 @@ export default function ContactPage() {
                 <StaggerScrollContainer className="flex flex-col gap-4">
                   {/* Email Card */}
                   <StaggerScrollItem>
-                    <Card variant="default" isHoverable className="p-5 flex items-center justify-between gap-4 transition-all duration-200">
-                      <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-[var(--surface-elevated)] text-[var(--primary)] shrink-0 border border-[var(--border)]">
+                    <Card variant="default" isHoverable className="p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 transition-all duration-200">
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
+                        <div className="p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] text-blue-400 shrink-0 border border-white/[0.08]">
                           <Mail className="h-5 w-5" />
                         </div>
-                        <div>
-                          <p className="text-xs text-[var(--muted)] font-mono font-medium">Direct Email</p>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs text-slate-400 font-mono font-medium truncate">Direct Email</p>
                           <a
                             href={`mailto:${contactData?.email || 'bhosaleshri05@gmail.com'}`}
-                            className="font-bold text-sm text-[var(--text)] hover:text-[var(--primary)] transition-colors font-mono"
+                            className="font-bold text-xs sm:text-sm text-[var(--text)] hover:text-blue-400 transition-colors font-mono truncate block"
                           >
                             {contactData?.email || 'bhosaleshri05@gmail.com'}
                           </a>
@@ -196,22 +196,22 @@ export default function ContactPage() {
                         size="icon"
                         onClick={handleCopyEmail}
                         aria-label="Copy email address"
-                        className="shrink-0"
+                        className="shrink-0 h-9 w-9"
                       >
-                        {copiedEmail ? <CheckCircle2 className="h-4 w-4 text-[var(--success)]" /> : <Copy className="h-4 w-4 text-[var(--primary)]" />}
+                        {copiedEmail ? <CheckCircle2 className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4 text-blue-400" />}
                       </Button>
                     </Card>
                   </StaggerScrollItem>
 
                   {/* Location Card */}
                   <StaggerScrollItem>
-                    <Card variant="default" isHoverable className="p-5 flex items-center gap-3 transition-all duration-200">
-                      <div className="p-3 rounded-2xl bg-[var(--surface-elevated)] text-[var(--primary)] shrink-0 border border-[var(--border)]">
+                    <Card variant="default" isHoverable className="p-4 sm:p-5 flex items-center gap-3 transition-all duration-200">
+                      <div className="p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] text-emerald-400 shrink-0 border border-white/[0.08]">
                         <MapPin className="h-5 w-5" />
                       </div>
-                      <div>
-                        <p className="text-xs text-[var(--muted)] font-mono font-medium">Location</p>
-                        <p className="font-bold text-sm text-[var(--text)]">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs text-slate-400 font-mono font-medium truncate">Location</p>
+                        <p className="font-bold text-xs sm:text-sm text-[var(--text)] truncate">
                           {contactData?.location || 'Dombivli, Thane, India'}
                         </p>
                       </div>
@@ -220,44 +220,46 @@ export default function ContactPage() {
 
                   {/* LinkedIn Card */}
                   <StaggerScrollItem>
-                    <Card variant="default" isHoverable className="p-5 flex items-center justify-between gap-4 transition-all duration-200">
-                      <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-[var(--surface-elevated)] text-[var(--primary)] shrink-0 border border-[var(--border)]">
+                    <Card variant="default" isHoverable className="p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 transition-all duration-200">
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
+                        <div className="p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] text-blue-400 shrink-0 border border-white/[0.08]">
                           <Share2 className="h-5 w-5" />
                         </div>
-                        <div>
-                          <p className="text-xs text-[var(--muted)] font-mono font-medium">LinkedIn Network</p>
-                          <p className="font-bold text-sm text-[var(--text)] font-mono">shrinathbhosale05</p>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs text-slate-400 font-mono font-medium truncate">LinkedIn Network</p>
+                          <p className="font-bold text-xs sm:text-sm text-[var(--text)] font-mono truncate">shrinathbhosale05</p>
                         </div>
                       </div>
                       <a
                         href={contactData?.socials.linkedin || 'https://www.linkedin.com/in/shrinathbhosale05'}
                         target="_blank"
                         rel="noreferrer"
+                        className="shrink-0"
                       >
-                        <Button variant="outline" size="sm" className="font-mono">Connect</Button>
+                        <Button variant="outline" size="sm" className="font-mono text-xs">Connect</Button>
                       </a>
                     </Card>
                   </StaggerScrollItem>
 
                   {/* GitHub Card */}
                   <StaggerScrollItem>
-                    <Card variant="default" isHoverable className="p-5 flex items-center justify-between gap-4 transition-all duration-200">
-                      <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-2xl bg-[var(--surface-elevated)] text-[var(--primary)] shrink-0 border border-[var(--border)]">
+                    <Card variant="default" isHoverable className="p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 transition-all duration-200">
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
+                        <div className="p-2.5 sm:p-3 rounded-2xl bg-white/[0.04] text-purple-400 shrink-0 border border-white/[0.08]">
                           <Code2 className="h-5 w-5" />
                         </div>
-                        <div>
-                          <p className="text-xs text-[var(--muted)] font-mono font-medium">GitHub Repository</p>
-                          <p className="font-bold text-sm text-[var(--text)] font-mono">shrinathb05</p>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs text-slate-400 font-mono font-medium truncate">GitHub Repository</p>
+                          <p className="font-bold text-xs sm:text-sm text-[var(--text)] font-mono truncate">shrinathb05</p>
                         </div>
                       </div>
                       <a
                         href={contactData?.socials.github || 'https://github.com/shrinathb05'}
                         target="_blank"
                         rel="noreferrer"
+                        className="shrink-0"
                       >
-                        <Button variant="outline" size="sm" className="font-mono">View Repos</Button>
+                        <Button variant="outline" size="sm" className="font-mono text-xs">View Repos</Button>
                       </a>
                     </Card>
                   </StaggerScrollItem>
@@ -265,12 +267,13 @@ export default function ContactPage() {
 
                 {/* Status Box */}
                 <FadeUp delay={0.2}>
-                  <Card variant="glass" className="p-6 flex flex-col gap-3 mt-2 shadow-xl">
-                    <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--primary)]">
-                      <Clock className="h-4 w-4 text-[var(--primary)]" />
+                  <Card variant="glass" className="p-6 flex flex-col gap-3 mt-2 shadow-xl relative overflow-hidden">
+                    <div className="pointer-events-none absolute inset-0 bg-radial-hero" />
+                    <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 relative z-10">
+                      <Clock className="h-4 w-4 text-blue-500 dark:text-blue-400" />
                       <span>RESPONSE TIME SLA</span>
                     </div>
-                    <p className="text-xs text-[var(--muted)] leading-relaxed">
+                    <p className="text-xs text-[var(--muted)] leading-relaxed relative z-10">
                       Typically responds within 24 hours for engineering recruitment, technical discussions, and consulting inquiries.
                     </p>
                   </Card>
@@ -285,7 +288,7 @@ export default function ContactPage() {
                       <Badge variant="primary" icon={<MessageSquare className="h-3.5 w-3.5" />} className="w-fit mb-2 font-mono">
                         SEND A MESSAGE
                       </Badge>
-                      <Heading level={2} size="h2">
+                      <Heading level={2} size="h2" gradient>
                         Inquire or Leave a Message
                       </Heading>
                       <p className="text-sm text-[var(--muted)] mt-1">
@@ -311,9 +314,8 @@ export default function ContactPage() {
                           placeholder="John Doe"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          leftIcon={<User className="h-4 w-4 text-[var(--primary)]" />}
+                          leftIcon={<User className="h-4 w-4 text-blue-500 dark:text-blue-400" />}
                           required
-                          className="bg-[var(--surface-elevated)] border-[var(--border)] hover:border-[var(--primary)]/50 focus:border-[var(--primary)] transition-colors"
                         />
 
                         <Input
@@ -322,9 +324,8 @@ export default function ContactPage() {
                           placeholder="john@example.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          leftIcon={<Mail className="h-4 w-4 text-[var(--primary)]" />}
+                          leftIcon={<Mail className="h-4 w-4 text-blue-500 dark:text-blue-400" />}
                           required
-                          className="bg-[var(--surface-elevated)] border-[var(--border)] hover:border-[var(--primary)]/50 focus:border-[var(--primary)] transition-colors"
                         />
                       </div>
 
@@ -333,8 +334,7 @@ export default function ContactPage() {
                         placeholder="Engineering Role / Project Discussion"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        leftIcon={<FileText className="h-4 w-4 text-[var(--primary)]" />}
-                        className="bg-[var(--surface-elevated)] border-[var(--border)] hover:border-[var(--primary)]/50 focus:border-[var(--primary)] transition-colors"
+                        leftIcon={<FileText className="h-4 w-4 text-blue-500 dark:text-blue-400" />}
                       />
 
                       <Textarea
@@ -344,7 +344,6 @@ export default function ContactPage() {
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         rows={5}
                         required
-                        className="bg-[var(--surface-elevated)] border-[var(--border)] hover:border-[var(--primary)]/50 focus:border-[var(--primary)] transition-colors"
                       />
 
                       <MagneticButton className="mt-2">
@@ -353,7 +352,7 @@ export default function ContactPage() {
                           size="lg"
                           isLoading={isSubmitting}
                           leftIcon={<Send className="h-4 w-4" />}
-                          className="w-full sm:w-auto font-bold"
+                          className="w-full sm:w-auto font-bold shadow-lg shadow-indigo-500/25"
                         >
                           Send Message
                         </Button>

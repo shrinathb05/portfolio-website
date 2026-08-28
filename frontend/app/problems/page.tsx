@@ -103,15 +103,15 @@ export default function ProblemsPage() {
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-[var(--border)] bg-radial-gradient">
+      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero">
         <Container size="xl">
           <div className="flex flex-col gap-3">
             <FadeUp delay={0.1}>
               <div className="flex items-center gap-2 font-mono text-xs">
-                <Badge variant="accent" icon={<Wrench className="h-3.5 w-3.5" />}>
+                <Badge variant="primary" icon={<Wrench className="h-3.5 w-3.5" />}>
                   INCIDENT MANAGEMENT & RCA
                 </Badge>
-                <Badge variant="success" icon={<CheckCircle2 className="h-3.5 w-3.5 text-[var(--success)]" />}>
+                <Badge variant="success" icon={<CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />}>
                   ZERO-FAIL RELEASES
                 </Badge>
               </div>
@@ -131,19 +131,19 @@ export default function ProblemsPage() {
 
             {/* Statistics Bar */}
             <FadeUp delay={0.4}>
-              <div className="mt-6 flex flex-wrap items-center gap-6 pt-6 border-t border-[var(--border)] text-sm font-mono">
+              <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-white/[0.08] text-xs sm:text-sm font-mono">
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-xl text-[var(--primary)]">{problemData.meta.total}</span>
+                  <span className="font-extrabold text-lg sm:text-xl text-blue-400">{problemData.meta.total}</span>
                   <span className="text-[var(--muted)]">RCA Case Studies</span>
                 </div>
-                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="hidden sm:block h-4 w-px bg-white/[0.1]" />
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-xl text-[var(--success)]">100%</span>
+                  <span className="font-extrabold text-lg sm:text-xl text-emerald-400">100%</span>
                   <span className="text-[var(--muted)]">Resolved & Documented</span>
                 </div>
-                <div className="h-4 w-px bg-[var(--border)]" />
+                <div className="hidden sm:block h-4 w-px bg-white/[0.1]" />
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-xl text-[var(--secondary)]">0%</span>
+                  <span className="font-extrabold text-lg sm:text-xl text-purple-400">0%</span>
                   <span className="text-[var(--muted)]">Data Loss In Production</span>
                 </div>
               </div>
@@ -163,32 +163,32 @@ export default function ProblemsPage() {
                   placeholder="Search incident RCA, keywords, or error codes..."
                   value={searchTerm}
                   onChange={handleSearchChange}
-                  leftIcon={<Search className="h-4 w-4 text-[var(--primary)]" />}
+                  leftIcon={<Search className="h-4 w-4 text-blue-500 dark:text-blue-400" />}
                   rightIcon={
                     searchTerm ? (
                       <button
                         onClick={() => setSearchTerm('')}
                         aria-label="Clear search"
-                        className="hover:text-[var(--text)] transition-colors p-0.5 rounded"
+                        className="hover:text-blue-500 transition-colors p-0.5 rounded"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     ) : undefined
                   }
-                  className="w-full bg-[var(--surface-elevated)] border-[var(--border)] font-mono text-xs"
+                  className="w-full font-mono text-xs"
                 />
               </div>
 
               {/* Category Filter Chips */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-                <span className="text-xs text-[var(--muted)] font-mono font-semibold shrink-0 mr-1">
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-semibold shrink-0 mr-1">
                   CATEGORY:
                 </span>
                 {categories.map((cat) => (
                   <button key={cat} onClick={() => handleCategorySelect(cat)} className="shrink-0">
                     <Badge
                       variant={selectedCategory === cat ? 'primary' : 'outline'}
-                      className="cursor-pointer transition-all font-mono text-xs border-[var(--border)]"
+                      className="cursor-pointer transition-all font-mono text-xs"
                     >
                       {cat}
                     </Badge>
@@ -201,7 +201,7 @@ export default function ProblemsPage() {
             {isLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[1, 2, 3].map((idx) => (
-                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4 border-[var(--border)]">
+                  <Card key={idx} variant="default" className="p-6 flex flex-col gap-4">
                     <Skeleton shape="text" className="w-1/3 h-4" />
                     <Skeleton shape="text" className="w-full h-6" />
                     <Skeleton shape="text" className="w-full h-4" />
@@ -209,9 +209,9 @@ export default function ProblemsPage() {
                 ))}
               </div>
             ) : problemData.data.length === 0 ? (
-              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-12 border-[var(--border)]">
-                <div className="h-16 w-16 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--primary)] flex items-center justify-center">
-                  <Search className="h-8 w-8 text-[var(--primary)]" />
+              <Card variant="outline" className="p-12 text-center flex flex-col items-center gap-4 max-w-lg mx-auto my-12">
+                <div className="h-16 w-16 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] text-blue-500 dark:text-blue-400 flex items-center justify-center">
+                  <Search className="h-8 w-8 text-blue-500 dark:text-blue-400" />
                 </div>
                 <Heading level={3} size="h3">
                   No RCA Case Studies Found
@@ -221,7 +221,7 @@ export default function ProblemsPage() {
                 </p>
                 <Button
                   variant="outline"
-                  leftIcon={<RotateCcw className="h-4 w-4 text-[var(--primary)]" />}
+                  leftIcon={<RotateCcw className="h-4 w-4 text-blue-500 dark:text-blue-400" />}
                   onClick={handleResetFilters}
                   className="mt-2 font-mono"
                 >
@@ -232,16 +232,16 @@ export default function ProblemsPage() {
               <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {problemData.data.map((problem: ProblemCaseStudy) => (
                   <StaggerScrollItem key={problem.id}>
-                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full border-[var(--border)] transition-all duration-200 terminal-scanline">
+                    <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full transition-all duration-200 terminal-scanline">
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3">
                           <Badge variant="warning" size="sm" className="font-mono text-[10px]">INCIDENT RCA</Badge>
-                          <span className="text-[10px] text-[var(--success)] font-mono font-bold uppercase tracking-wider flex items-center gap-1">
+                          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-bold uppercase tracking-wider flex items-center gap-1">
                             <CheckCircle2 className="h-3 w-3" /> RESOLVED
                           </span>
                         </div>
 
-                        <h3 className="font-bold text-base md:text-lg text-[var(--text)] tracking-tight leading-snug hover:text-[var(--primary)] transition-colors">
+                        <h3 className="font-bold text-base md:text-lg text-[var(--text)] tracking-tight leading-snug hover:text-blue-500 transition-colors">
                           {problem.title}
                         </h3>
 
@@ -249,16 +249,16 @@ export default function ProblemsPage() {
                           {problem.shortDescription}
                         </p>
 
-                        <div className="mt-4 p-3 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] font-mono text-xs">
-                          <span className="text-[var(--muted)] font-bold uppercase tracking-wider block mb-1">Root Cause:</span>
-                          <p className="text-[var(--text-secondary)] line-clamp-2">{problem.rootCause}</p>
+                        <div className="mt-4 p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] font-mono text-xs">
+                          <span className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block mb-1">Root Cause:</span>
+                          <p className="text-slate-700 dark:text-slate-300 line-clamp-2">{problem.rootCause}</p>
                         </div>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted)] font-mono">
-                        <span className="flex items-center gap-1"><Code2 className="h-3.5 w-3.5 text-[var(--primary)]" /> {problem.category}</span>
+                      <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between text-xs text-[var(--muted)] font-mono">
+                        <span className="flex items-center gap-1"><Code2 className="h-3.5 w-3.5 text-blue-500 dark:text-blue-400" /> {problem.category}</span>
                         <Link href={`/problems/${problem.slug}`}>
-                          <span className="text-[var(--primary)] font-bold flex items-center gap-1 hover:underline cursor-pointer">
+                          <span className="text-blue-600 dark:text-blue-400 font-bold flex items-center gap-1 hover:underline cursor-pointer">
                             View RCA Details <ArrowRight className="h-3.5 w-3.5" />
                           </span>
                         </Link>

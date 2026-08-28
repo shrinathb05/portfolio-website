@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/providers/theme-provider';
@@ -21,6 +21,14 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://shribhosale025.online';
+
+export const viewport: Viewport = {
+  themeColor: '#050816',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
@@ -137,7 +145,8 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`dark ${plusJakartaSans.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script

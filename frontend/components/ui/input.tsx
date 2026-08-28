@@ -51,10 +51,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             disabled={disabled}
             className={cn(
-              'w-full h-10 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--text)] placeholder:text-[var(--muted)]/60 focus-ring transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
-              leftIcon && 'pl-9',
-              rightIcon && 'pr-9',
-              error && 'border-rose-500 focus-visible:ring-rose-500',
+              'w-full h-10 rounded-xl border border-white/[0.1] bg-[#070b18]/70 backdrop-blur-xl px-3.5 py-2 text-sm text-[var(--text)] placeholder:text-slate-500 shadow-inner focus:border-blue-400/60 focus:ring-2 focus:ring-blue-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed',
+              leftIcon && 'pl-10',
+              rightIcon && 'pr-10',
+              error && 'border-rose-500/80 focus-visible:ring-rose-500/30',
               className
             )}
             {...props}

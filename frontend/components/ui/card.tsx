@@ -5,7 +5,7 @@ import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 export interface CardProps extends HTMLMotionProps<'div'> {
-  variant?: 'default' | 'outline' | 'glass' | 'floating';
+  variant?: 'default' | 'outline' | 'glass' | 'floating' | 'subtle';
   isHoverable?: boolean;
   children?: React.ReactNode;
 }
@@ -23,24 +23,26 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     ref
   ) => {
     const baseStyles =
-      'rounded-2xl overflow-hidden transition-all duration-300 p-6 backdrop-blur-sm';
+      'rounded-2xl overflow-hidden transition-all duration-300 p-6 relative';
 
     const variants = {
       default:
-        'bg-[var(--card)] border border-[var(--card-border)] shadow-md shadow-black/20 text-[var(--text)]',
+        'bg-[#0a0f1d]/75 backdrop-blur-xl border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] ring-1 ring-inset ring-white/[0.05] text-[var(--text)]',
       outline:
-        'bg-transparent border border-[var(--border)] text-[var(--text)]',
+        'bg-white/[0.02] backdrop-blur-md border border-white/[0.09] text-[var(--text)]',
       glass:
-        'glass-effect border border-[var(--primary)]/20 shadow-xl text-[var(--text)]',
+        'bg-white/[0.05] backdrop-blur-2xl border border-white/[0.14] shadow-[0_16px_40px_0_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/[0.08] text-[var(--text)]',
       floating:
-        'bg-[var(--card)] border border-[var(--card-border)] shadow-2xl shadow-[var(--primary)]/10 text-[var(--text)]',
+        'bg-[#0c1120]/85 backdrop-blur-2xl border border-white/[0.12] shadow-[0_20px_50px_0_rgba(0,0,0,0.5)] ring-1 ring-inset ring-white/[0.06] text-[var(--text)]',
+      subtle:
+        'bg-white/[0.025] backdrop-blur-sm border border-white/[0.06] text-[var(--text)]',
     };
 
     const hoverMotion = isHoverable
       ? {
-          y: -5,
-          scale: 1.01,
-          boxShadow: '0 20px 30px -10px rgba(139, 92, 246, 0.25)',
+          y: -4,
+          scale: 1.008,
+          transition: { duration: 0.25, ease: 'easeOut' as const },
         }
       : undefined;
 
@@ -52,7 +54,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
           baseStyles,
           variants[variant],
           isHoverable &&
-            'cursor-pointer hover:border-[var(--primary)]/50 hover:shadow-violet-500/20 transition-all duration-300',
+            'cursor-pointer hover:border-blue-500/40 hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.2)] hover:ring-blue-500/20 transition-all duration-300',
           className
         )}
         {...props}

@@ -74,10 +74,11 @@ export default function AdminDashboardOverviewPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <Card variant="glass" className="p-6 md:p-8 border-[var(--primary)]/20">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <Card variant="glass" className="p-6 md:p-8 relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-radial-hero" />
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 font-mono text-xs">
               <Badge variant="primary" icon={<ShieldCheck className="h-3.5 w-3.5" />}>
                 System Overview
               </Badge>
@@ -91,12 +92,12 @@ export default function AdminDashboardOverviewPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 font-mono text-xs">
             <Link href="/admin/projects">
-              <Button size="sm">Manage Projects</Button>
+              <Button size="sm" className="font-bold shadow-lg shadow-indigo-500/25">Manage Projects</Button>
             </Link>
             <Link href="/admin/messages">
-              <Button variant="outline" size="sm" leftIcon={<MessageSquare className="h-4 w-4" />}>
+              <Button variant="outline" size="sm" leftIcon={<MessageSquare className="h-4 w-4 text-blue-400" />}>
                 View Messages
               </Button>
             </Link>
@@ -108,17 +109,17 @@ export default function AdminDashboardOverviewPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {stats.map((stat, idx) => (
           <Link key={idx} href={stat.href}>
-            <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full">
+            <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full transition-all duration-200">
               <div className="flex items-center justify-between gap-4">
                 <div className={`p-3 rounded-xl border ${stat.color}`}>{stat.icon}</div>
-                <ArrowUpRight className="h-4 w-4 text-[var(--muted)]" />
+                <ArrowUpRight className="h-4 w-4 text-slate-500 dark:text-slate-400" />
               </div>
 
               <div className="mt-4 space-y-1">
                 <span className="text-3xl font-extrabold text-[var(--text)] tracking-tight">
                   {stat.count}
                 </span>
-                <p className="text-xs font-semibold text-[var(--muted)]">{stat.title}</p>
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono">{stat.title}</p>
               </div>
             </Card>
           </Link>
@@ -129,47 +130,47 @@ export default function AdminDashboardOverviewPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Quick Links */}
         <div className="lg:col-span-8 space-y-4">
-          <Heading level={2} size="h3">
+          <Heading level={2} size="h3" gradient>
             Quick Content Management
           </Heading>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link href="/admin/problems">
-              <Card variant="default" isHoverable className="p-5 flex items-center justify-between">
+              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200">
                 <div>
                   <h4 className="font-bold text-sm text-[var(--text)]">Problems Case Studies</h4>
-                  <p className="text-xs text-[var(--muted)]">Add or edit engineering case studies</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Add or edit engineering case studies</p>
                 </div>
-                <Button variant="ghost" size="sm">Manage</Button>
+                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-600 dark:text-blue-400">Manage</Button>
               </Card>
             </Link>
 
             <Link href="/admin/blog">
-              <Card variant="default" isHoverable className="p-5 flex items-center justify-between">
+              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200">
                 <div>
                   <h4 className="font-bold text-sm text-[var(--text)]">Technical Blog Articles</h4>
-                  <p className="text-xs text-[var(--muted)]">Publish or edit technical blog posts</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Publish or edit technical blog posts</p>
                 </div>
-                <Button variant="ghost" size="sm">Manage</Button>
+                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-600 dark:text-blue-400">Manage</Button>
               </Card>
             </Link>
 
             <Link href="/admin/skills">
-              <Card variant="default" isHoverable className="p-5 flex items-center justify-between">
+              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200">
                 <div>
                   <h4 className="font-bold text-sm text-[var(--text)]">Technical Skills Matrix</h4>
-                  <p className="text-xs text-[var(--muted)]">Update 10-domain skill categories</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Update 10-domain skill categories</p>
                 </div>
-                <Button variant="ghost" size="sm">Manage</Button>
+                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-600 dark:text-blue-400">Manage</Button>
               </Card>
             </Link>
 
             <Link href="/admin/messages">
-              <Card variant="default" isHoverable className="p-5 flex items-center justify-between">
+              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200">
                 <div>
                   <h4 className="font-bold text-sm text-[var(--text)]">Contact Inquiries</h4>
-                  <p className="text-xs text-[var(--muted)]">Read submitted contact form messages</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Read submitted contact form messages</p>
                 </div>
-                <Button variant="ghost" size="sm">View</Button>
+                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-600 dark:text-blue-400">View</Button>
               </Card>
             </Link>
           </div>
@@ -177,29 +178,29 @@ export default function AdminDashboardOverviewPage() {
 
         {/* System Health */}
         <div className="lg:col-span-4 space-y-4">
-          <Heading level={2} size="h3">
+          <Heading level={2} size="h3" gradient>
             Environment SLA
           </Heading>
           <Card variant="default" className="p-6 space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-emerald-500 uppercase tracking-wider">
-              <CheckCircle2 className="h-4 w-4" /> All Systems Operational
+            <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider font-mono">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> All Systems Operational
             </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="flex justify-between border-b border-[var(--border)] pb-2">
-                <span className="text-[var(--muted)]">Next.js App Router</span>
-                <span className="font-semibold text-emerald-500">Prerendered (SSG)</span>
+            <div className="space-y-3 text-xs font-mono">
+              <div className="flex justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-2">
+                <span className="text-slate-500 dark:text-slate-400">Next.js App Router</span>
+                <span className="font-semibold text-emerald-600 dark:text-emerald-400">Prerendered (SSG)</span>
               </div>
-              <div className="flex justify-between border-b border-[var(--border)] pb-2">
-                <span className="text-[var(--muted)]">Auth Engine</span>
-                <span className="font-semibold text-blue-500">JWT + RBAC Admin</span>
+              <div className="flex justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-2">
+                <span className="text-slate-500 dark:text-slate-400">Auth Engine</span>
+                <span className="font-semibold text-blue-600 dark:text-blue-400">JWT + RBAC Admin</span>
               </div>
-              <div className="flex justify-between border-b border-[var(--border)] pb-2">
-                <span className="text-[var(--muted)]">PostgreSQL & Prisma</span>
-                <span className="font-semibold text-purple-500">Connected</span>
+              <div className="flex justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-2">
+                <span className="text-slate-500 dark:text-slate-400">PostgreSQL & Prisma</span>
+                <span className="font-semibold text-purple-600 dark:text-purple-400">Connected</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[var(--muted)]">ITIL Compliance</span>
+                <span className="text-slate-500 dark:text-slate-400">ITIL Compliance</span>
                 <span className="font-semibold text-[var(--text)]">100% RFC/CAB</span>
               </div>
             </div>

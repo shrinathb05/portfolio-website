@@ -74,7 +74,7 @@ export default function AdminDashboardOverviewPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <Card variant="glass" className="p-6 md:p-8 relative overflow-hidden">
+      <Card variant="glass" className="p-6 md:p-8 relative overflow-hidden bg-gradient-to-r from-blue-950/40 via-indigo-950/20 to-transparent border-white/[0.12]">
         <div className="pointer-events-none absolute inset-0 bg-radial-hero" />
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2">
@@ -87,7 +87,7 @@ export default function AdminDashboardOverviewPage() {
             <Heading level={1} size="h1" gradient>
               Welcome back, Shrinath
             </Heading>
-            <p className="text-sm text-[var(--muted)] max-w-xl leading-relaxed">
+            <p className="text-sm text-slate-300 max-w-xl leading-relaxed">
               Manage your engineering portfolio content, inspect real-time metrics, review contact messages, and execute content operations.
             </p>
           </div>
@@ -109,17 +109,17 @@ export default function AdminDashboardOverviewPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {stats.map((stat, idx) => (
           <Link key={idx} href={stat.href}>
-            <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full transition-all duration-200">
+            <Card variant="default" isHoverable className="p-6 flex flex-col justify-between h-full transition-all duration-200 bg-[#0a0f24]/80 border-white/[0.08] hover:border-blue-500/40">
               <div className="flex items-center justify-between gap-4">
-                <div className={`p-3 rounded-xl border ${stat.color}`}>{stat.icon}</div>
-                <ArrowUpRight className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                <div className={`p-3 rounded-2xl border ${stat.color} shadow-sm`}>{stat.icon}</div>
+                <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-white transition-colors" />
               </div>
 
-              <div className="mt-4 space-y-1">
-                <span className="text-3xl font-extrabold text-[var(--text)] tracking-tight">
+              <div className="mt-5 space-y-1">
+                <span className="text-3xl font-extrabold text-white tracking-tight">
                   {stat.count}
                 </span>
-                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono">{stat.title}</p>
+                <p className="text-xs font-semibold text-slate-400 font-mono">{stat.title}</p>
               </div>
             </Card>
           </Link>
@@ -135,42 +135,42 @@ export default function AdminDashboardOverviewPage() {
           </Heading>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link href="/admin/problems">
-              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200">
+              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200 bg-[#0a0f24]/80 border-white/[0.08] hover:border-blue-500/40">
                 <div>
-                  <h4 className="font-bold text-sm text-[var(--text)]">Problems Case Studies</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Add or edit engineering case studies</p>
+                  <h4 className="font-bold text-sm text-white">Problems Case Studies</h4>
+                  <p className="text-xs text-slate-400">Add or edit engineering case studies</p>
                 </div>
-                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-600 dark:text-blue-400">Manage</Button>
+                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-400 hover:text-white">Manage</Button>
               </Card>
             </Link>
 
             <Link href="/admin/blog">
-              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200">
+              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200 bg-[#0a0f24]/80 border-white/[0.08] hover:border-blue-500/40">
                 <div>
-                  <h4 className="font-bold text-sm text-[var(--text)]">Technical Blog Articles</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Publish or edit technical blog posts</p>
+                  <h4 className="font-bold text-sm text-white">Technical Blog Articles</h4>
+                  <p className="text-xs text-slate-400">Publish or edit technical blog posts</p>
                 </div>
-                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-600 dark:text-blue-400">Manage</Button>
+                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-400 hover:text-white">Manage</Button>
               </Card>
             </Link>
 
             <Link href="/admin/skills">
-              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200">
+              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200 bg-[#0a0f24]/80 border-white/[0.08] hover:border-blue-500/40">
                 <div>
-                  <h4 className="font-bold text-sm text-[var(--text)]">Technical Skills Matrix</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Update 10-domain skill categories</p>
+                  <h4 className="font-bold text-sm text-white">Technical Skills Matrix</h4>
+                  <p className="text-xs text-slate-400">Update skill matrix categories</p>
                 </div>
-                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-600 dark:text-blue-400">Manage</Button>
+                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-400 hover:text-white">Manage</Button>
               </Card>
             </Link>
 
             <Link href="/admin/messages">
-              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200">
+              <Card variant="default" isHoverable className="p-5 flex items-center justify-between transition-all duration-200 bg-[#0a0f24]/80 border-white/[0.08] hover:border-blue-500/40">
                 <div>
-                  <h4 className="font-bold text-sm text-[var(--text)]">Contact Inquiries</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Read submitted contact form messages</p>
+                  <h4 className="font-bold text-sm text-white">Contact Inquiries</h4>
+                  <p className="text-xs text-slate-400">Read submitted contact messages</p>
                 </div>
-                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-600 dark:text-blue-400">View</Button>
+                <Button variant="ghost" size="sm" className="font-mono text-xs text-blue-400 hover:text-white">View</Button>
               </Card>
             </Link>
           </div>
@@ -181,27 +181,27 @@ export default function AdminDashboardOverviewPage() {
           <Heading level={2} size="h3" gradient>
             Environment SLA
           </Heading>
-          <Card variant="default" className="p-6 space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider font-mono">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> All Systems Operational
+          <Card variant="default" className="p-6 space-y-4 bg-[#0a0f24]/80 border-white/[0.08]">
+            <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider font-mono">
+              <CheckCircle2 className="h-4 w-4 text-emerald-400 animate-pulse" /> All Systems Operational
             </div>
 
             <div className="space-y-3 text-xs font-mono">
-              <div className="flex justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-2">
-                <span className="text-slate-500 dark:text-slate-400">Next.js App Router</span>
-                <span className="font-semibold text-emerald-600 dark:text-emerald-400">Prerendered (SSG)</span>
+              <div className="flex justify-between border-b border-white/[0.08] pb-2">
+                <span className="text-slate-400">Next.js App Router</span>
+                <span className="font-semibold text-emerald-400">Prerendered (SSG)</span>
               </div>
-              <div className="flex justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-2">
-                <span className="text-slate-500 dark:text-slate-400">Auth Engine</span>
-                <span className="font-semibold text-blue-600 dark:text-blue-400">JWT + RBAC Admin</span>
+              <div className="flex justify-between border-b border-white/[0.08] pb-2">
+                <span className="text-slate-400">Auth Engine</span>
+                <span className="font-semibold text-blue-400">JWT + RBAC Admin</span>
               </div>
-              <div className="flex justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-2">
-                <span className="text-slate-500 dark:text-slate-400">PostgreSQL & Prisma</span>
-                <span className="font-semibold text-purple-600 dark:text-purple-400">Connected</span>
+              <div className="flex justify-between border-b border-white/[0.08] pb-2">
+                <span className="text-slate-400">Database Layer</span>
+                <span className="font-semibold text-purple-400">Connected</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500 dark:text-slate-400">ITIL Compliance</span>
-                <span className="font-semibold text-[var(--text)]">100% RFC/CAB</span>
+                <span className="text-slate-400">ITIL Compliance</span>
+                <span className="font-semibold text-white">100% RFC/CAB</span>
               </div>
             </div>
           </Card>

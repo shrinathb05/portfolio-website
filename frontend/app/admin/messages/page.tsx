@@ -66,15 +66,15 @@ export default function AdminMessagesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Heading level={1} size="h2">Contact Messages</Heading>
-        <p className="text-xs md:text-sm text-[var(--muted)]">Review and manage submitted contact inquiries and recruitment messages.</p>
+        <Heading level={1} size="h2" gradient>Contact Messages</Heading>
+        <p className="text-xs md:text-sm text-slate-400">Review and manage submitted contact inquiries and recruitment messages.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Messages List (5 Cols) */}
         <div className="lg:col-span-5 space-y-3">
           {messages.length === 0 ? (
-            <Card variant="outline" className="p-6 text-center text-xs text-[var(--muted)]">
+            <Card variant="outline" className="p-6 text-center text-xs text-slate-400 bg-[#0a0f24]/80 border-white/[0.08]">
               No submitted contact messages found.
             </Card>
           ) : (
@@ -87,20 +87,20 @@ export default function AdminMessagesPage() {
                   setSelectedMsg(msg);
                   if (!msg.isRead) handleMarkAsRead(msg.id);
                 }}
-                className={`p-4 flex flex-col gap-2 cursor-pointer transition-all ${
-                  selectedMsg?.id === msg.id ? 'border-[var(--primary)] bg-[var(--primary)]/5' : ''
+                className={`p-4 flex flex-col gap-2 cursor-pointer transition-all bg-[#0a0f24]/80 border-white/[0.08] ${
+                  selectedMsg?.id === msg.id ? 'border-blue-500/80 bg-blue-500/10 shadow-[0_0_16px_rgba(79,124,255,0.2)]' : 'hover:border-blue-500/30'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-xs text-[var(--text)] truncate">{msg.name}</span>
+                  <span className="font-extrabold text-xs text-white truncate">{msg.name}</span>
                   {!msg.isRead ? (
-                    <Badge variant="primary" size="sm">New</Badge>
+                    <Badge variant="primary" size="sm" className="font-mono text-xs">New</Badge>
                   ) : (
-                    <span className="text-[10px] text-[var(--muted)] font-mono">{msg.createdAt}</span>
+                    <span className="text-[10px] text-slate-400 font-mono">{msg.createdAt}</span>
                   )}
                 </div>
-                <p className="text-xs font-semibold text-[var(--primary)] truncate">{msg.subject}</p>
-                <p className="text-xs text-[var(--muted)] line-clamp-2">{msg.message}</p>
+                <p className="text-xs font-bold text-blue-400 truncate font-mono">{msg.subject}</p>
+                <p className="text-xs text-slate-400 line-clamp-2">{msg.message}</p>
               </Card>
             ))
           )}
@@ -109,19 +109,21 @@ export default function AdminMessagesPage() {
         {/* Selected Message Inspector (7 Cols) */}
         <div className="lg:col-span-7">
           {selectedMsg ? (
-            <Card variant="default" className="p-6 md:p-8 space-y-6">
-              <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+            <Card variant="default" className="p-6 md:p-8 space-y-6 bg-[#0a0f24]/80 border-white/[0.08]">
+              <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
                 <div>
-                  <Badge variant="secondary" className="mb-2">{selectedMsg.isRead ? 'Read' : 'Unread'}</Badge>
-                  <h3 className="font-bold text-lg text-[var(--text)]">{selectedMsg.subject}</h3>
-                  <p className="text-xs text-[var(--muted)] mt-1">From: {selectedMsg.name} ({selectedMsg.email})</p>
-                  <span className="text-[10px] text-[var(--muted)] font-mono block mt-1">Received: {selectedMsg.createdAt}</span>
+                  <Badge variant={selectedMsg.isRead ? 'secondary' : 'primary'} size="sm" className="mb-2 font-mono">
+                    {selectedMsg.isRead ? 'Read' : 'Unread'}
+                  </Badge>
+                  <h3 className="font-extrabold text-lg text-white">{selectedMsg.subject}</h3>
+                  <p className="text-xs text-slate-400 mt-1 font-medium">From: <span className="text-white font-semibold">{selectedMsg.name}</span> ({selectedMsg.email})</p>
+                  <span className="text-[10px] text-blue-400 font-mono block mt-1">Received: {selectedMsg.createdAt}</span>
                 </div>
 
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-rose-500"
+                  className="text-rose-400 hover:text-rose-300 hover:bg-rose-500/10"
                   onClick={() => handleDelete(selectedMsg.id)}
                   leftIcon={<Trash2 className="h-3.5 w-3.5" />}
                 >
@@ -129,20 +131,20 @@ export default function AdminMessagesPage() {
                 </Button>
               </div>
 
-              <div className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs md:text-sm text-[var(--text)] leading-relaxed whitespace-pre-line">
+              <div className="p-5 rounded-2xl bg-[#050816] border border-white/[0.08] text-xs md:text-sm text-slate-200 leading-relaxed whitespace-pre-line font-mono">
                 {selectedMsg.message}
               </div>
 
               <div className="flex justify-end gap-3 pt-2">
                 <a href={`mailto:${selectedMsg.email}?subject=RE: ${encodeURIComponent(selectedMsg.subject)}`}>
-                  <Button size="sm" leftIcon={<Mail className="h-4 w-4" />}>
+                  <Button size="sm" leftIcon={<Mail className="h-4 w-4" />} className="font-bold shadow-lg shadow-indigo-500/25">
                     Reply via Email
                   </Button>
                 </a>
               </div>
             </Card>
           ) : (
-            <Card variant="outline" className="p-12 text-center text-xs text-[var(--muted)]">
+            <Card variant="outline" className="p-12 text-center text-xs text-slate-400 bg-[#0a0f24]/80 border-white/[0.08]">
               Select a message from the left list to view details.
             </Card>
           )}

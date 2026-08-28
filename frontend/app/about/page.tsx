@@ -72,8 +72,8 @@ export default function AboutPage() {
     },
     {
       id: 'focus-2',
-      title: 'CI/CD Automation & Metadata Controls',
-      description: 'Designing and executing automated release pipelines using Jenkins and HCL DevOps, version controlled via Git/GitHub, and managing Salesforce inbound change sets and metadata.',
+      title: 'CI/CD Automation & Pipeline Engineering',
+      description: 'Designing and executing automated release pipelines using Jenkins and HCL DevOps, containerized delivery with Docker & Kubernetes, and controlled promotions via Git/GitHub.',
       icon: <Terminal className="h-6 w-6 text-[var(--primary)]" />,
       badge: 'CI/CD & DevOps',
     },
@@ -86,10 +86,10 @@ export default function AboutPage() {
     },
     {
       id: 'focus-4',
-      title: 'L2 Production Support & Shell Scripting',
-      description: 'Analyzing real-time production issues under strict SLAs, developing Linux Bash shell scripts for file transfers (FTP/SFTP), monitoring cron jobs, and RCA ticket resolution.',
+      title: 'Production Support & DevSecOps',
+      description: 'Managing mission-critical production environments, automated quality gates with SonarQube and Snyk, Linux Bash shell scripting, and root cause analysis.',
       icon: <ShieldCheck className="h-6 w-6 text-amber-500" />,
-      badge: 'Production Support',
+      badge: 'Production & DevSecOps',
     },
   ];
 

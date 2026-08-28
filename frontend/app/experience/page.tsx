@@ -66,9 +66,9 @@ export default function ExperiencePage() {
       <ResponsiveHeader />
 
       {/* Page Banner */}
-      <Section spacing="md" className="border-b border-slate-200/80 dark:border-white/[0.06] bg-radial-hero">
-        <Container size="xl">
-          <div className="flex flex-col gap-3">
+      <Section spacing="md" className="border-b border-white/[0.06] bg-radial-hero">
+        <Container size="lg">
+          <div className="flex flex-col gap-3 max-w-3xl mx-auto">
             <FadeUp delay={0.1}>
               <div className="flex items-center gap-2 font-mono text-xs">
                 <Badge variant="primary" icon={<Briefcase className="h-3.5 w-3.5" />}>
@@ -85,7 +85,7 @@ export default function ExperiencePage() {
             </FadeUp>
 
             <FadeUp delay={0.3}>
-              <p className="text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
+              <p className="text-base md:text-lg text-[var(--muted)] leading-relaxed">
                 Detailed career breakdown spanning Enterprise Release Engineering, DevOps CI/CD Automation, and L2 Production Operations across BFSI clients.
               </p>
             </FadeUp>
@@ -120,11 +120,11 @@ export default function ExperiencePage() {
 
       {/* Main Experience Timeline */}
       <main className="flex-1">
-        <Section spacing="md">
-          <Container size="xl">
+        <Section spacing="lg">
+          <Container size="lg">
             {isLoading ? (
               /* Loading Skeletons */
-              <div className="space-y-8 max-w-4xl">
+              <div className="space-y-8 max-w-3xl mx-auto">
                 {[1, 2, 3].map((idx) => (
                   <Card key={idx} variant="default" className="p-6 flex flex-col gap-4">
                     <Skeleton shape="text" className="w-1/3 h-6" />
@@ -135,108 +135,112 @@ export default function ExperiencePage() {
                 ))}
               </div>
             ) : (
-              <div className="relative pl-6 md:pl-8 border-l-2 border-[rgba(139,120,250,0.25)] dark:border-white/[0.1] flex flex-col gap-12 max-w-4xl">
-                {experience.map((item) => (
-                  <ScrollReveal key={item.id}>
-                    <div className="relative flex flex-col gap-4 group">
-                      {/* Timeline Dot */}
-                      <div className="absolute -left-[31px] md:-left-[39px] top-2 h-4 w-4 rounded-full border-2 border-[#8B78FA] dark:border-[#8B5CF6] bg-[#F8F7FF] dark:bg-[#050816] shadow-[0_0_12px_rgba(139,120,250,0.9)] transition-transform group-hover:scale-125 group-hover:bg-[#8B78FA]" />
+              <div className="max-w-3xl mx-auto">
+                <div className="relative pl-6 md:pl-8 border-l-2 border-white/[0.12] flex flex-col gap-10">
+                  {experience.map((item) => (
+                    <ScrollReveal key={item.id}>
+                      <div className="relative flex flex-col gap-4 group">
+                        {/* Timeline Dot */}
+                        <div className="absolute -left-[31px] md:-left-[39px] top-6 h-4 w-4 rounded-full border-2 border-blue-400 bg-[#050816] shadow-[0_0_12px_rgba(96,165,250,0.9)] transition-transform group-hover:scale-125 group-hover:bg-blue-400" />
 
-                      <Card variant="default" isHoverable className="p-6 md:p-8 flex flex-col gap-6 transition-all duration-200">
-                        {/* Header Row */}
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
-                          <div>
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <h2 className="font-bold text-xl text-[var(--text)] tracking-tight">
-                                {item.role}
-                              </h2>
-                              {item.current && (
-                                <Badge variant="success" size="sm" className="font-mono text-xs">Current Role</Badge>
-                              )}
+                        <Card variant="default" isHoverable className="p-6 md:p-8 flex flex-col gap-6 transition-all duration-200">
+                          {/* Header Row */}
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+                            <div>
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <h2 className="font-extrabold text-xl md:text-2xl text-white tracking-tight">
+                                  {item.role}
+                                </h2>
+                                {item.current && (
+                                  <Badge variant="success" size="sm" className="font-mono text-xs">Current Role</Badge>
+                                )}
+                              </div>
+                              <h3 className="text-base font-bold text-blue-400 mt-1 font-mono">
+                                {item.company}
+                              </h3>
                             </div>
-                            <h3 className="text-base font-semibold text-[#4F39F6] dark:text-blue-400 mt-1 font-mono">
-                              {item.company}
-                            </h3>
+
+                            <div className="flex flex-col sm:items-end gap-1 shrink-0 text-xs font-mono">
+                              <div className="flex items-center gap-1.5 text-blue-400 font-bold">
+                                <Calendar className="h-3.5 w-3.5" />
+                                <span>{item.period}</span>
+                              </div>
+                              <div className="flex items-center gap-1.5 text-[var(--muted)] font-medium">
+                                <MapPin className="h-3.5 w-3.5" />
+                                <span>{item.location}</span>
+                              </div>
+                            </div>
                           </div>
 
-                          <div className="flex flex-col sm:items-end gap-1 shrink-0 text-xs font-mono">
-                            <div className="flex items-center gap-1 text-[#4F39F6] dark:text-blue-400 font-bold">
-                              <Calendar className="h-3.5 w-3.5" />
-                              <span>{item.period}</span>
-                            </div>
-                            <div className="flex items-center gap-1 text-[var(--muted)] font-medium">
-                              <MapPin className="h-3.5 w-3.5" />
-                              <span>{item.location}</span>
-                            </div>
+                          {/* Bullet Highlights */}
+                          <div className="space-y-3">
+                            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#A78BFA]">
+                              Key Responsibilities & Achievements:
+                            </h4>
+                            <ul className="space-y-3 text-sm md:text-[15px] leading-relaxed">
+                              {item.highlights.map((highlight, hIdx) => (
+                                <li key={hIdx} className="flex items-start gap-3">
+                                  <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-1" />
+                                  <span className="text-slate-200 leading-relaxed font-normal">{highlight}</span>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
-                        </div>
 
-                        {/* Bullet Highlights */}
-                        <div className="space-y-3">
-                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#4F39F6] dark:text-slate-400">
-                            Key Responsibilities & Achievements:
-                          </h4>
-                          <ul className="space-y-2.5 text-sm text-[var(--muted)] leading-relaxed">
-                            {item.highlights.map((highlight, hIdx) => (
-                              <li key={hIdx} className="flex items-start gap-2.5">
-                                <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                                <span className="text-[var(--text)] font-medium">{highlight}</span>
-                              </li>
+                          {/* Technology Badges */}
+                          <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-2">
+                            <span className="text-xs text-slate-300 font-mono font-bold mr-1">
+                              Technologies & Standards:
+                            </span>
+                            {item.technologies.map((tech, tIdx) => (
+                              <Badge key={tIdx} variant="outline" size="sm" className="font-mono text-xs">
+                                {tech}
+                              </Badge>
                             ))}
-                          </ul>
-                        </div>
-
-                        {/* Technology Badges */}
-                        <div className="pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
-                          <span className="text-xs text-[var(--text)] font-mono font-bold mr-1">
-                            Technologies & Standards:
-                          </span>
-                          {item.technologies.map((tech, tIdx) => (
-                            <Badge key={tIdx} variant="outline" size="sm" className="font-mono text-xs">
-                              {tech}
-                            </Badge>
-                          ))}
-                        </div>
-                      </Card>
-                    </div>
-                  </ScrollReveal>
-                ))}
+                          </div>
+                        </Card>
+                      </div>
+                    </ScrollReveal>
+                  ))}
+                </div>
               </div>
             )}
           </Container>
         </Section>
 
         {/* Education & Academic Background */}
-        <Section spacing="md" className="border-t border-[var(--border)]">
-          <Container size="xl">
-            <ScrollReveal>
-              <div className="flex flex-col gap-3 mb-10 max-w-4xl">
-                <Badge variant="secondary" className="w-fit font-mono">ACADEMIC FOUNDATION</Badge>
-                <Heading level={2} size="h2" gradient>
-                  Education & Qualifications
-                </Heading>
-              </div>
-            </ScrollReveal>
+        <Section spacing="lg" className="border-t border-white/[0.08]">
+          <Container size="lg">
+            <div className="max-w-3xl mx-auto">
+              <ScrollReveal>
+                <div className="flex flex-col gap-3 mb-10">
+                  <Badge variant="secondary" className="w-fit font-mono">ACADEMIC FOUNDATION</Badge>
+                  <Heading level={2} size="h2" gradient>
+                    Education & Qualifications
+                  </Heading>
+                </div>
+              </ScrollReveal>
 
-            <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl">
-              {education.map((edu) => (
-                <StaggerScrollItem key={edu.id}>
-                  <Card variant="default" className="p-6 flex flex-col justify-between h-full">
-                    <div className="space-y-3">
-                      <div className="p-3 rounded-2xl bg-[#EDE9FE] dark:bg-white/[0.04] text-[#4F39F6] dark:text-blue-400 w-fit border border-[#C4B8FD]/60 dark:border-white/[0.08]">
-                        <BookOpen className="h-5 w-5" />
+              <StaggerScrollContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {education.map((edu) => (
+                  <StaggerScrollItem key={edu.id}>
+                    <Card variant="default" className="p-6 flex flex-col justify-between h-full">
+                      <div className="space-y-3">
+                        <div className="p-3 rounded-2xl bg-white/[0.04] text-blue-400 w-fit border border-white/[0.08]">
+                          <BookOpen className="h-5 w-5" />
+                        </div>
+                        <h3 className="font-bold text-base text-white">{edu.degree}</h3>
+                        <p className="text-xs text-[var(--muted)] font-medium">{edu.institution}</p>
                       </div>
-                      <h3 className="font-bold text-base text-[var(--text)]">{edu.degree}</h3>
-                      <p className="text-xs text-[var(--muted)] font-medium">{edu.institution}</p>
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono">
-                      <span className="text-[var(--muted)] font-medium">{edu.location}</span>
-                      <Badge variant="success">{edu.score}</Badge>
-                    </div>
-                  </Card>
-                </StaggerScrollItem>
-              ))}
-            </StaggerScrollContainer>
+                      <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
+                        <span className="text-[var(--muted)] font-medium">{edu.location}</span>
+                        <Badge variant="success">{edu.score}</Badge>
+                      </div>
+                    </Card>
+                  </StaggerScrollItem>
+                ))}
+              </StaggerScrollContainer>
+            </div>
           </Container>
         </Section>
 
